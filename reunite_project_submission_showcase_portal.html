@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reunite — Cross-Age Face Identification | Project Submission Portal</title>
+
+  <!-- Google Fonts: Inter (UI), JetBrains Mono (Code/Metrics), Cairo (Arabic RTL) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            arabic: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#070b14',
+            slateDeep: '#0f172a',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* Subtle background mesh & glassmorphism utilities */
+    .dark body {
+      background-color: #070b14;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.16), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(6, 182, 212, 0.10), transparent);
+    }
+    html:not(.dark) body {
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.08), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(6, 182, 212, 0.06), transparent);
+    }
+
+    .glass-card {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    .dark ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    /* Print styling for Report Modal */
+    @media print {
+      body > *:not(#reportModal) { display: none !important; }
+      #reportModal { position: static !important; background: #fff !important; color: #000 !important; padding: 0 !important; }
+      #reportModal .no-print { display: none !important; }
+      #reportModal .print-expand { max-height: none !important; overflow: visible !important; box-shadow: none !important; border: none !important; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-slate-800 dark:text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-200 transition-colors duration-200">
+
+  <!-- =======================================================================
+       STICKY GLASSMORPHIC NAVBAR
+       ======================================================================= -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-midnight/80 glass-card">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <!-- Custom Vector Reunite Logo: Biometric Face-Landmark Mesh + Dual-Ring Temporal Bridge -->
+          <svg class="w-9 h-9 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Reunite Logo">
+            <defs>
+              <linearGradient id="reuniteGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+            <!-- Outer Temporal Dual-Ring -->
+            <circle cx="24" cy="24" r="21" stroke="url(#reuniteGrad)" stroke-width="2" stroke-dasharray="6 4" opacity="0.85"/>
+            <circle cx="24" cy="24" r="16.5" stroke="url(#reuniteGrad)" stroke-width="1.5" opacity="0.45"/>
+            <!-- Biometric Face Mesh Shield -->
+            <path d="M16 18.5C16 14.5 19.6 12 24 12C28.4 12 32 14.5 32 18.5V24.5C32 29.8 28.5 34.2 24 36C19.5 34.2 16 29.8 16 24.5V18.5Z" stroke="url(#reuniteGrad)" stroke-width="2" fill="rgba(99,102,241,0.10)"/>
+            <!-- Landmark Nodes & Bridge -->
+            <circle cx="20.5" cy="21" r="1.6" fill="#06b6d4"/>
+            <circle cx="27.5" cy="21" r="1.6" fill="#6366f1"/>
+            <circle cx="24" cy="25.5" r="1.4" fill="#10b981"/>
+            <circle cx="24" cy="30.5" r="1.4" fill="#06b6d4"/>
+            <path d="M20.5 21L27.5 21M20.5 21L24 25.5L27.5 21M24 25.5V30.5" stroke="url(#reuniteGrad)" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <div class="leading-tight">
+            <span class="block text-base font-extrabold tracking-wider bg-gradient-to-r from-indigo-500 to-cyan-400 bg-clip-text text-transparent">REUNITE</span>
+            <span class="block text-[10px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">Cross-Age Face ID</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#submission-hub" class="hover:text-indigo-500 dark:hover:text-cyan-400 transition-colors">Submission Hub</a>
+          <a href="#architecture" class="hover:text-indigo-500 dark:hover:text-cyan-400 transition-colors">Development &amp; Architecture</a>
+          <a href="#results" class="hover:text-indigo-500 dark:hover:text-cyan-400 transition-colors">Benchmark Results</a>
+          <a href="#deployment" class="hover:text-indigo-500 dark:hover:text-cyan-400 transition-colors">Deployment</a>
+          <a href="#team" class="hover:text-indigo-500 dark:hover:text-cyan-400 transition-colors">Team</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Light/Dark Theme Toggle -->
+          <button id="themeToggleBtn" type="button" title="Toggle Light / Dark Theme"
+            class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100/80 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-indigo-500/60 transition-all">
+            <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+
+          <!-- Configure Submission Links Button -->
+          <button id="openConfigBtn" type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 shadow-lg shadow-indigo-500/20 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span class="hidden sm:inline">Configure Submission Links</span>
+            <span class="sm:hidden">Configure</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+
+    <!-- =======================================================================
+         SECTION 1 — HERO BANNER
+         ======================================================================= -->
+    <section class="pt-12 pb-14 lg:pt-16 lg:pb-20">
+      <!-- Academic Affiliation Pill with Custom Engineering Crest SVG -->
+      <div class="flex justify-center mb-6">
+        <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 dark:bg-indigo-500/10 text-xs sm:text-sm font-medium text-indigo-700 dark:text-indigo-200">
+          <!-- Custom Vector Academic Crest: Shield + Circuit + Signal Wave -->
+          <svg class="w-6 h-6 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Faculty of Engineering Crest">
+            <path d="M18 3L31 8V17.5C31 25.2 25.5 30.8 18 33C10.5 30.8 5 25.2 5 17.5V8L18 3Z" fill="rgba(99,102,241,0.18)" stroke="#6366f1" stroke-width="1.8"/>
+            <path d="M10 18.5H13.5L15.5 13.5L18.5 23L20.5 16.5L22.5 18.5H26" stroke="#06b6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="18.5" r="1.4" fill="#10b981"/>
+            <circle cx="26" cy="18.5" r="1.4" fill="#10b981"/>
+          </svg>
+          <span>Faculty of Engineering, Capital University &bull; 4th Year Electronics &amp; Communication Engineering</span>
+        </div>
+      </div>
+
+      <!-- Headline & Tagline -->
+      <div class="text-center max-w-4xl mx-auto">
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
+          Reunite: <span class="bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">Cross-Age Face Identification</span> with Five Face-Recognition Models
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mx-auto">
+          A reproducible research prototype and interactive Streamlit application benchmarking
+          <span class="font-semibold text-slate-900 dark:text-white">ArcFace R50</span>,
+          <span class="font-semibold text-slate-900 dark:text-white">AdaFace IR50</span>,
+          <span class="font-semibold text-slate-900 dark:text-white">TransFace-S</span>,
+          <span class="font-semibold text-slate-900 dark:text-white">CVLFace ViT-Base</span>, and
+          <span class="font-semibold text-slate-900 dark:text-white">PCA + KNN</span> on the FG-NET aging benchmark—achieving up to
+          <span class="font-mono font-semibold text-emerald-600 dark:text-emerald-400">+11.7 pts</span> Recall@1 gain strictly through training-free scoring engineering.
+        </p>
+
+        <!-- Supervision Bar -->
+        <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 glass-card text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            <span class="text-slate-500 dark:text-slate-400">Under Supervision of</span>
+            <span class="font-semibold text-slate-900 dark:text-white">Prof. Medhat Awad-Allah</span>
+          </div>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+            <span class="text-slate-500 dark:text-slate-400">Submitted to</span>
+            <span class="font-semibold text-slate-900 dark:text-white">Eng. Noor El-Din Magdy</span>
+          </div>
+        </div>
+
+        <!-- Primary CTAs -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a href="#submission-hub"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 shadow-lg shadow-indigo-500/25 transition-all">
+            <span>Go to Submission Deliverables</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <a href="#results"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-800 dark:text-slate-100 hover:border-indigo-500/60 transition-all">
+            <span>Explore Interactive Results</span>
+            <svg class="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 5 Key KPI Metric Cards -->
+      <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 glass-card">
+          <div class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Top Recall@1</div>
+          <div class="mt-1.5 text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white">71.5%</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">ArcFace R50, 5-Seed Mean</div>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 glass-card">
+          <div class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Peak Gain</div>
+          <div class="mt-1.5 text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white">+11.7<span class="text-lg">pts</span></div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">CVLFace ViT, No Retraining</div>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 glass-card">
+          <div class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">FG-NET Dataset</div>
+          <div class="mt-1.5 text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white">1,002</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">82 Identities, Ages 0–69</div>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 glass-card">
+          <div class="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400">Evaluated Stack</div>
+          <div class="mt-1.5 text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white">5 Models</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">2 CNNs, 2 ViTs, 1 PCA Baseline</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 glass-card">
+          <div class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Verification</div>
+          <div class="mt-1.5 text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white">34 / 34</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">Automated Tests Passed</div>
+        </div>
+      </div>
+
+      <!-- Tech & Model Badges Strip -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60">
+          <svg class="w-3.5 h-3.5 text-orange-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.03 2 3 6.03 3 11c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61l-1.42 1.42A6.96 6.96 0 0119 11c0 3.86-3.14 7-7 7s-7-3.14-7-7 3.14-7 7-7V2zm3.5 3.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></svg>
+          PyTorch
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60">
+          <svg class="w-3.5 h-3.5 text-rose-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L2 9l10 6 10-6-10-6zm0 9.5L4.5 8 2 9.5l10 6 10-6L19.5 8 12 12.5zm0 4L4.5 12 2 13.5l10 6 10-6-2.5-1.5L12 16.5z"/></svg>
+          Streamlit
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60">
+          <svg class="w-3.5 h-3.5 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          SQLite
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60">
+          <svg class="w-3.5 h-3.5 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="9.5" cy="10" r="1"/><circle cx="14.5" cy="10" r="1"/><path d="M9 15c1.5 1.2 4.5 1.2 6 0"/></svg>
+          InsightFace (ArcFace)
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60">
+          <svg class="w-3.5 h-3.5 text-cyan-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Vision Transformers (ViT)
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60">
+          <svg class="w-3.5 h-3.5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M4 15l4-4 4 4 8-8"/></svg>
+          OpenCV / NumPy
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60">
+          <svg class="w-3.5 h-3.5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Python 3
+        </span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2 — OFFICIAL SUBMISSION DELIVERABLES HUB (01, 02, 03)
+         ======================================================================= -->
+    <section id="submission-hub" class="scroll-mt-24 py-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-500 dark:text-cyan-400">Official Submission Package</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Three Required Project Deliverables</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Inspect the report, watch the working project flow, and explore or download the compressed source archive.</p>
+        </div>
+        <button type="button" onclick="openConfigModal()"
+          class="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20 transition-colors">
+          <span>Attach Real Files / Export Standalone HTML</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- DELIVERABLE 01: PROJECT REPORT -->
+        <div class="lg:col-span-5 flex flex-col justify-between p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card shadow-sm hover:border-indigo-500/40 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">01 &bull; REPORT</span>
+              <span id="reportStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Interactive Summary Ready
+              </span>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Project Report</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Comprehensive academic documentation summarizing development methodology, training-free scoring pipeline, 3-protocol benchmark results, FG-NET EDA, and local deployment verification.
+            </p>
+
+            <!-- Report Metadata Box -->
+            <div class="mt-5 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-2 text-xs">
+              <div class="flex justify-between gap-2"><span class="text-slate-500">Title:</span><span class="font-semibold text-slate-800 dark:text-slate-200 text-right">Reunite Final Project Report</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-500">Format:</span><span class="font-mono text-slate-700 dark:text-slate-300">PDF / DOCX &amp; Web Reader</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-500">Scope:</span><span class="text-slate-700 dark:text-slate-300 text-right">Development, Results &amp; Deployment</span></div>
+            </div>
+          </div>
+
+          <div class="mt-6 space-y-2.5">
+            <button type="button" onclick="openReportModal()"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors shadow-md shadow-indigo-500/20">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              Read Interactive Report Summary
+            </button>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="downloadReport()"
+                class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-indigo-500/60 transition-colors">
+                <svg class="w-3.5 h-3.5 text-cyan-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Download / Open
+              </button>
+              <label class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 text-slate-600 dark:text-slate-300 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+                Attach .pdf / .docx
+                <input type="file" accept=".pdf,.doc,.docx,.md" class="hidden" onchange="handleQuickFileAttach('report', this)" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- DELIVERABLE 02: WORKING PROJECT VIDEO & LIVE FLOW DEMO -->
+        <div class="lg:col-span-7 flex flex-col justify-between p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card shadow-sm hover:border-cyan-500/40 transition-all">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">02 &bull; WORKING PROJECT VIDEO</span>
+              <div class="flex items-center gap-2">
+                <button id="toggleDemoModeBtn" type="button" onclick="toggleVideoMode()"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-cyan-500 transition-colors">
+                  Mode: Live Flow Demo
+                </button>
+                <button type="button" onclick="openConfigModal('video')"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-600 hover:bg-cyan-500 text-white transition-colors">
+                  Load Video (.mp4) / Link
+                </button>
+              </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Working Project Flow &amp; Functionalities</h3>
+
+            <!-- Media Player Container -->
+            <div class="mt-4 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-100">
+              <!-- External / Uploaded Video View (hidden until loaded) -->
+              <div id="realVideoContainer" class="hidden aspect-video bg-black flex items-center justify-center">
+                <video id="localVideoPlayer" class="hidden w-full h-full object-contain" controls></video>
+                <iframe id="embedVideoPlayer" class="hidden w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+
+              <!-- Built-in Interactive 4-Stage Streamlit Live Flow Demo -->
+              <div id="liveDemoContainer" class="p-4 sm:p-5">
+                <!-- Mock Streamlit Top Bar -->
+                <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800 text-xs">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span class="ml-2 font-mono text-slate-400">http://127.0.0.1:8504 &mdash; Reunite Streamlit App</span>
+                  </div>
+                  <span id="demoStageBadge" class="font-mono text-[11px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">Stage 1 / 4</span>
+                </div>
+
+                <!-- Dynamic Stage Content -->
+                <div id="demoStageContent" class="min-h-[190px] flex flex-col justify-center">
+                  <!-- Populated by JS -->
+                </div>
+
+                <!-- Stage Controls & Stepper -->
+                <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="setDemoStage(0)" class="demo-step-btn px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors">01 Consent</button>
+                    <button type="button" onclick="setDemoStage(1)" class="demo-step-btn px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors">02 Embed</button>
+                    <button type="button" onclick="setDemoStage(2)" class="demo-step-btn px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors">03 Score</button>
+                    <button type="button" onclick="setDemoStage(3)" class="demo-step-btn px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors">04 Retrieve</button>
+                  </div>
+                  <button id="demoPlayPauseBtn" type="button" onclick="toggleDemoAutoplay()"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
+                    <span id="demoPlayIcon">&#9646;&#9646;</span>
+                    <span id="demoPlayLabel">Pause Tour</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DELIVERABLE 03: COMPRESSED CODE ARCHIVE (.ZIP) + INTERACTIVE FILE EXPLORER -->
+        <div class="lg:col-span-12 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card shadow-sm hover:border-emerald-500/40 transition-all">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">03 &bull; COMPRESSED CODE ARCHIVE</span>
+                <span id="codeStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  Reunite_Five_Models.zip &bull; Python 3 / PyTorch / Streamlit / SQLite
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">Complete Source Code &amp; Interactive Repository Explorer</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="downloadCodeArchive()"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-500/20 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Download Code Archive (.zip)
+              </button>
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold border border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-slate-700 dark:text-slate-200 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+                Attach .zip / Link GitHub
+                <input type="file" accept=".zip,.rar,.7z,.tar,.gz" class="hidden" onchange="handleQuickFileAttach('code', this)" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Interactive File Tree + Inspector -->
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-5">
+            <div class="md:col-span-5 lg:col-span-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 p-3 max-h-72 overflow-y-auto">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 px-2 pb-2 border-b border-slate-200 dark:border-slate-800 mb-2">
+                Reunite_Five_Models/
+              </div>
+              <div id="fileTreeList" class="space-y-1 font-mono text-xs">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+            <div class="md:col-span-7 lg:col-span-8 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 p-5 flex flex-col justify-between">
+              <div id="fileInspectorContent">
+                <!-- Populated by JS -->
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <span>Click any file on the left to inspect its architectural role.</span>
+                <span class="font-mono text-emerald-600 dark:text-emerald-400">32 Test Functions / 34 Cases Verified</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 3 — DEVELOPMENT, MODELS & SCORING ARCHITECTURE
+         ======================================================================= -->
+    <section id="architecture" class="scroll-mt-24 py-12">
+      <div class="mb-8">
+        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-500 dark:text-cyan-400">Engineering &amp; Methodology</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">System Architecture, Five Models &amp; Scoring Recipe</h2>
+      </div>
+
+      <!-- Layered Architecture Diagram -->
+      <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card mb-8">
+        <h3 class="text-sm font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-5">Dual-Layer System Architecture</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+          <!-- Runtime Layer -->
+          <div class="p-4 rounded-xl border border-indigo-500/30 bg-indigo-500/5">
+            <div class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 mb-3">1. RUNTIME STREAMLIT APPLICATION</div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div class="font-mono font-semibold text-slate-900 dark:text-white">app.py</div>
+                <div class="text-slate-500 dark:text-slate-400 mt-0.5">Consent Gate &bull; Gallery &bull; Search &bull; Audit &amp; Live Eval</div>
+              </div>
+              <div class="text-center text-indigo-500 font-mono">&darr; &uarr;</div>
+              <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div class="font-mono font-semibold text-slate-900 dark:text-white">core.py + reunite.db (SQLite)</div>
+                <div class="text-slate-500 dark:text-slate-400 mt-0.5">SHA-256 deduplication, versioned embeddings, Index centering</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shared Inference Layer -->
+          <div class="p-4 rounded-xl border border-cyan-500/30 bg-cyan-500/5 flex flex-col justify-between">
+            <div class="text-xs font-mono font-bold text-cyan-700 dark:text-cyan-400 mb-3">2. SHARED MODEL INFERENCE LAYER</div>
+            <div class="p-3.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-2">
+              <div class="font-mono font-semibold text-slate-900 dark:text-white">models.py &amp; external_weights.py</div>
+              <p class="text-slate-500 dark:text-slate-400">Unified wrapper exposing identical embedding APIs across all 5 backends:</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-mono">ArcFace R50</span>
+                <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-mono">CVLFace ViT</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-mono">TransFace-S</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono">AdaFace IR50</span>
+                <span class="px-2 py-0.5 rounded bg-slate-500/15 text-slate-700 dark:text-slate-300 font-mono">PCA + KNN</span>
+              </div>
+            </div>
+            <div class="mt-3 p-2.5 rounded-lg bg-white/70 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              Weights: InsightFace buffalo_l + weights/{adaface, transface, cvlface_vit}
+            </div>
+          </div>
+
+          <!-- Offline Experiment Layer -->
+          <div class="p-4 rounded-xl border border-amber-500/30 bg-amber-500/5">
+            <div class="text-xs font-mono font-bold text-amber-700 dark:text-amber-400 mb-3">3. OFFLINE EXPERIMENT PIPELINE</div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div class="font-mono font-semibold text-slate-900 dark:text-white">FG-NET (1,002 Originals)</div>
+                <div class="text-slate-500 dark:text-slate-400 mt-0.5">Strict regex parser &bull; 5-seed enrolled/absent splits</div>
+              </div>
+              <div class="text-center text-amber-500 font-mono">&darr;</div>
+              <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div class="font-mono font-semibold text-slate-900 dark:text-white">optimize_models.py &amp; Builders</div>
+                <div class="text-slate-500 dark:text-slate-400 mt-0.5">LOIO calibration &rarr; results_v2 / results_recipe / results_final</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Five Evaluated Models Grid -->
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Five Evaluated Recognition Models (Protocol A Recall@1)</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+        <!-- ArcFace -->
+        <div class="p-4 rounded-2xl border border-indigo-500/30 bg-white/85 dark:bg-slate-900/75 glass-card flex flex-col justify-between">
+          <div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">ResNet-50 CNN</span>
+            <h4 class="mt-2 font-bold text-slate-900 dark:text-white">ArcFace R50</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">InsightFace <code class="font-mono">buffalo_l</code> &bull; Additive Angular Margin</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div class="text-xs text-slate-500">65.9% &rarr; <span class="text-base font-extrabold font-mono text-indigo-600 dark:text-indigo-400">71.5%</span></div>
+            <div class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">+5.5 pts (Rank #1)</div>
+          </div>
+        </div>
+
+        <!-- CVLFace -->
+        <div class="p-4 rounded-2xl border border-cyan-500/30 bg-white/85 dark:bg-slate-900/75 glass-card flex flex-col justify-between">
+          <div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">ViT-Base</span>
+            <h4 class="mt-2 font-bold text-slate-900 dark:text-white">CVLFace ViT-Base</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">WebFace4M &bull; Calibrated Blend Pooling</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div class="text-xs text-slate-500">57.4% &rarr; <span class="text-base font-extrabold font-mono text-cyan-600 dark:text-cyan-400">69.0%</span></div>
+            <div class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">+11.7 pts (Peak Gain)</div>
+          </div>
+        </div>
+
+        <!-- TransFace-S -->
+        <div class="p-4 rounded-2xl border border-emerald-500/30 bg-white/85 dark:bg-slate-900/75 glass-card flex flex-col justify-between">
+          <div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">ViT-Small</span>
+            <h4 class="mt-2 font-bold text-slate-900 dark:text-white">TransFace-S</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Glint360K &bull; Patch Aug + Hard-Sample Mining</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div class="text-xs text-slate-500">60.1% &rarr; <span class="text-base font-extrabold font-mono text-emerald-600 dark:text-emerald-400">67.2%</span></div>
+            <div class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">+7.1 pts (68.1% no-flip)</div>
+          </div>
+        </div>
+
+        <!-- AdaFace -->
+        <div class="p-4 rounded-2xl border border-amber-500/30 bg-white/85 dark:bg-slate-900/75 glass-card flex flex-col justify-between">
+          <div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">IR-50 CNN</span>
+            <h4 class="mt-2 font-bold text-slate-900 dark:text-white">AdaFace IR50</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">WebFace4M &bull; Quality-Adaptive Margin</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div class="text-xs text-slate-500">55.5% &rarr; <span class="text-base font-extrabold font-mono text-amber-600 dark:text-amber-400">62.3%</span></div>
+            <div class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">+6.8 pts (Unified Recipe)</div>
+          </div>
+        </div>
+
+        <!-- PCA -->
+        <div class="p-4 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white/85 dark:bg-slate-900/75 glass-card flex flex-col justify-between">
+          <div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-500/15 text-slate-600 dark:text-slate-300">Linear Baseline</span>
+            <h4 class="mt-2 font-bold text-slate-900 dark:text-white">PCA + KNN</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Eigenfaces (65 comps) &bull; Fitted on Gallery</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div class="text-xs text-slate-500">6.4% &rarr; <span class="text-base font-extrabold font-mono text-slate-600 dark:text-slate-300">6.4%</span></div>
+            <div class="text-[11px] font-mono text-slate-500">Sanity-check lower bound</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- No-Retraining Unified Scoring Recipe -->
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Training-Free Unified Scoring Recipe</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/65">
+          <div class="font-mono text-xs font-bold text-indigo-500">01 &bull; 2REF</div>
+          <div class="mt-1 font-semibold text-sm text-slate-900 dark:text-white">Two Older References</div>
+          <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400">Enrolls two older gallery photos per identity to stabilize cross-age anchoring.</p>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/65">
+          <div class="font-mono text-xs font-bold text-cyan-500">02 &bull; POOLING</div>
+          <div class="mt-1 font-semibold text-sm text-slate-900 dark:text-white">Reference Score Pooling</div>
+          <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400"><code class="font-mono">max</code> pooling in the unified recipe; calibrated <code class="font-mono">blend</code> pooling for CVLFace ViT.</p>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/65">
+          <div class="font-mono text-xs font-bold text-emerald-500">03 &bull; FLIP TTA</div>
+          <div class="mt-1 font-semibold text-sm text-slate-900 dark:text-white">Horizontal Flip TTA</div>
+          <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400">Averages original and mirrored embeddings before L2 normalization to cut pose noise.</p>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/65">
+          <div class="font-mono text-xs font-bold text-amber-500">04 &bull; CENTERING</div>
+          <div class="mt-1 font-semibold text-sm text-slate-900 dark:text-white">Gallery-Mean Centering</div>
+          <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400">Subtracts per-<code class="font-mono">Index</code> gallery mean to remove archival offset (active when &ge; 10 IDs).</p>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/65">
+          <div class="font-mono text-xs font-bold text-rose-500">05 &bull; MARGIN + LOIO</div>
+          <div class="mt-1 font-semibold text-sm text-slate-900 dark:text-white">Margin (w=1.0) &amp; LOIO</div>
+          <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400">Rewards top-1 vs top-2 gap and calibrates open-set thresholds via leave-one-identity-out.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 4 — INTERACTIVE EXPERIMENTAL RESULTS & EDA DASHBOARD
+         ======================================================================= -->
+    <section id="results" class="scroll-mt-24 py-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-500 dark:text-cyan-400">Empirical Benchmarks</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Interactive Results &amp; FG-NET EDA Dashboard</h2>
+        </div>
+
+        <!-- Protocol Switcher Tabs -->
+        <div class="inline-flex p-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900/90 self-start">
+          <button type="button" onclick="switchResultsTab('protoA')" id="tabBtn-protoA"
+            class="res-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white shadow">
+            Protocol A (5-Seed)
+          </button>
+          <button type="button" onclick="switchResultsTab('crossProto')" id="tabBtn-crossProto"
+            class="res-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            Protocols A, B &amp; C
+          </button>
+          <button type="button" onclick="switchResultsTab('eda')" id="tabBtn-eda"
+            class="res-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            Dataset &amp; EDA
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: PROTOCOL A (PRIMARY 5-SEED SPLIT) -->
+      <div id="tabPanel-protoA" class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Baseline vs. Final Recall@1 (%)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Mean over 5 independent FG-NET random splits</p>
+            <div class="h-64"><canvas id="chartProtoARecall"></canvas></div>
+          </div>
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Open-Set Performance (Final Configuration)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Correct-ID %, FPIR %, and Score Separation AUC (&times;100)</p>
+            <div class="h-64"><canvas id="chartProtoAOpenSet"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Full Verified Protocol A Table -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <span class="text-sm font-bold text-slate-900 dark:text-white">Protocol A Verified Multi-Seed Summary — Mean (SD)</span>
+            <span class="text-xs font-mono text-slate-500">5 Random Seeds &bull; Open-Set</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-950/70 text-slate-500 dark:text-slate-400 font-mono text-xs uppercase">
+                <tr>
+                  <th class="px-5 py-3">Model</th>
+                  <th class="px-4 py-3">Baseline R@1</th>
+                  <th class="px-4 py-3">Final R@1</th>
+                  <th class="px-4 py-3">Final R@5</th>
+                  <th class="px-4 py-3">Correct-ID %</th>
+                  <th class="px-4 py-3">FPIR %</th>
+                  <th class="px-4 py-3">AUC</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                <tr class="hover:bg-indigo-500/5">
+                  <td class="px-5 py-3 font-sans font-semibold text-slate-900 dark:text-white">ArcFace R50</td>
+                  <td class="px-4 py-3 text-slate-500">65.9 (2.8)</td>
+                  <td class="px-4 py-3 font-bold text-indigo-600 dark:text-indigo-400">71.5 (2.9)</td>
+                  <td class="px-4 py-3">89.9 (3.2)</td>
+                  <td class="px-4 py-3 text-emerald-600 dark:text-emerald-400">51.2 (5.8)</td>
+                  <td class="px-4 py-3">5.2 (1.5)</td>
+                  <td class="px-4 py-3 font-semibold">0.809 (0.035)</td>
+                </tr>
+                <tr class="hover:bg-indigo-500/5">
+                  <td class="px-5 py-3 font-sans font-semibold text-slate-900 dark:text-white">CVLFace ViT-Base</td>
+                  <td class="px-4 py-3 text-slate-500">57.4 (5.8)</td>
+                  <td class="px-4 py-3 font-bold text-cyan-600 dark:text-cyan-400">69.0 (3.3)</td>
+                  <td class="px-4 py-3">86.2 (3.2)</td>
+                  <td class="px-4 py-3">33.5 (5.9)</td>
+                  <td class="px-4 py-3">4.9 (2.8)</td>
+                  <td class="px-4 py-3">0.750 (0.018)</td>
+                </tr>
+                <tr class="hover:bg-indigo-500/5">
+                  <td class="px-5 py-3 font-sans font-semibold text-slate-900 dark:text-white">TransFace-S</td>
+                  <td class="px-4 py-3 text-slate-500">60.1 (4.6)</td>
+                  <td class="px-4 py-3 font-bold text-emerald-600 dark:text-emerald-400">67.2 (5.6)</td>
+                  <td class="px-4 py-3">87.4 (2.8)</td>
+                  <td class="px-4 py-3">31.6 (5.2)</td>
+                  <td class="px-4 py-3 text-emerald-600 dark:text-emerald-400">2.7 (2.9)</td>
+                  <td class="px-4 py-3">0.769 (0.023)</td>
+                </tr>
+                <tr class="hover:bg-indigo-500/5">
+                  <td class="px-5 py-3 font-sans font-semibold text-slate-900 dark:text-white">AdaFace IR50</td>
+                  <td class="px-4 py-3 text-slate-500">55.5 (3.9)</td>
+                  <td class="px-4 py-3 font-bold text-amber-600 dark:text-amber-400">62.3 (5.6)</td>
+                  <td class="px-4 py-3">83.1 (3.3)</td>
+                  <td class="px-4 py-3">37.7 (4.1)</td>
+                  <td class="px-4 py-3">4.6 (3.7)</td>
+                  <td class="px-4 py-3">0.756 (0.019)</td>
+                </tr>
+                <tr class="hover:bg-indigo-500/5">
+                  <td class="px-5 py-3 font-sans font-semibold text-slate-600 dark:text-slate-400">PCA + KNN</td>
+                  <td class="px-4 py-3 text-slate-500">6.4 (2.5)</td>
+                  <td class="px-4 py-3 text-slate-500">6.4 (2.5)</td>
+                  <td class="px-4 py-3 text-slate-500">17.8 (2.6)</td>
+                  <td class="px-4 py-3 text-slate-500">0.3 (0.7)</td>
+                  <td class="px-4 py-3 text-slate-500">4.1 (2.2)</td>
+                  <td class="px-4 py-3 text-slate-500">0.504 (0.014)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CROSS-PROTOCOL COMPARISON (A, B & C) -->
+      <div id="tabPanel-crossProto" class="hidden space-y-6">
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Recall@1 (%) Across Protocols A, B, and C</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Protocol A (5-seed mean) vs. Protocol B (eval_data_age_2ref_gap0, n=82) vs. Protocol C (Manual Young-Reference, n=82)</p>
+          <div class="h-72"><canvas id="chartCrossProto"></canvas></div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-bold text-slate-900 dark:text-white">Single-Run 82-Query Benchmarks, Wilson 95% CIs &amp; Latency</span>
+            <span class="text-xs text-slate-500">Overlapping CIs confirm only Neural &gg; PCA is statistically solid on n=82</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-950/70 text-slate-500 dark:text-slate-400 font-mono text-xs uppercase">
+                <tr>
+                  <th class="px-5 py-3">Model</th>
+                  <th class="px-4 py-3">Proto B R@1</th>
+                  <th class="px-4 py-3">Proto C R@1</th>
+                  <th class="px-4 py-3">Proto C R@5</th>
+                  <th class="px-4 py-3">95% Wilson CI (C)</th>
+                  <th class="px-4 py-3">App Latency (C)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                <tr><td class="px-5 py-3 font-sans font-semibold">ArcFace R50</td><td class="px-4 py-3">50.0%</td><td class="px-4 py-3 font-bold text-indigo-500">65.9%</td><td class="px-4 py-3">85.4%</td><td class="px-4 py-3">55.1% – 75.2%</td><td class="px-4 py-3">448 ms</td></tr>
+                <tr><td class="px-5 py-3 font-sans font-semibold">TransFace-S</td><td class="px-4 py-3">41.5%</td><td class="px-4 py-3 font-bold text-emerald-500">58.5%</td><td class="px-4 py-3">74.4%</td><td class="px-4 py-3">47.7% – 68.6%</td><td class="px-4 py-3">577 ms</td></tr>
+                <tr><td class="px-5 py-3 font-sans font-semibold">CVLFace ViT-Base</td><td class="px-4 py-3 font-bold text-cyan-500">52.4%</td><td class="px-4 py-3">56.1%</td><td class="px-4 py-3">78.0%</td><td class="px-4 py-3">45.3% – 66.3%</td><td class="px-4 py-3">1,217 ms</td></tr>
+                <tr><td class="px-5 py-3 font-sans font-semibold">AdaFace IR50</td><td class="px-4 py-3">39.0%</td><td class="px-4 py-3">54.9%</td><td class="px-4 py-3">74.4%</td><td class="px-4 py-3">44.1% – 65.2%</td><td class="px-4 py-3">474 ms</td></tr>
+                <tr><td class="px-5 py-3 font-sans font-semibold text-slate-500">PCA + KNN</td><td class="px-4 py-3 text-slate-500">2.4%</td><td class="px-4 py-3 text-slate-500">9.8%</td><td class="px-4 py-3 text-slate-500">18.3%</td><td class="px-4 py-3 text-slate-500">5.0% – 18.1%</td><td class="px-4 py-3 text-slate-500">3 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: DATASET & EDA INSIGHTS -->
+      <div id="tabPanel-eda" class="hidden space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75">
+            <div class="text-xs font-mono text-indigo-500">EXTREME CROSS-AGE GAP</div>
+            <div class="mt-1 text-2xl font-extrabold font-mono text-slate-900 dark:text-white">23 Years</div>
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Median closest age gap. Gallery median age is <strong>25.5 yrs</strong> vs. Query median age <strong>2.0 yrs</strong>.</p>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75">
+            <div class="text-xs font-mono text-rose-500">INFANT / TODDLER SKEW</div>
+            <div class="mt-1 text-2xl font-extrabold font-mono text-slate-900 dark:text-white">82.9%</div>
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">68 of 82 test queries depict infants/toddlers under age 4 matched against adult references.</p>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75">
+            <div class="text-xs font-mono text-emerald-500">DATA HYGIENE</div>
+            <div class="mt-1 text-2xl font-extrabold font-mono text-slate-900 dark:text-white">100% Clean</div>
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Regex <code class="font-mono">FILENAME</code> filter excluded 3 non-FG-NET files; 1 multi-face image (<code class="font-mono">063A00.JPG</code>) skipped.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Leakage-Free Split (n=279)</h3>
+            <p class="text-xs text-slate-500 mb-3">Strict enrolled vs. absent separation</p>
+            <div class="h-56"><canvas id="chartEdaSplit"></canvas></div>
+          </div>
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Test Query Age Groups (n=82)</h3>
+            <p class="text-xs text-slate-500 mb-3">Dominated by early-childhood probes</p>
+            <div class="h-56"><canvas id="chartEdaAges"></canvas></div>
+          </div>
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">4-Model Neural Consensus (n=82)</h3>
+            <p class="text-xs text-slate-500 mb-3">Hard cases are shared across backbones</p>
+            <div class="h-56"><canvas id="chartEdaConsensus"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 5 — DEPLOYMENT, VERIFICATION & REPRODUCIBILITY
+         ======================================================================= -->
+    <section id="deployment" class="scroll-mt-24 py-12">
+      <div class="mb-8">
+        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-500 dark:text-cyan-400">Operations &amp; Quality Assurance</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Deployment Process, Privacy Controls &amp; Runbook</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card">
+          <div class="text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400 mb-2">LOCAL STREAMLIT EXECUTION</div>
+          <h3 class="font-bold text-slate-900 dark:text-white">Loopback Server (127.0.0.1:8504)</h3>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Launched headlessly via <code class="font-mono">launch.py</code> on Windows with Gallery, Search, and Audit tabs. Executed locally as a research prototype; no public cloud deployment is documented.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card">
+          <div class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 mb-2">PRIVACY &amp; INTEGRITY</div>
+          <h3 class="font-bold text-slate-900 dark:text-white">Consent, Hashing &amp; Versioning</h3>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Enforces research-consent confirmation, anonymous <code class="font-mono">anon_id</code> keys, unique SHA-256 file hashing to reject duplicates, and a versioned SQLite <code class="font-mono">embeddings</code> table.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card">
+          <div class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 mb-2">AUTOMATED VERIFICATION</div>
+          <h3 class="font-bold text-slate-900 dark:text-white">34 / 34 Test Cases Passing</h3>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <code class="font-mono">test_models.py</code> contains 32 test functions (34 parametrized cases) verifying PCA constraints, SQLite CRUD, centering, and UI logic (31 pass / 3 skip without PyTorch).
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Copy-Paste Runbook -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-100 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono text-cyan-400">1. Environment &amp; Weight Provisioning</span>
+            <button type="button" onclick="copyText(this, 'pip install -r requirements.txt\npip install -r requirements-models.txt\npython setup_weights.py\npython convert_transface.py')"
+              class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 hover:bg-indigo-600 text-slate-200 transition-colors">Copy</button>
+          </div>
+          <pre class="text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed"><code>pip install -r requirements.txt
+pip install -r requirements-models.txt
+python setup_weights.py
+python convert_transface.py</code></pre>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-100 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono text-emerald-400">2. Launch Local App &amp; Run 5-Seed Evaluation</span>
+            <button type="button" onclick="copyText(this, 'python launch.py\n# Open http://127.0.0.1:8504\n\npython optimize_models.py --fgnet D:\\Downloads\\archive\\FGNET\\images --output results_final --final')"
+              class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 hover:bg-indigo-600 text-slate-200 transition-colors">Copy</button>
+          </div>
+          <pre class="text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed"><code>python launch.py
+# Open http://127.0.0.1:8504
+
+python optimize_models.py --fgnet D:\Downloads\archive\FGNET\images --output results_final --final</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 6 — TEAM & ACADEMIC SUPERVISION
+         ======================================================================= -->
+    <section id="team" class="scroll-mt-24 py-12">
+      <div class="mb-8">
+        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-500 dark:text-cyan-400">People &amp; Organization</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Academic Supervision &amp; Engineering Team</h2>
+      </div>
+
+      <!-- Supervision Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div class="p-5 rounded-2xl border border-indigo-500/30 bg-indigo-500/5">
+          <div class="text-xs font-mono uppercase text-indigo-600 dark:text-indigo-400">Project Supervisor</div>
+          <div class="mt-1.5 text-lg font-bold text-slate-900 dark:text-white">Prof. Medhat Awad-Allah</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">Academic Supervision &amp; Research Guidance</div>
+        </div>
+        <div class="p-5 rounded-2xl border border-cyan-500/30 bg-cyan-500/5">
+          <div class="text-xs font-mono uppercase text-cyan-700 dark:text-cyan-400">Submitted To</div>
+          <div class="mt-1.5 text-lg font-bold text-slate-900 dark:text-white">Eng. Noor El-Din Magdy</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">Technical Review &amp; Evaluation</div>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70">
+          <div class="text-xs font-mono uppercase text-slate-500">Institution &amp; Department</div>
+          <div class="mt-1.5 text-base font-bold text-slate-900 dark:text-white">Faculty of Engineering, Capital University</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">4th Year &bull; Electronics &amp; Communication Engineering</div>
+        </div>
+      </div>
+
+      <!-- 6-Member Team Roster (Arabic RTL with Cairo Font) -->
+      <h3 class="text-sm font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Project Team Members (6 Engineers)</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 flex items-center justify-between gap-3">
+          <span class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">01</span>
+          <span dir="rtl" class="font-arabic font-bold text-base text-slate-900 dark:text-white text-right">محمد نصرالدين محمد مجدى محمد</span>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 flex items-center justify-between gap-3">
+          <span class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">02</span>
+          <span dir="rtl" class="font-arabic font-bold text-base text-slate-900 dark:text-white text-right">سيف الدين ياسر محمد</span>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 flex items-center justify-between gap-3">
+          <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">03</span>
+          <span dir="rtl" class="font-arabic font-bold text-base text-slate-900 dark:text-white text-right">رانا يحى حماد زكريا</span>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 flex items-center justify-between gap-3">
+          <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">04</span>
+          <span dir="rtl" class="font-arabic font-bold text-base text-slate-900 dark:text-white text-right">اسماء صابر عبد المقصود</span>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 flex items-center justify-between gap-3">
+          <span class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">05</span>
+          <span dir="rtl" class="font-arabic font-bold text-base text-slate-900 dark:text-white text-right">سيف جميل عابدين</span>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 flex items-center justify-between gap-3">
+          <span class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">06</span>
+          <span dir="rtl" class="font-arabic font-bold text-base text-slate-900 dark:text-white text-right">عمر محمد عبدالسلام عبدالصمد</span>
+        </div>
+      </div>
+
+      <!-- Functional Squad Architecture (3 Sub-Teams) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold text-indigo-500">TEAM 1 &mdash; RECOGNITION</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">2 Members</span>
+          </div>
+          <div class="text-xs font-mono text-slate-700 dark:text-slate-300 mb-2">ArcFace + AdaFace &bull; TransFace + CVLFace + PCA</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Model execution, checkpoint conversion, embedding extraction, and comparative benchmarking.</p>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold text-emerald-500">TEAM 2 &mdash; CORE SYSTEM</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">2 Members</span>
+          </div>
+          <div class="text-xs font-mono text-slate-700 dark:text-slate-300 mb-2">Dataset + Preprocessing &bull; Matching + Scoring + Threshold</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">FG-NET pipeline, gallery-mean centering, margin scoring, and LOIO threshold calibration.</p>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono font-bold text-cyan-500">TEAM 3 &mdash; APPLICATION</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">2 Members</span>
+          </div>
+          <div class="text-xs font-mono text-slate-700 dark:text-slate-300 mb-2">Backend + Database &bull; Frontend + Evaluation</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">SQLite persistence, SHA-256 indexing, Streamlit UI, and live multi-model evaluation dashboard.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       SECTION 7 — FOOTER
+       ======================================================================= -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-950/80 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+          <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="20" stroke="#6366f1" stroke-width="2" stroke-dasharray="5 4"/>
+            <path d="M16 18.5C16 14.5 19.6 12 24 12C28.4 12 32 14.5 32 18.5V24.5C32 29.8 28.5 34.2 24 36C19.5 34.2 16 29.8 16 24.5V18.5Z" stroke="#06b6d4" stroke-width="2"/>
+          </svg>
+          <div>
+            <div class="font-extrabold tracking-wider text-sm text-slate-900 dark:text-white">REUNITE</div>
+            <div class="text-xs text-slate-500">Faculty of Engineering, Capital University &bull; ECE 4th Year</div>
+          </div>
+        </div>
+        <div class="text-xs font-mono text-slate-500">Submission Date: December 2026</div>
+      </div>
+      <div class="mt-6 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+        <span class="font-semibold text-slate-700 dark:text-slate-300">Key References:</span>
+        Lanitis et al. (2002) FG-NET (IEEE TPAMI) &bull;
+        Deng et al. (2019) ArcFace (CVPR) &bull;
+        Kim et al. (2022) AdaFace (CVPR) &bull;
+        Dan et al. (2023) TransFace (ICCV) &bull;
+        Dosovitskiy et al. (2021) ViT (ICLR) &bull;
+        Turk &amp; Pentland (1991) Eigenfaces (J. Cogn. Neurosci.).
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       MODAL 1 — INTERACTIVE REPORT READER
+       ======================================================================= -->
+  <div id="reportModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="print-expand w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
+      <div class="no-print px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div>
+          <h3 class="font-bold text-slate-900 dark:text-white">Reunite Final Project Report — Interactive Reader</h3>
+          <p class="text-xs text-slate-500">Faculty of Engineering, Capital University &bull; December 2026</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
+            Print / Save as PDF
+          </button>
+          <button type="button" onclick="closeModal('reportModal')"
+            class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">&times;</button>
+        </div>
+      </div>
+
+      <!-- Report Tabs -->
+      <div class="no-print px-6 pt-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-semibold">
+        <button type="button" onclick="setReportTab(0)" class="rep-tab-btn px-3 py-2 border-b-2 border-indigo-500 text-indigo-600 dark:text-indigo-400">Executive Summary</button>
+        <button type="button" onclick="setReportTab(1)" class="rep-tab-btn px-3 py-2 border-b-2 border-transparent text-slate-500">Development &amp; Scoring</button>
+        <button type="button" onclick="setReportTab(2)" class="rep-tab-btn px-3 py-2 border-b-2 border-transparent text-slate-500">Results &amp; EDA</button>
+        <button type="button" onclick="setReportTab(3)" class="rep-tab-btn px-3 py-2 border-b-2 border-transparent text-slate-500">Deployment &amp; Verification</button>
+      </div>
+
+      <div id="reportTabBody" class="p-6 overflow-y-auto text-sm text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 2 — CONFIGURE SUBMISSION LINKS & EXPORT STANDALONE HTML
+       ======================================================================= -->
+  <div id="configModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-slate-900 dark:text-white">Configure Submission Links</h3>
+          <p class="text-xs text-slate-500">Paste Google Drive / GitHub / YouTube URLs or attach local files, then export.</p>
+        </div>
+        <button type="button" onclick="closeModal('configModal')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">&times;</button>
+      </div>
+
+      <div class="p-6 space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">01. Report URL (PDF / DOCX / Google Drive)</label>
+          <input id="cfgReportUrl" type="url" placeholder="https://drive.google.com/file/d/..."
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">02. Demo Video URL (YouTube / Google Drive / Direct .mp4)</label>
+          <input id="cfgVideoUrl" type="url" placeholder="https://www.youtube.com/watch?v=... or local .mp4 below"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono focus:outline-none focus:border-cyan-500" />
+          <label class="mt-2 inline-flex items-center gap-2 text-xs text-cyan-600 dark:text-cyan-400 cursor-pointer hover:underline">
+            <span>Or select local .mp4 / .webm file for immediate preview</span>
+            <input type="file" accept="video/mp4,video/webm" class="hidden" onchange="handleQuickFileAttach('video', this)" />
+          </label>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">03. Compressed Code Archive URL (.zip / GitHub Release)</label>
+          <input id="cfgCodeUrl" type="url" placeholder="https://github.com/.../Reunite_Five_Models.zip"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono focus:outline-none focus:border-emerald-500" />
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-950/50">
+        <button type="button" onclick="exportConfiguredHtml()"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20 transition-colors">
+          Export Configured HTML
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeModal('configModal')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white">Cancel</button>
+          <button type="button" onclick="saveConfigLinks()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">Save Links</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl border border-slate-700 dark:border-slate-200"></div>
+
+  <!-- =======================================================================
+       APPLICATION SCRIPT
+       ======================================================================= -->
+  <script>
+    // Persisted submission links (overwritten cleanly when exporting standalone HTML)
+    const SUBMISSION_CONFIG = /*__REUNITE_CONFIG__*/{
+      reportUrl: "",
+      videoUrl: "",
+      codeUrl: ""
+    }/*__END_CONFIG__*/;
+
+    const localFiles = { report: null, video: null, code: null };
+    let videoMode = 'demo'; // 'demo' | 'video'
+    let demoStage = 0;
+    let demoTimer = null;
+    let charts = {};
+
+    // =========================================================================
+    // TOAST HELPER (No alert()/confirm())
+    // =========================================================================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    // =========================================================================
+    // CLIPBOARD COPY (iFrame-safe via execCommand)
+    // =========================================================================
+    function copyText(btn, text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = orig), 1600);
+        showToast('Command copied to clipboard.');
+      } catch (e) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // THEME TOGGLE (DARK / LIGHT)
+    // =========================================================================
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      renderAllCharts();
+    });
+
+    // =========================================================================
+    // LIVE 4-STAGE STREAMLIT DEMO WALKTHROUGH
+    // =========================================================================
+    const DEMO_STAGES = [
+      {
+        title: 'Stage 1: Consent Gate & Multi-Image Gallery Indexing',
+        html: `
+          <div class="space-y-3 text-xs">
+            <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 flex items-center gap-2">
+              <span class="font-bold">&#10003;</span>
+              <span>"I confirm all images used are consented or properly licensed for research"</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 font-mono">
+              <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
+                <div class="text-slate-400">SHA-256 Deduplication</div>
+                <div class="mt-1 text-emerald-400 font-bold">0 Duplicates Rejected</div>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-900 border border-slate-800">
+                <div class="text-slate-400">Indexed Gallery</div>
+                <div class="mt-1 text-cyan-400 font-bold">164 Images / 82 IDs</div>
+              </div>
+            </div>
+          </div>`
+      },
+      {
+        title: 'Stage 2: 5-Model Parallel Embedding Extraction',
+        html: `
+          <div class="space-y-2 text-xs font-mono">
+            <div class="flex justify-between p-2 rounded bg-slate-900 border border-slate-800"><span>ArcFace R50 (buffalo_l)</span><span class="text-indigo-400">512-D &bull; 448 ms</span></div>
+            <div class="flex justify-between p-2 rounded bg-slate-900 border border-slate-800"><span>AdaFace IR50 (WebFace4M)</span><span class="text-amber-400">512-D &bull; 474 ms</span></div>
+            <div class="flex justify-between p-2 rounded bg-slate-900 border border-slate-800"><span>TransFace-S (Glint360K)</span><span class="text-emerald-400">ViT-S &bull; 577 ms</span></div>
+            <div class="flex justify-between p-2 rounded bg-slate-900 border border-slate-800"><span>CVLFace ViT-Base (WebFace4M)</span><span class="text-cyan-400">ViT-B &bull; 1,217 ms</span></div>
+            <div class="flex justify-between p-2 rounded bg-slate-900 border border-slate-800"><span>PCA + KNN (Eigenfaces)</span><span class="text-slate-400">65-D &bull; 3 ms</span></div>
+          </div>`
+      },
+      {
+        title: 'Stage 3: Training-Free Unified Scoring Pipeline',
+        html: `
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-mono">
+            <div class="p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/30"><div class="text-indigo-300 font-bold">2 Older Refs</div><div class="text-slate-400 mt-0.5">max / blend pool</div></div>
+            <div class="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30"><div class="text-cyan-300 font-bold">Flip TTA</div><div class="text-slate-400 mt-0.5">Mirror averaged</div></div>
+            <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30"><div class="text-emerald-300 font-bold">Centering</div><div class="text-slate-400 mt-0.5">Per-Index (&ge;10 IDs)</div></div>
+            <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30"><div class="text-amber-300 font-bold">Margin w=1.0</div><div class="text-slate-400 mt-0.5">s1 + (s1 - s2)</div></div>
+            <div class="col-span-2 p-2.5 rounded-lg bg-slate-900 border border-slate-800"><div class="text-slate-200 font-bold">LOIO Open-Set Threshold</div><div class="text-slate-400 mt-0.5">Leave-one-identity-out calibration</div></div>
+          </div>`
+      },
+      {
+        title: 'Stage 4: Ranked Cross-Age Retrieval & Audit Output (Protocol C)',
+        html: `
+          <div class="space-y-2.5 text-xs">
+            <div class="font-mono text-slate-400">Gallery: <span class="text-white">164 images / 82 identities</span> &bull; Queries: <span class="text-white">82</span></div>
+            <div class="space-y-1.5 font-mono">
+              <div class="flex items-center justify-between p-2 rounded bg-indigo-500/15 border border-indigo-500/30">
+                <span class="font-bold text-white">ArcFace R50 (buffalo_l)</span>
+                <span class="text-indigo-300">R@1: 65.9% &bull; R@5: 85.4%</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded bg-slate-900 border border-slate-800">
+                <span>TransFace-S (Glint360K)</span>
+                <span class="text-emerald-300">R@1: 58.5% &bull; R@5: 74.4%</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded bg-slate-900 border border-slate-800">
+                <span>CVLFace ViT-Base (WebFace4M)</span>
+                <span class="text-cyan-300">R@1: 56.1% &bull; R@5: 78.0%</span>
+              </div>
+            </div>
+          </div>`
+      }
+    ];
+
+    function setDemoStage(idx) {
+      demoStage = idx;
+      document.getElementById('demoStageBadge').textContent = `Stage ${idx + 1} / 4`;
+      document.getElementById('demoStageContent').innerHTML =
+        `<div class="text-xs font-semibold text-cyan-400 mb-3">${DEMO_STAGES[idx].title}</div>` + DEMO_STAGES[idx].html;
+      document.querySelectorAll('.demo-step-btn').forEach((btn, i) => {
+        btn.className = i === idx
+          ? 'demo-step-btn px-2.5 py-1 rounded-md text-[11px] font-mono bg-indigo-600 text-white transition-colors'
+          : 'demo-step-btn px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-400 hover:text-white transition-colors';
+      });
+    }
+
+    function toggleDemoAutoplay() {
+      const icon = document.getElementById('demoPlayIcon');
+      const label = document.getElementById('demoPlayLabel');
+      if (demoTimer) {
+        clearInterval(demoTimer);
+        demoTimer = null;
+        icon.innerHTML = '&#9654;';
+        label.textContent = 'Play Tour';
+      } else {
+        demoTimer = setInterval(() => setDemoStage((demoStage + 1) % DEMO_STAGES.length), 4200);
+        icon.innerHTML = '&#9646;&#9646;';
+        label.textContent = 'Pause Tour';
+      }
+    }
+
+    function toggleVideoMode() {
+      const hasReal = Boolean(localFiles.video || SUBMISSION_CONFIG.videoUrl);
+      if (!hasReal) {
+        openConfigModal('video');
+        return;
+      }
+      videoMode = videoMode === 'demo' ? 'video' : 'demo';
+      syncVideoView();
+    }
+
+    function syncVideoView() {
+      const realBox = document.getElementById('realVideoContainer');
+      const demoBox = document.getElementById('liveDemoContainer');
+      const localVid = document.getElementById('localVideoPlayer');
+      const embedVid = document.getElementById('embedVideoPlayer');
+      const modeBtn = document.getElementById('toggleDemoModeBtn');
+
+      if (videoMode === 'video' && (localFiles.video || SUBMISSION_CONFIG.videoUrl)) {
+        demoBox.classList.add('hidden');
+        realBox.classList.remove('hidden');
+        modeBtn.textContent = 'Switch to Live Flow Demo';
+        if (localFiles.video) {
+          embedVid.classList.add('hidden');
+          localVid.classList.remove('hidden');
+          localVid.src = localFiles.video.url;
+        } else {
+          const url = SUBMISSION_CONFIG.videoUrl.trim();
+          if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+            embedVid.classList.add('hidden');
+            localVid.classList.remove('hidden');
+            localVid.src = url;
+          } else {
+            localVid.classList.add('hidden');
+            embedVid.classList.remove('hidden');
+            embedVid.src = toEmbedUrl(url);
+          }
+        }
+      } else {
+        realBox.classList.add('hidden');
+        demoBox.classList.remove('hidden');
+        modeBtn.textContent = 'Mode: Live Flow Demo';
+      }
+    }
+
+    function toEmbedUrl(url) {
+      const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
+      if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+      const gd = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+      if (gd) return `https://drive.google.com/file/d/${gd[1]}/preview`;
+      return url;
+    }
+
+    // =========================================================================
+    // INTERACTIVE REPOSITORY FILE EXPLORER
+    // =========================================================================
+    const REPO_FILES = [
+      { name: 'app.py', tag: 'Streamlit UI', desc: 'Interactive web interface featuring the research consent gate, multi-file Gallery uploader, side-by-side 5-model Search view, Audit review tab, and live Batch Evaluation dashboard with CSV export.' },
+      { name: 'core.py', tag: 'Core Engine', desc: 'Owns the SQLite schema (images + versioned embeddings tables), SHA-256 duplicate rejection, lightweight _add_col migrations, per-gallery Index class (centering active at >=10 IDs), scoring, and evaluation.' },
+      { name: 'models.py', tag: 'Model Wrappers', desc: 'Provides a single uniform interface over ArcFace R50 (buffalo_l), AdaFace IR50, TransFace-S, CVLFace ViT-Base, and PCA + KNN (eigenfaces, requiring >=3 gallery images).' },
+      { name: 'external_weights.py', tag: 'Weights Loader', desc: 'Loads externally provisioned neural checkpoints (AdaFace, TransFace-S, CVLFace ViT-Base) from the local weights/ directory.' },
+      { name: 'optimize_models.py', tag: 'Experiment Driver', desc: 'Offline multi-seed benchmark engine: ingests FG-NET via strict regex (read_fgnet), builds enrolled/absent splits (split_photos), runs LOIO threshold calibration, and exports per-seed & multi-seed CSVs.' },
+      { name: 'add_second_reference.py', tag: 'Gallery Builder', desc: 'Constructs two-reference evaluation folders per identity, including the --max-gap option for widest age-gap reference pairing.' },
+      { name: 'ab_centering.py', tag: 'Ablation Script', desc: 'Controlled A/B experiment toggling gallery-mean embedding centering on and off while reporting gallery image and identity counts.' },
+      { name: 'setup_weights.py', tag: 'Setup Utility', desc: 'One-time provisioning script to arrange pretrained model weight folders prior to first execution.' },
+      { name: 'convert_transface.py', tag: 'Checkpoint Tool', desc: 'Converts the raw TransFace-S Glint360K checkpoint into a locally loadable format compatible with external_weights.py.' },
+      { name: 'test_models.py', tag: 'Test Suite', desc: 'Automated verification suite with 32 test functions (34 parametrized cases) covering PCA minimum-gallery rules, SQLite CRUD/hashing, centering, margin scoring, and Gallery/Search/Audit logic.' },
+      { name: 'launch.py', tag: 'Launcher', desc: 'Starts Streamlit locally in headless mode bound exclusively to loopback 127.0.0.1:8504.' },
+      { name: 'requirements.txt', tag: 'App Deps', desc: 'Lightweight Python dependencies required for the Streamlit UI, SQLite core, and data analysis.' },
+      { name: 'requirements-models.txt', tag: 'ML Deps', desc: 'Heavy deep learning inference stack including PyTorch, InsightFace, and Vision Transformer dependencies.' },
+      { name: 'reunite.db', tag: 'SQLite DB', desc: 'Local SQLite persistence file storing enrolled image metadata (anon_id, sha256, age_at_photo) and versioned model embeddings.' },
+      { name: 'weights/', tag: 'Directory', desc: 'Local checkpoint directory containing adaface/, transface/, and cvlface_vit/ subfolders (ArcFace is loaded via InsightFace buffalo_l).' }
+    ];
+
+    function renderFileExplorer(selectedIdx = 0) {
+      const list = document.getElementById('fileTreeList');
+      list.innerHTML = REPO_FILES.map((f, i) => `
+        <button type="button" onclick="renderFileExplorer(${i})"
+          class="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between transition-colors ${i === selectedIdx ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'}">
+          <span>${f.name.endsWith('/') ? '&#128193;' : '&#128196;'} ${f.name}</span>
+          <span class="text-[10px] opacity-75">${f.tag}</span>
+        </button>
+      `).join('');
+
+      const f = REPO_FILES[selectedIdx];
+      document.getElementById('fileInspectorContent').innerHTML = `
+        <div class="flex items-center gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">${f.name}</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${f.tag}</span>
+        </div>
+        <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${f.desc}</p>
+      `;
+    }
+
+    // =========================================================================
+    // MODALS & SUBMISSION LINK CONFIGURATION
+    // =========================================================================
+    function openConfigModal(focusField) {
+      document.getElementById('cfgReportUrl').value = SUBMISSION_CONFIG.reportUrl;
+      document.getElementById('cfgVideoUrl').value = SUBMISSION_CONFIG.videoUrl;
+      document.getElementById('cfgCodeUrl').value = SUBMISSION_CONFIG.codeUrl;
+      document.getElementById('configModal').classList.remove('hidden');
+      if (focusField === 'video') document.getElementById('cfgVideoUrl').focus();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function saveConfigLinks() {
+      SUBMISSION_CONFIG.reportUrl = document.getElementById('cfgReportUrl').value.trim();
+      SUBMISSION_CONFIG.videoUrl = document.getElementById('cfgVideoUrl').value.trim();
+      SUBMISSION_CONFIG.codeUrl = document.getElementById('cfgCodeUrl').value.trim();
+
+      if (SUBMISSION_CONFIG.reportUrl) {
+        document.getElementById('reportStatusBadge').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> External Report Linked';
+      }
+      if (SUBMISSION_CONFIG.codeUrl) {
+        document.getElementById('codeStatusBadge').textContent = 'External Code Archive Linked';
+      }
+      if (SUBMISSION_CONFIG.videoUrl) {
+        videoMode = 'video';
+        syncVideoView();
+      }
+      closeModal('configModal');
+      showToast('Submission links updated.');
+    }
+
+    function handleQuickFileAttach(type, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      localFiles[type] = { name: file.name, url };
+      if (type === 'report') {
+        document.getElementById('reportStatusBadge').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Attached: ${file.name}`;
+      } else if (type === 'code') {
+        document.getElementById('codeStatusBadge').textContent = `Attached: ${file.name}`;
+      } else if (type === 'video') {
+        videoMode = 'video';
+        syncVideoView();
+        closeModal('configModal');
+      }
+      showToast(`Attached ${file.name} successfully.`);
+    }
+
+    function downloadReport() {
+      if (localFiles.report) {
+        triggerDownload(localFiles.report.url, localFiles.report.name);
+        return;
+      }
+      if (SUBMISSION_CONFIG.reportUrl) {
+        window.open(SUBMISSION_CONFIG.reportUrl, '_blank', 'noopener');
+        return;
+      }
+      const md = `# Reunite: Cross-Age Face Identification with Five Face-Recognition Models\nFaculty of Engineering, Capital University — 4th Year ECE\nUnder Supervision of Prof. Medhat Awad-Allah | Submitted to Eng. Noor El-Din Magdy\n\n## Key 5-Seed Protocol A Results (Recall@1)\n- ArcFace R50: 65.9% -> 71.5% (+5.5 pts, AUC 0.809)\n- CVLFace ViT-Base: 57.4% -> 69.0% (+11.7 pts, AUC 0.750)\n- TransFace-S: 60.1% -> 67.2% (+7.1 pts, FPIR 2.7%)\n- AdaFace IR50: 55.5% -> 62.3% (+6.8 pts, AUC 0.756)\n- PCA + KNN: 6.4% -> 6.4% (Baseline)\n`;
+      const blob = new Blob([md], { type: 'text/markdown' });
+      triggerDownload(URL.createObjectURL(blob), 'Reunite_Executive_Summary.md');
+      showToast('Downloaded executive report summary (attach your PDF/DOCX via Configure).');
+    }
+
+    function downloadCodeArchive() {
+      if (localFiles.code) {
+        triggerDownload(localFiles.code.url, localFiles.code.name);
+        return;
+      }
+      if (SUBMISSION_CONFIG.codeUrl) {
+        window.open(SUBMISSION_CONFIG.codeUrl, '_blank', 'noopener');
+        return;
+      }
+      const manifest = `Reunite_Five_Models — Repository Manifest & Quickstart\n=====================================================\nFiles: ${REPO_FILES.map(f => f.name).join(', ')}\n\nRun locally:\n  pip install -r requirements.txt\n  pip install -r requirements-models.txt\n  python setup_weights.py\n  python convert_transface.py\n  python launch.py  # http://127.0.0.1:8504\n`;
+      const blob = new Blob([manifest], { type: 'text/plain' });
+      triggerDownload(URL.createObjectURL(blob), 'Reunite_Code_Manifest.txt');
+      showToast('Downloaded manifest (attach your .zip archive via Configure).');
+    }
+
+    function exportConfiguredHtml() {
+      saveConfigLinks();
+      let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const serialized = JSON.stringify(SUBMISSION_CONFIG, null, 2);
+      html = html.replace(/\/\*__REUNITE_CONFIG__\*\/[\s\S]*?\/\*__END_CONFIG__\*\//, `/*__REUNITE_CONFIG__*/${serialized}/*__END_CONFIG__*/`);
+      const blob = new Blob([html], { type: 'text/html' });
+      triggerDownload(URL.createObjectURL(blob), 'Reunite_Submission_Portal_Configured.html');
+      showToast('Exported standalone HTML with your links saved inside!');
+    }
+
+    function triggerDownload(url, filename) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // =========================================================================
+    // INTERACTIVE REPORT READER MODAL
+    // =========================================================================
+    const REPORT_TABS = [
+      `<h4 class="font-bold text-base text-slate-900 dark:text-white">Executive Summary</h4>
+       <p>Reunite is a research prototype for cross-age face identification comparing five recognition models—<strong>ArcFace R50</strong>, <strong>AdaFace IR50</strong>, <strong>TransFace-S</strong>, <strong>CVLFace ViT-Base</strong>, and <strong>PCA + KNN (Eigenfaces)</strong>—on the 1,002-image FG-NET aging benchmark (82 identities, ages 0–69).</p>
+       <p>Without retraining any neural backbone, Reunite's unified scoring recipe improves 5-seed mean Recall@1 by <strong>+5.5 to +11.7 percentage points</strong> across all four deep models, reaching <strong>71.5%</strong> for ArcFace and <strong>69.0%</strong> for CVLFace ViT-Base, while PCA remains at 6.4%.</p>`,
+      `<h4 class="font-bold text-base text-slate-900 dark:text-white">Development &amp; Training-Free Scoring Pipeline</h4>
+       <p>Pretrained networks are wrapped behind a common interface (<code class="font-mono">models.py</code>) and enhanced strictly at scoring time via: (1) two older references per identity (<code class="font-mono">2ref</code>), (2) reference score pooling (<code class="font-mono">max</code> unified; <code class="font-mono">blend</code> for CVLFace), (3) horizontal-flip TTA, (4) per-<code class="font-mono">Index</code> gallery-mean centering (activated when &ge; 10 identities), and (5) margin decision scoring (<code class="font-mono">w = 1.0</code>) with leave-one-identity-out (LOIO) open-set threshold calibration.</p>`,
+      `<h4 class="font-bold text-base text-slate-900 dark:text-white">Experimental Results &amp; FG-NET EDA</h4>
+       <p>Exploratory analysis of the 279-image leakage-free split reveals an extreme cross-age regime: median gallery age is <strong>25.5 years</strong> versus median query age <strong>2.0 years</strong> (median closest age gap: <strong>23 years</strong>), with <strong>82.9%</strong> of the 82 test queries under age 4.</p>
+       <p>Across Protocols B and C (82 queries each), confidence intervals overlap across all four neural models, showing that while deep models decisively outperform PCA, relative neural ordering depends on protocol design and 21/82 extreme-age queries defeat all models jointly.</p>`,
+      `<h4 class="font-bold text-base text-slate-900 dark:text-white">Deployment &amp; Verification</h4>
+       <p>Reunite is delivered as a local Streamlit application bound to <code class="font-mono">http://127.0.0.1:8504</code> backed by SQLite (<code class="font-mono">reunite.db</code>) with research-consent gating, SHA-256 duplicate rejection, and versioned embeddings. No public cloud deployment is documented. An automated test suite (<code class="font-mono">test_models.py</code>) passes <strong>34 / 34</strong> parametrized test cases in the PyTorch runtime.</p>`
+    ];
+
+    function openReportModal() {
+      setReportTab(0);
+      document.getElementById('reportModal').classList.remove('hidden');
+    }
+
+    function setReportTab(idx) {
+      document.getElementById('reportTabBody').innerHTML = REPORT_TABS[idx];
+      document.querySelectorAll('.rep-tab-btn').forEach((b, i) => {
+        b.className = i === idx
+          ? 'rep-tab-btn px-3 py-2 border-b-2 border-indigo-500 text-indigo-600 dark:text-indigo-400'
+          : 'rep-tab-btn px-3 py-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200';
+      });
+    }
+
+    // Close modals on backdrop click or Escape key
+    ['reportModal', 'configModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal('reportModal');
+        closeModal('configModal');
+      }
+    });
+
+    // =========================================================================
+    // RESULTS TABS & CHART.JS DASHBOARD
+    // =========================================================================
+    function switchResultsTab(tab) {
+      ['protoA', 'crossProto', 'eda'].forEach(t => {
+        document.getElementById(`tabPanel-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tabBtn-${t}`);
+        btn.className = t === tab
+          ? 'res-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white shadow'
+          : 'res-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      });
+      renderAllCharts();
+    }
+
+    function renderAllCharts() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const textColor = isDark ? '#cbd5e1' : '#334155';
+      const gridColor = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.08)';
+
+      Object.values(charts).forEach(c => c && c.destroy());
+      charts = {};
+
+      const baseOpts = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: textColor, font: { family: 'Inter', size: 11 } } } },
+        scales: {
+          x: { ticks: { color: textColor, font: { size: 11 } }, grid: { display: false } },
+          y: { ticks: { color: textColor, font: { size: 11 } }, grid: { color: gridColor }, beginAtZero: true }
+        }
+      };
+
+      // 1. Protocol A: Baseline vs Final Recall@1
+      charts.protoARecall = new Chart(document.getElementById('chartProtoARecall'), {
+        type: 'bar',
+        data: {
+          labels: ['ArcFace R50', 'CVLFace ViT', 'TransFace-S', 'AdaFace IR50', 'PCA + KNN'],
+          datasets: [
+            { label: 'Baseline R@1 (%)', data: [65.9, 57.4, 60.1, 55.5, 6.4], backgroundColor: 'rgba(148,163,184,0.55)', borderRadius: 6 },
+            { label: 'Final R@1 (%)', data: [71.5, 69.0, 67.2, 62.3, 6.4], backgroundColor: '#6366f1', borderRadius: 6 }
+          ]
+        },
+        options: { ...baseOpts, scales: { ...baseOpts.scales, y: { ...baseOpts.scales.y, max: 85 } } }
+      });
+
+      // 2. Protocol A: Open-Set Metrics
+      charts.protoAOpenSet = new Chart(document.getElementById('chartProtoAOpenSet'), {
+        type: 'bar',
+        data: {
+          labels: ['ArcFace', 'CVLFace', 'TransFace-S', 'AdaFace', 'PCA'],
+          datasets: [
+            { label: 'Correct-ID (%)', data: [51.2, 33.5, 31.6, 37.7, 0.3], backgroundColor: '#10b981', borderRadius: 6 },
+            { label: 'AUC (×100)', data: [80.9, 75.0, 76.9, 75.6, 50.4], backgroundColor: '#06b6d4', borderRadius: 6 },
+            { label: 'FPIR (%)', data: [5.2, 4.9, 2.7, 4.6, 4.1], backgroundColor: '#f59e0b', borderRadius: 6 }
+          ]
+        },
+        options: { ...baseOpts, scales: { ...baseOpts.scales, y: { ...baseOpts.scales.y, max: 95 } } }
+      });
+
+      // 3. Cross-Protocol Comparison
+      charts.crossProto = new Chart(document.getElementById('chartCrossProto'), {
+        type: 'bar',
+        data: {
+          labels: ['ArcFace R50', 'CVLFace ViT', 'TransFace-S', 'AdaFace IR50', 'PCA + KNN'],
+          datasets: [
+            { label: 'Protocol A (5-Seed Mean)', data: [71.5, 69.0, 67.2, 62.3, 6.4], backgroundColor: '#6366f1', borderRadius: 6 },
+            { label: 'Protocol B (2ref_gap0, n=82)', data: [50.0, 52.4, 41.5, 39.0, 2.4], backgroundColor: '#06b6d4', borderRadius: 6 },
+            { label: 'Protocol C (Manual Young-Ref, n=82)', data: [65.9, 56.1, 58.5, 54.9, 9.8], backgroundColor: '#f59e0b', borderRadius: 6 }
+          ]
+        },
+        options: { ...baseOpts, scales: { ...baseOpts.scales, y: { ...baseOpts.scales.y, max: 85 } } }
+      });
+
+      // 4. EDA Split Manifest
+      charts.edaSplit = new Chart(document.getElementById('chartEdaSplit'), {
+        type: 'bar',
+        data: {
+          labels: ['Gallery', 'Cal Known', 'Cal Unk', 'Test Known', 'Test Unk'],
+          datasets: [{ label: 'Images', data: [132, 66, 8, 65, 8], backgroundColor: ['#6366f1', '#10b981', '#6ee7b7', '#f59e0b', '#fcd34d'], borderRadius: 6 }]
+        },
+        options: { ...baseOpts, plugins: { legend: { display: false } } }
+      });
+
+      // 5. EDA Test Query Age Skew
+      charts.edaAges = new Chart(document.getElementById('chartEdaAges'), {
+        type: 'bar',
+        data: {
+          labels: ['<4 yrs', '4–12 yrs', '13–19 yrs', '20–35 yrs'],
+          datasets: [{ label: 'Queries', data: [68, 9, 4, 1], backgroundColor: ['#ef4444', '#6366f1', '#10b981', '#06b6d4'], borderRadius: 6 }]
+        },
+        options: { ...baseOpts, plugins: { legend: { display: false } } }
+      });
+
+      // 6. EDA 4-Model Consensus
+      charts.edaConsensus = new Chart(document.getElementById('chartEdaConsensus'), {
+        type: 'doughnut',
+        data: {
+          labels: ['All 4 Correct (38)', 'Split Agreement (23)', 'All 4 Missed (21)'],
+          datasets: [{ data: [38, 23, 21], backgroundColor: ['#10b981', '#f59e0b', '#ef4444'], borderWidth: 0 }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { color: textColor, font: { size: 11 } } } }
+        }
+      });
+    }
+
+    // =========================================================================
+    // INITIALIZE ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      setDemoStage(0);
+      demoTimer = setInterval(() => setDemoStage((demoStage + 1) % DEMO_STAGES.length), 4200);
+      renderFileExplorer(0);
+      renderAllCharts();
+      syncVideoView();
+    });
+  </script>
+</body>
+</html>
