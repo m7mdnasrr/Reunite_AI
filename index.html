@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reunite — Cross-Age Face Identification | Official Project Submission</title>
+  <title>Reunite AI — Cross-Age Face Identification | Official Project Submission</title>
+
+  <!-- Inline SVG Data URI Favicon matching the Heart-Shaped Reunite AI Emblem -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffffff'/%3E%3Ccircle cx='38' cy='21' r='11' fill='%2301649b'/%3E%3Cpath d='M48 41 C38 28 24 27 16 37 C8 48 12 65 28 76 L46 86 C35 72 30 60 31 49 C32 41 40 38 48 41 Z' fill='%23013d69'/%3E%3Cpath d='M50 38 C56 22 72 19 83 29 C93 39 90 58 75 72 L55 86 C65 71 71 58 70 47 C69 36 58 32 50 38 Z' fill='%2302a5a2'/%3E%3Ccircle cx='53' cy='44' r='7.5' fill='%23f5900f'/%3E%3Cpath d='M35 45 C42 51 47 53 53 53 C59 53 64 51 71 45 C68 56 62 63 59 69 C55 64 50 64 46 69 C43 63 38 56 35 45 Z' fill='%23f5900f'/%3E%3Cpath d='M51 60 C44 60 40 65 40 71 C40 79 51 90 51 90 C51 90 62 79 62 71 C62 65 58 60 51 60 Z' fill='%2301649b'/%3E%3Ccircle cx='51' cy='71' r='4.2' fill='%23ffffff'/%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Inter (UI), JetBrains Mono (Metrics/Code), Cairo (Arabic RTL) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,7 +26,11 @@
             arabic: ['Cairo', 'sans-serif'],
           },
           colors: {
-            canvasDark: '#070b14',
+            canvasDark: '#071321',
+            reuniteNavy: '#013d69',
+            reuniteBlue: '#01649b',
+            reuniteTeal: '#02a5a2',
+            reuniteOrange: '#f5900f',
           },
         },
       },
@@ -34,18 +41,19 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <style>
-    /* Executive scientific background mesh */
+    /* Executive scientific background mesh harmonized to Reunite AI logo palette */
     .dark body {
-      background-color: #070b14;
+      background-color: #071321;
       background-image:
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.16), transparent),
-        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(6, 182, 212, 0.11), transparent);
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(1, 100, 155, 0.28), transparent),
+        radial-gradient(ellipse 55% 40% at 88% 12%, rgba(2, 165, 162, 0.16), transparent),
+        radial-gradient(ellipse 45% 35% at 10% 35%, rgba(245, 144, 15, 0.08), transparent);
     }
     html:not(.dark) body {
-      background-color: #f8fafc;
+      background-color: #f4f8fb;
       background-image:
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.08), transparent),
-        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(6, 182, 212, 0.06), transparent);
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(1, 100, 155, 0.09), transparent),
+        radial-gradient(ellipse 55% 40% at 88% 12%, rgba(2, 165, 162, 0.08), transparent);
     }
 
     .glass-card {
@@ -53,23 +61,23 @@
       -webkit-backdrop-filter: blur(14px);
     }
 
-    /* Custom subtle scrollbar */
+    /* Subtle scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    .dark ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #16324f; border-radius: 9999px; }
     html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
 
     /* Highlighted search match inside Report Reader */
     mark.report-hl {
-      background-color: rgba(250, 204, 21, 0.35);
+      background-color: rgba(245, 144, 15, 0.35);
       color: inherit;
       padding: 0 2px;
       border-radius: 3px;
     }
 
     /* Active nav link indicator */
-    .nav-link.active { color: #6366f1; font-weight: 700; }
-    .dark .nav-link.active { color: #22d3ee; }
+    .nav-link.active { color: #01649b; font-weight: 700; }
+    .dark .nav-link.active { color: #02a5a2; }
 
     /* Smooth SVG vector transitions in Hypersphere */
     .vec-transition {
@@ -85,56 +93,39 @@
     }
   </style>
 </head>
-<body class="font-sans antialiased text-slate-800 dark:text-slate-100 selection:bg-indigo-500/30 transition-colors duration-200">
+<body class="font-sans antialiased text-slate-800 dark:text-slate-100 selection:bg-reuniteTeal/30 transition-colors duration-200">
 
   <!-- =======================================================================
-       STICKY GLASSMORPHIC NAVBAR WITH SCROLL-SPY
+       STICKY GLASSMORPHIC NAVBAR WITH REUNITE AI LOGO & SCROLL-SPY
        ======================================================================= -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-canvasDark/85 glass-card">
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-canvasDark/85 glass-card">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-3">
-        <!-- Reunite Brand Logo -->
-        <a href="#top" class="flex items-center gap-3 group shrink-0">
-          <svg class="w-9 h-9 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Reunite Brand Logo">
-            <defs>
-              <linearGradient id="reuniteGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#6366f1"/>
-                <stop offset="50%" stop-color="#06b6d4"/>
-                <stop offset="100%" stop-color="#10b981"/>
-              </linearGradient>
-            </defs>
-            <!-- Angular Hypersphere Ring -->
-            <path d="M24 3A21 21 0 0 1 45 24" stroke="#06b6d4" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M24 45A21 21 0 0 1 3 24" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="24" cy="24" r="17.5" stroke="url(#reuniteGrad)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.55"/>
-            <!-- Geometric Face Alignment Mesh -->
-            <path d="M16.5 18C16.5 14.2 19.8 11.8 24 11.8C28.2 11.8 31.5 14.2 31.5 18V24.5C31.5 29.6 28.2 34 24 35.8C19.8 34 16.5 29.6 16.5 24.5V18Z" stroke="url(#reuniteGrad)" stroke-width="1.9" fill="rgba(99,102,241,0.12)"/>
-            <circle cx="20.5" cy="21" r="1.5" fill="#06b6d4"/>
-            <circle cx="27.5" cy="21" r="1.5" fill="#6366f1"/>
-            <circle cx="24" cy="25.5" r="1.4" fill="#10b981"/>
-            <circle cx="24" cy="30.2" r="1.3" fill="#06b6d4"/>
-            <path d="M20.5 21L27.5 21M20.5 21L24 25.5L27.5 21M24 25.5V30.2" stroke="url(#reuniteGrad)" stroke-width="1.15" stroke-linecap="round"/>
-          </svg>
-          <div class="leading-tight">
-            <span class="block text-base font-extrabold tracking-wider bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">REUNITE</span>
-            <span class="block text-[10px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">Cross-Age Face ID</span>
+
+        <!-- Brand Pill housing the Heart-Shaped Reunite AI Logo -->
+        <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+          <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white shadow-sm border border-slate-200/90 group-hover:border-reuniteTeal/70 transition-all">
+            <span class="reunite-logo-slot w-8 h-8 flex items-center justify-center shrink-0" data-logo-variant="icon"></span>
+            <div class="leading-none pr-1">
+              <span class="text-base font-extrabold tracking-tight text-reuniteNavy">Reunite<span class="text-reuniteOrange ml-0.5">AI</span></span>
+              <span class="block text-[9px] font-mono uppercase tracking-widest text-reuniteTeal font-semibold mt-0.5">Cross-Age Face ID</span>
+            </div>
           </div>
         </a>
 
         <!-- Desktop Scroll-Spy Navigation -->
         <nav class="hidden lg:flex items-center gap-5 text-xs xl:text-sm font-medium text-slate-600 dark:text-slate-300">
-          <a href="#deliverables" class="nav-link hover:text-indigo-500 dark:hover:text-cyan-400 transition-colors">Deliverables</a>
-          <a href="#sandbox" class="nav-link hover:text-indigo-500 dark:hover:text-cyan-400 transition-colors">Live Sandbox</a>
-          <a href="#architecture" class="nav-link hover:text-indigo-500 dark:hover:text-cyan-400 transition-colors">Architecture</a>
-          <a href="#benchmarks" class="nav-link hover:text-indigo-500 dark:hover:text-cyan-400 transition-colors">Benchmarks &amp; EDA</a>
-          <a href="#deployment" class="nav-link hover:text-indigo-500 dark:hover:text-cyan-400 transition-colors">Deployment</a>
-          <a href="#team" class="nav-link hover:text-indigo-500 dark:hover:text-cyan-400 transition-colors">Team</a>
+          <a href="#deliverables" class="nav-link hover:text-reuniteBlue dark:hover:text-reuniteTeal transition-colors">Deliverables</a>
+          <a href="#sandbox" class="nav-link hover:text-reuniteBlue dark:hover:text-reuniteTeal transition-colors">Live Sandbox</a>
+          <a href="#benchmarks" class="nav-link hover:text-reuniteBlue dark:hover:text-reuniteTeal transition-colors">Benchmarks &amp; EDA</a>
+          <a href="#deployment" class="nav-link hover:text-reuniteBlue dark:hover:text-reuniteTeal transition-colors">Runbook</a>
+          <a href="#team" class="nav-link hover:text-reuniteBlue dark:hover:text-reuniteTeal transition-colors">Team</a>
         </nav>
 
-        <!-- Right Controls: Theme Toggle + Mobile Menu Button -->
+        <!-- Right Controls: Theme Toggle + Deliverables Jump -->
         <div class="flex items-center gap-2">
           <button id="themeToggleBtn" type="button" title="Toggle Dark / Light Theme"
-            class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100/80 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-indigo-500/60 transition-all">
+            class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100/80 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-reuniteTeal/70 transition-all">
             <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
             </svg>
@@ -143,7 +134,7 @@
             </svg>
           </button>
           <a href="#deliverables"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 shadow-md shadow-indigo-500/20 transition-all">
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-reuniteBlue to-reuniteTeal hover:opacity-95 shadow-md shadow-reuniteBlue/25 transition-all">
             3 Deliverables
           </a>
         </div>
@@ -154,233 +145,225 @@
   <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
 
     <!-- =======================================================================
-         SECTION 1 — HERO & OFFICIAL SUBMISSION HEADER
+         SECTION 1 — HERO SHOWCASE WITH PROMINENT HEART-SHAPED REUNITE AI LOGO
          ======================================================================= -->
     <section class="pt-10 pb-12 lg:pt-14 lg:pb-16">
-      <!-- University Crest Badge -->
-      <div class="flex justify-center mb-6">
-        <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-xs sm:text-sm font-medium text-indigo-700 dark:text-indigo-200">
-          <!-- Minimalist Faculty of Engineering, Capital University Shield/Gear Emblem -->
-          <svg class="w-7 h-7 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Faculty of Engineering Capital University Crest">
-            <path d="M20 3L35 9V20C35 28.5 28.6 34.8 20 37.5C11.4 34.8 5 28.5 5 20V9L20 3Z" fill="rgba(99,102,241,0.16)" stroke="#6366f1" stroke-width="1.8"/>
-            <circle cx="20" cy="15" r="4.2" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="2 1.5"/>
-            <circle cx="20" cy="15" r="1.6" fill="#f59e0b"/>
-            <path d="M10.5 23.5H14L16 19.5L19 27.5L21.5 21.5L23.5 23.5H29.5" stroke="#06b6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M13 30.5H27M15 27.5V30.5M20 27.5V30.5M25 27.5V30.5" stroke="#10b981" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-          <span>Faculty of Engineering &middot; Capital University &middot; 4th Year Electronics &amp; Communication Engineering</span>
-        </div>
-      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
-      <!-- Title & Subtitle -->
-      <div class="text-center max-w-4xl mx-auto">
-        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
-          Reunite
-          <span class="block mt-1 text-xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
-            Cross-Age Face Identification with Five Face-Recognition Models
-          </span>
-        </h1>
-        <p class="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          A training-free cross-age face identification framework benchmarking four pretrained neural architectures (ArcFace, AdaFace, TransFace-S, CVLFace ViT-Base) against an Eigenfaces (PCA) baseline on FG-NET.
-        </p>
-
-        <!-- Supervision Bar -->
-        <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card text-xs sm:text-sm">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
-            <span class="text-slate-500 dark:text-slate-400">Under Supervision of</span>
-            <span class="font-bold text-slate-900 dark:text-white">Prof. Medhat Awad-Allah</span>
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- University Crest Badge -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full border border-reuniteBlue/30 dark:border-reuniteTeal/30 bg-reuniteBlue/10 dark:bg-reuniteTeal/10 text-xs sm:text-sm font-medium text-reuniteNavy dark:text-cyan-200">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Faculty of Engineering Capital University Emblem">
+              <path d="M20 3L35 9V20C35 28.5 28.6 34.8 20 37.5C11.4 34.8 5 28.5 5 20V9L20 3Z" fill="rgba(1,100,155,0.18)" stroke="#01649b" stroke-width="1.8"/>
+              <circle cx="20" cy="14.5" r="4" stroke="#f5900f" stroke-width="1.5" stroke-dasharray="2 1.5"/>
+              <circle cx="20" cy="14.5" r="1.5" fill="#f5900f"/>
+              <path d="M10.5 23.5H14L16 19.5L19 27.5L21.5 21.5L23.5 23.5H29.5" stroke="#02a5a2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 30.5H27M15 27.5V30.5M20 27.5V30.5M25 27.5V30.5" stroke="#01649b" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span>Faculty of Engineering &middot; Capital University &middot; 4th Year ECE</span>
           </div>
-          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
-            <span class="text-slate-500 dark:text-slate-400">Submitted to</span>
-            <span class="font-bold text-slate-900 dark:text-white">Eng. Noor El-Din Magdy</span>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
+            Reunite <span class="text-reuniteOrange">AI</span>
+            <span class="block mt-1.5 text-xl sm:text-3xl font-bold bg-gradient-to-r from-reuniteBlue via-reuniteTeal to-reuniteOrange bg-clip-text text-transparent">
+              Cross-Age Face Identification with Five Face-Recognition Models
+            </span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            An academic research prototype and comparative benchmark evaluating four pretrained deep architectures (<strong>ArcFace R50</strong>, <strong>AdaFace IR50</strong>, <strong>TransFace-S</strong>, <strong>CVLFace ViT-Base</strong>) against a classical <strong>PCA + KNN</strong> baseline on FG-NET—achieving up to <strong>+11.7 points</strong> Recall@1 gain strictly through training-free scoring.
+          </p>
+
+          <!-- Supervision Bar -->
+          <div class="inline-flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/75 glass-card text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-reuniteBlue"></span>
+              <span class="text-slate-500 dark:text-slate-400">Under Supervision of</span>
+              <span class="font-bold text-slate-900 dark:text-white">Prof. Medhat Awad-Allah</span>
+            </div>
+            <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-reuniteOrange"></span>
+              <span class="text-slate-500 dark:text-slate-400">Submitted to</span>
+              <span class="font-bold text-slate-900 dark:text-white">Eng. Noor El-Din Magdy</span>
+            </div>
+          </div>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#deliverables"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-reuniteBlue to-reuniteTeal hover:opacity-95 shadow-lg shadow-reuniteBlue/25 transition-all">
+              View 3 Official Deliverables
+            </a>
+            <a href="#sandbox"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/75 hover:border-reuniteOrange text-slate-800 dark:text-slate-100 transition-all">
+              &#9889; Try Reunite Live
+            </a>
+          </div>
+
+          <!-- Tech Stack Badges -->
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-600 dark:text-slate-400 pt-1">
+            <span class="px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/60">Python</span>
+            <span class="px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/60">PyTorch</span>
+            <span class="px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/60">Streamlit</span>
+            <span class="px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/60">InsightFace</span>
+            <span class="px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/60">SQLite</span>
+            <span class="px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/60">FG-NET (1,002)</span>
           </div>
         </div>
 
-        <!-- Quick-Jump CTAs -->
-        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <a href="#deliverables"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 shadow-lg shadow-indigo-500/25 transition-all">
-            View 3 Deliverables
-          </a>
-          <a href="#sandbox"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white/85 dark:bg-slate-900/75 hover:border-cyan-500 text-slate-800 dark:text-slate-100 transition-all">
-            &#9889; Launch Interactive Sandbox
-          </a>
-        </div>
+        <!-- Right Hero Showcase Panel: Prominent Heart-Shaped Reunite AI Logo Card + Live Quick Stats -->
+        <div class="lg:col-span-5">
+          <div class="relative p-6 rounded-3xl border border-reuniteTeal/35 bg-white/95 dark:bg-slate-900/80 glass-card shadow-2xl shadow-reuniteBlue/15">
+            <!-- Subtle Glow Halo -->
+            <div class="pointer-events-none absolute -inset-0.5 rounded-3xl bg-gradient-to-br from-reuniteBlue/20 via-reuniteTeal/15 to-reuniteOrange/20 blur-xl -z-10"></div>
 
-        <!-- Tech Stack Badge Strip -->
-        <div class="mt-7 flex flex-wrap items-center justify-center gap-2 text-[11px] font-mono text-slate-600 dark:text-slate-400">
-          <span class="px-3 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60">Python</span>
-          <span class="px-3 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60">PyTorch</span>
-          <span class="px-3 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60">Streamlit</span>
-          <span class="px-3 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60">InsightFace</span>
-          <span class="px-3 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60">SQLite</span>
-          <span class="px-3 py-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60">FG-NET</span>
-        </div>
-      </div>
+            <!-- Crisp White Container so Official PNG blends seamlessly in Dark & Light modes -->
+            <div class="rounded-2xl bg-white p-5 sm:p-6 border border-slate-200/80 shadow-inner flex items-center justify-center">
+              <div class="reunite-logo-slot w-full max-w-[270px] flex items-center justify-center" data-logo-variant="full"></div>
+            </div>
 
-      <!-- 4 Animated KPI Stat Cards -->
-      <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card">
-          <div class="text-[11px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Top Recall@1</div>
-          <div class="mt-1 text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white"><span class="kpi-counter" data-target="71.5" data-decimals="1">0.0</span>%</div>
-          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">ArcFace R50 (+5.5 pts, 5-seed)</div>
-        </div>
-        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card">
-          <div class="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Max Gain (No Retraining)</div>
-          <div class="mt-1 text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white">+<span class="kpi-counter" data-target="11.7" data-decimals="1">0.0</span> pts</div>
-          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">CVLFace ViT-Base (57.4% &rarr; 69.0%)</div>
-        </div>
-        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card">
-          <div class="text-[11px] font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Models Benchmarked</div>
-          <div class="mt-1 text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white"><span class="kpi-counter" data-target="5" data-decimals="0">0</span> Models</div>
-          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">4 Neural + 1 PCA Baseline</div>
-        </div>
-        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/75 glass-card">
-          <div class="text-[11px] font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400">FG-NET Benchmark</div>
-          <div class="mt-1 text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white"><span class="kpi-counter" data-target="1002" data-decimals="0" data-comma="true">0</span></div>
-          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">82 IDs &middot; 23-yr Median Age Gap</div>
+            <!-- 4 Live Quick Stats -->
+            <div class="mt-5 grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/70">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-reuniteOrange font-bold">Max Gain</div>
+                <div class="text-xl font-extrabold font-mono text-slate-900 dark:text-white">+<span class="kpi-counter" data-target="11.7" data-decimals="1">0.0</span>%</div>
+                <div class="text-[10px] text-slate-500">CVLFace ViT-Base</div>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/70">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-reuniteBlue dark:text-reuniteTeal font-bold">Top Recall@1</div>
+                <div class="text-xl font-extrabold font-mono text-slate-900 dark:text-white"><span class="kpi-counter" data-target="71.5" data-decimals="1">0.0</span>%</div>
+                <div class="text-[10px] text-slate-500">ArcFace R50 (5-Seed)</div>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/70">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-reuniteTeal font-bold">Models</div>
+                <div class="text-xl font-extrabold font-mono text-slate-900 dark:text-white"><span class="kpi-counter" data-target="5" data-decimals="0">0</span> Models</div>
+                <div class="text-[10px] text-slate-500">4 Neural + PCA</div>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/70">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-reuniteBlue dark:text-sky-400 font-bold">Protocol A</div>
+                <div class="text-xl font-extrabold font-mono text-slate-900 dark:text-white"><span class="kpi-counter" data-target="5" data-decimals="0">0</span> Seeds</div>
+                <div class="text-[10px] text-slate-500">23-yr Median Gap</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =======================================================================
-         SECTION 2 — OFFICIAL SUBMISSION DELIVERABLES HUB (3-CARD EXECUTIVE GRID)
+         SECTION 2 — OFFICIAL 3-DELIVERABLE SUBMISSION HUB
          ======================================================================= -->
     <section id="deliverables" class="scroll-mt-20 py-10">
       <div class="mb-7">
-        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-500 dark:text-cyan-400">Official Submission Hub</span>
+        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-reuniteBlue dark:text-reuniteTeal">Official Submission Hub</span>
         <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Project Deliverables</h2>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-        <!-- DELIVERABLE 01: PROJECT REPORT -->
-        <div class="lg:col-span-4 flex flex-col justify-between p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 glass-card shadow-sm hover:border-indigo-500/50 transition-all">
+        <!-- DELIVERABLE 01: FINAL PROJECT REPORT -->
+        <div class="lg:col-span-4 flex flex-col justify-between p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 glass-card shadow-sm hover:border-reuniteBlue/60 transition-all">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">01 &bull; PROJECT REPORT</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">Publication-Ready</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-reuniteBlue/15 text-reuniteNavy dark:text-sky-300 border border-reuniteBlue/30">01 &bull; PROJECT REPORT</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-reuniteTeal/15 text-reuniteTeal border border-reuniteTeal/30">10 Sections</span>
             </div>
             <h3 class="text-lg font-bold text-slate-900 dark:text-white">Final Project Report</h3>
             <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Comprehensive academic documentation covering system development, training-free scoring methodology, multi-protocol FG-NET benchmarks, EDA, and local deployment verification.
+              Publication-ready academic report covering problem formulation, FG-NET data cleaning, training-free scoring recipe, multi-protocol results, EDA, and local deployment verification.
             </p>
             <div class="mt-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 text-xs space-y-1.5">
-              <div class="flex justify-between gap-2"><span class="text-slate-500">Format:</span><span id="reportFormatDisplay" class="font-mono font-semibold text-right">PDF / DOCX</span></div>
-              <div class="flex justify-between gap-2"><span class="text-slate-500">Coverage:</span><span class="font-mono text-indigo-600 dark:text-indigo-400">10 Sections + Appendices</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-500">Document:</span><span class="font-mono font-semibold text-right">DOCX / PDF</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-500">FG-NET Audit:</span><span class="font-mono text-reuniteTeal">1,002 Valid Images</span></div>
             </div>
           </div>
 
           <div class="mt-6 space-y-2.5">
             <a id="btnDownloadReport" href="#"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-500/20 transition-colors">
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-reuniteBlue hover:bg-reuniteNavy shadow-md shadow-reuniteBlue/20 transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-              Download Full Report
+              Download Report
             </a>
-            <button type="button" onclick="openReportModal()"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-indigo-500 text-slate-800 dark:text-slate-100 transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-              Read Executive Report Online
-            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="openReportModal()"
+                class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-reuniteTeal text-slate-800 dark:text-slate-100 transition-colors">
+                Report Reader
+              </button>
+              <button type="button" onclick="openReportModal(true)"
+                class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-reuniteOrange text-slate-800 dark:text-slate-100 transition-colors">
+                Print / PDF
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- DELIVERABLE 02: WORKING PROJECT VIDEO + INTERACTIVE 5-CHAPTER WALKTHROUGH -->
-        <div class="lg:col-span-8 flex flex-col justify-between p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 glass-card shadow-sm hover:border-cyan-500/50 transition-all">
+        <!-- DELIVERABLE 02: WORKING PROJECT VIDEO + 5-CHAPTER ANIMATED WALKTHROUGH -->
+        <div class="lg:col-span-8 flex flex-col justify-between p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 glass-card shadow-sm hover:border-reuniteTeal/60 transition-all">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">02 &bull; WORKING PROJECT VIDEO</span>
-              <!-- Segmented Mode Switch -->
-              <div class="inline-flex p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-xs font-semibold">
-                <button type="button" id="tabOfficialVideo" onclick="switchVideoStage('video')"
-                  class="px-3 py-1.5 rounded-lg bg-cyan-600 text-white transition-colors">&#9654; Official Demo Video</button>
-                <button type="button" id="tabWalkthrough" onclick="switchVideoStage('walkthrough')"
-                  class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">&#9889; Interactive App Walkthrough</button>
-              </div>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-reuniteTeal/15 text-reuniteTeal border border-reuniteTeal/30">02 &bull; WORKING PROJECT VIDEO</span>
+              <span id="videoModeBadge" class="text-[11px] font-mono text-slate-500">5-Chapter Interactive Walkthrough</span>
             </div>
 
-            <!-- STAGE A: OFFICIAL VIDEO PLAYER (Auto-detects YouTube, Drive, Vimeo, or local .mp4/.webm) -->
-            <div id="stageOfficialVideo" class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 aspect-video flex items-center justify-center">
+            <!-- Video Embed Container (auto-shown when SUBMISSION_CONFIG.videoUrl is populated) -->
+            <div id="stageOfficialVideo" class="hidden relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 aspect-video flex items-center justify-center">
               <video id="officialVideoEl" class="hidden w-full h-full object-contain" controls playsinline></video>
               <iframe id="officialIframeEl" class="hidden w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-
-              <!-- Graceful Fallback Overlay (shown if local .mp4 is not yet placed alongside HTML) -->
-              <div id="videoFallbackOverlay" class="hidden absolute inset-0 bg-slate-950/95 flex flex-col items-center justify-center p-6 text-center">
-                <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mb-3">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                </div>
-                <h4 class="text-sm sm:text-base font-bold text-white">Local Demo Video File Not Detected in Preview</h4>
-                <p class="mt-1.5 text-xs text-slate-400 max-w-md">
-                  Place your video at <code id="videoPathHint" class="font-mono text-cyan-300">./Reunite_Working_Demo.mp4</code> or update <code class="font-mono text-indigo-300">SUBMISSION_CONFIG.videoUrl</code> with a YouTube / Google Drive link.
-                </p>
-                <button type="button" onclick="switchVideoStage('walkthrough')"
-                  class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-cyan-600 hover:bg-cyan-500 transition-colors">
-                  &#9889; Launch Interactive 5-Chapter Walkthrough
-                </button>
-              </div>
             </div>
 
-            <!-- STAGE B: ANIMATED 5-CHAPTER INTERACTIVE WALKTHROUGH -->
-            <div id="stageWalkthrough" class="hidden rounded-xl border border-slate-700/80 bg-[#0b101b] text-slate-100 overflow-hidden">
-              <!-- Walkthrough Top Bar -->
-              <div class="px-4 py-2.5 bg-[#121927] border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <!-- 5-Chapter Animated Walkthrough Player (shown when videoUrl is empty or fallback) -->
+            <div id="stageWalkthrough" class="rounded-xl border border-slate-700/80 bg-[#071321] text-slate-100 overflow-hidden">
+              <div class="px-4 py-2.5 bg-[#0c1d31] border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div class="flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                  <span id="wtChapterBadge" class="ml-1 font-mono text-cyan-400 font-semibold">Chapter 1 / 5</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-reuniteOrange"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-reuniteTeal"></span>
+                  <span id="wtChapterBadge" class="ml-1 font-mono text-reuniteTeal font-semibold">Chapter 1 / 5</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button type="button" id="wtPlayBtn" onclick="toggleWalkthroughPlay()" class="px-2.5 py-1 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white font-semibold">Pause</button>
+                  <button type="button" id="wtPlayBtn" onclick="toggleWalkthroughPlay()" class="px-2.5 py-1 rounded-md bg-reuniteTeal hover:opacity-90 text-white font-semibold">Pause</button>
                   <button type="button" onclick="restartWalkthrough()" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200">Restart</button>
-                  <button type="button" id="wtSpeedBtn" onclick="toggleWalkthroughSpeed()" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 font-mono text-amber-300">1.0x</button>
+                  <button type="button" id="wtSpeedBtn" onclick="toggleWalkthroughSpeed()" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 font-mono text-reuniteOrange">1.0x</button>
                 </div>
               </div>
 
-              <!-- Animated Visual Stage -->
-              <div id="wtVisualStage" class="p-5 min-h-[210px] flex flex-col justify-between">
-                <!-- Populated dynamically by JS -->
-              </div>
+              <div id="wtVisualStage" class="p-5 min-h-[215px] flex flex-col justify-between"></div>
 
-              <!-- Interactive Timeline Scrubber -->
-              <div class="px-4 py-3 bg-[#121927] border-t border-slate-800">
+              <div class="px-4 py-3 bg-[#0c1d31] border-t border-slate-800">
                 <div class="grid grid-cols-5 gap-1.5">
-                  <button type="button" onclick="jumpWalkthrough(0)" id="wtScrub-0" class="wt-scrub text-left p-1.5 rounded-lg border border-cyan-500/50 bg-cyan-500/15 text-[10px] font-mono truncate">1. Consent</button>
-                  <button type="button" onclick="jumpWalkthrough(1)" id="wtScrub-1" class="wt-scrub text-left p-1.5 rounded-lg border border-slate-800 bg-slate-900/80 text-[10px] font-mono truncate text-slate-400">2. 5-Model Embed</button>
+                  <button type="button" onclick="jumpWalkthrough(0)" id="wtScrub-0" class="wt-scrub text-left p-1.5 rounded-lg border border-reuniteTeal/60 bg-reuniteTeal/20 text-[10px] font-mono truncate text-white">1. Consent</button>
+                  <button type="button" onclick="jumpWalkthrough(1)" id="wtScrub-1" class="wt-scrub text-left p-1.5 rounded-lg border border-slate-800 bg-slate-900/80 text-[10px] font-mono truncate text-slate-400">2. 5-Model</button>
                   <button type="button" onclick="jumpWalkthrough(2)" id="wtScrub-2" class="wt-scrub text-left p-1.5 rounded-lg border border-slate-800 bg-slate-900/80 text-[10px] font-mono truncate text-slate-400">3. Scoring</button>
-                  <button type="button" onclick="jumpWalkthrough(3)" id="wtScrub-3" class="wt-scrub text-left p-1.5 rounded-lg border border-slate-800 bg-slate-900/80 text-[10px] font-mono truncate text-slate-400">4. Open-Set</button>
-                  <button type="button" onclick="jumpWalkthrough(4)" id="wtScrub-4" class="wt-scrub text-left p-1.5 rounded-lg border border-slate-800 bg-slate-900/80 text-[10px] font-mono truncate text-slate-400">5. CSV Export</button>
+                  <button type="button" onclick="jumpWalkthrough(3)" id="wtScrub-3" class="wt-scrub text-left p-1.5 rounded-lg border border-slate-800 bg-slate-900/80 text-[10px] font-mono truncate text-slate-400">4. Proto C</button>
+                  <button type="button" onclick="jumpWalkthrough(4)" id="wtScrub-4" class="wt-scrub text-left p-1.5 rounded-lg border border-slate-800 bg-slate-900/80 text-[10px] font-mono truncate text-slate-400">5. Audit</button>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- DELIVERABLE 03: COMPRESSED PROJECT CODE (.ZIP) + VS CODE-STYLE EXPLORER -->
-        <div class="lg:col-span-12 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 glass-card shadow-sm hover:border-emerald-500/50 transition-all">
+        <!-- DELIVERABLE 03: COMPRESSED CODE ARCHIVE + VS CODE-STYLE 15-FILE EXPLORER -->
+        <div class="lg:col-span-12 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 glass-card shadow-sm hover:border-reuniteOrange/60 transition-all">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
             <div>
               <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">03 &bull; COMPRESSED CODE ARCHIVE</span>
-                <span id="codeSizeDisplay" class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">ZIP Archive &middot; 15 Core Modules</span>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">34 / 34 Tests Passing</span>
+                <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-reuniteOrange/15 text-reuniteOrange border border-reuniteOrange/30">03 &bull; COMPRESSED CODE ARCHIVE</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">15 Project Files</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-reuniteTeal/15 text-reuniteTeal border border-reuniteTeal/30">34 / 34 Pytest Cases Passing</span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Reunite_Five_Models/ — Interactive Repository Explorer</h3>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Reunite_Five_Models/ — VS Code-Style Repository Explorer</h3>
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
               <a id="btnDownloadCode" href="#"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-500/20 transition-colors">
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-reuniteTeal hover:opacity-95 shadow-md shadow-reuniteTeal/20 transition-all">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                 Download Code Archive (.zip)
               </a>
               <a id="btnViewGithub" href="#" target="_blank" rel="noopener noreferrer"
-                class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-500 transition-colors">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                View Repository on GitHub
+                class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-reuniteBlue transition-colors">
+                View on GitHub
               </a>
             </div>
           </div>
@@ -398,85 +381,84 @@
     </section>
 
     <!-- =======================================================================
-         SECTION 3 — LIVE INTERACTIVE SANDBOX ("TRY REUNITE IN BROWSER")
+         SECTION 3 — INTERACTIVE SANDBOX ("TRY REUNITE LIVE" — 3 TABS)
          ======================================================================= -->
     <section id="sandbox" class="scroll-mt-20 py-12">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
-          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-500 dark:text-cyan-400">Interactive Playground</span>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Try Reunite in Browser</h2>
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-reuniteBlue dark:text-reuniteTeal">Interactive Sandbox</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Try Reunite Live</h2>
         </div>
 
-        <!-- 2-Mode Sandbox Tab Switcher -->
-        <div class="inline-flex p-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 self-start">
+        <!-- 3-Tab Switcher -->
+        <div class="inline-flex flex-wrap p-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 self-start gap-1">
           <button type="button" id="sbTabBtn-hypersphere" onclick="switchSandboxTab('hypersphere')"
-            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow">A. Scoring &amp; Hypersphere</button>
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-reuniteBlue text-white shadow">1. Scoring &amp; Hypersphere</button>
           <button type="button" id="sbTabBtn-streamlit" onclick="switchSandboxTab('streamlit')"
-            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">B. Streamlit App Simulator</button>
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">2. Streamlit Simulator (8504)</button>
+          <button type="button" id="sbTabBtn-arch" onclick="switchSandboxTab('arch')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">3. Architecture Explorer</button>
         </div>
       </div>
 
-      <!-- TAB A: SCORING RECIPE & 2D SVG COSINE HYPERSPHERE PLAYGROUND -->
+      <!-- TAB 1: SCORING RECIPE & 2D COSINE HYPERSPHERE PLAYGROUND -->
       <div id="sbTab-hypersphere" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 glass-card space-y-4">
-          <!-- Presets -->
+        <div class="lg:col-span-5 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 glass-card space-y-4">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[11px] font-mono text-slate-500 mr-1">Presets:</span>
-            <button type="button" onclick="applySbPreset('baseline')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 dark:border-slate-700 hover:border-indigo-500">Baseline Recipe</button>
-            <button type="button" onclick="applySbPreset('unified')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">Unified Shipped</button>
-            <button type="button" onclick="applySbPreset('cvlface')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">CVLFace Calibrated</button>
+            <button type="button" onclick="applySbPreset('baseline')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 dark:border-slate-700 hover:border-reuniteBlue">Baseline</button>
+            <button type="button" onclick="applySbPreset('unified')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-reuniteBlue/15 text-reuniteBlue dark:text-sky-300 border border-reuniteBlue/30">Unified Shipped</button>
+            <button type="button" onclick="applySbPreset('cvlface')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-reuniteTeal/15 text-reuniteTeal border border-reuniteTeal/30">CVLFace Calibrated</button>
           </div>
 
-          <!-- Interactive 2D SVG Unit Hypersphere -->
-          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-950 p-3">
+          <!-- Animated 2D SVG Unit Hypersphere -->
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#071321] p-3">
             <div class="flex items-center justify-between text-[11px] font-mono mb-1">
-              <span class="text-slate-300 font-semibold">2D Unit Hypersphere (Cosine Geometry)</span>
-              <span id="svgCenterStatus" class="text-cyan-400">Centered (&mu; subtracted)</span>
+              <span class="text-slate-200 font-semibold">2D Unit Hypersphere (Cosine Geometry)</span>
+              <span id="svgCenterStatus" class="text-reuniteTeal">Centered (&mu; subtracted)</span>
             </div>
-            <svg id="hypersphereSvg" viewBox="0 0 320 210" class="w-full h-48 block">
-              <!-- Unit Circle & Axes -->
+            <svg viewBox="0 0 320 210" class="w-full h-48 block">
               <circle cx="160" cy="105" r="82" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1.2" stroke-dasharray="4 3"/>
               <line x1="65" y1="105" x2="255" y2="105" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
               <line x1="160" y1="12" x2="160" y2="198" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
-              <!-- Gallery Mean Vector (μ) -->
-              <line id="vecMeanLine" class="vec-transition" x1="160" y1="105" x2="160" y2="105" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 2"/>
-              <circle id="vecMeanDot" class="vec-transition" cx="160" cy="105" r="4" fill="#f59e0b"/>
-              <!-- Impostor Probe Vector -->
+              <!-- Gallery Mean Vector μ -->
+              <line id="vecMeanLine" class="vec-transition" x1="160" y1="105" x2="160" y2="105" stroke="#f5900f" stroke-width="2" stroke-dasharray="4 2"/>
+              <circle id="vecMeanDot" class="vec-transition" cx="160" cy="105" r="4" fill="#f5900f"/>
+              <!-- Impostor Vector -->
               <line id="vecImpLine" class="vec-transition" x1="160" y1="105" x2="230" y2="145" stroke="#ef4444" stroke-width="2"/>
               <circle id="vecImpDot" class="vec-transition" cx="230" cy="145" r="4.5" fill="#ef4444"/>
               <text id="vecImpTxt" class="vec-transition" x="236" y="150" fill="#fca5a5" font-size="9" font-family="JetBrains Mono">Impostor</text>
-              <!-- Enrolled Gallery Reference Vector -->
-              <line id="vecGalLine" class="vec-transition" x1="160" y1="105" x2="120" y2="33" stroke="#10b981" stroke-width="2.5"/>
-              <circle id="vecGalDot" class="vec-transition" cx="120" cy="33" r="5" fill="#10b981"/>
-              <text id="vecGalTxt" class="vec-transition" x="85" y="27" fill="#6ee7b7" font-size="9" font-family="JetBrains Mono">Gallery Ref</text>
+              <!-- Gallery Reference Vector -->
+              <line id="vecGalLine" class="vec-transition" x1="160" y1="105" x2="120" y2="33" stroke="#02a5a2" stroke-width="2.5"/>
+              <circle id="vecGalDot" class="vec-transition" cx="120" cy="33" r="5" fill="#02a5a2"/>
+              <text id="vecGalTxt" class="vec-transition" x="85" y="27" fill="#5eead4" font-size="9" font-family="JetBrains Mono">Gallery Ref</text>
               <!-- Childhood Query Vector -->
-              <line id="vecQryLine" class="vec-transition" x1="160" y1="105" x2="136" y2="27" stroke="#06b6d4" stroke-width="2.5"/>
-              <circle id="vecQryDot" class="vec-transition" cx="136" cy="27" r="5" fill="#06b6d4"/>
-              <text id="vecQryTxt" class="vec-transition" x="142" y="23" fill="#67e8f9" font-size="9" font-family="JetBrains Mono">Query</text>
+              <line id="vecQryLine" class="vec-transition" x1="160" y1="105" x2="136" y2="27" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle id="vecQryDot" class="vec-transition" cx="136" cy="27" r="5" fill="#38bdf8"/>
+              <text id="vecQryTxt" class="vec-transition" x="142" y="23" fill="#bae6fd" font-size="9" font-family="JetBrains Mono">Query</text>
             </svg>
             <div class="mt-1 flex flex-wrap justify-between gap-2 text-[10px] font-mono text-slate-400">
-              <span>Same-ID Angle: <strong id="svgSameAngle" class="text-emerald-400">12&deg;</strong></span>
-              <span>Impostor Angle: <strong id="svgImpAngle" class="text-rose-400">118&deg;</strong></span>
+              <span>Same-ID Angle: <strong id="svgSameAngle" class="text-reuniteTeal">12&deg;</strong></span>
+              <span>Impostor Angle: <strong id="svgImpAngle" class="text-rose-400">129&deg;</strong></span>
             </div>
           </div>
 
-          <!-- Controls -->
           <div class="grid grid-cols-2 gap-2.5 text-xs">
             <div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60">
               <div class="font-semibold mb-1.5">References / ID</div>
               <div class="grid grid-cols-2 gap-1">
                 <button type="button" id="sbRef1" onclick="setSbParam('refs',1)" class="px-2 py-1 rounded-lg font-mono border border-slate-300 dark:border-slate-700">1 Ref</button>
-                <button type="button" id="sbRef2" onclick="setSbParam('refs',2)" class="px-2 py-1 rounded-lg font-mono bg-indigo-600 text-white">2 Refs</button>
+                <button type="button" id="sbRef2" onclick="setSbParam('refs',2)" class="px-2 py-1 rounded-lg font-mono bg-reuniteBlue text-white">2 Refs</button>
               </div>
             </div>
             <div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60">
               <div class="font-semibold mb-1.5">Horizontal Flip TTA</div>
-              <button type="button" id="sbFlipBtn" onclick="toggleSbBool('flip')" class="w-full px-2 py-1 rounded-lg font-mono bg-emerald-600 text-white">ON (~2&times; Latency)</button>
+              <button type="button" id="sbFlipBtn" onclick="toggleSbBool('flip')" class="w-full px-2 py-1 rounded-lg font-mono bg-reuniteTeal text-white">ON (~2&times;)</button>
             </div>
             <div class="col-span-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60">
               <div class="font-semibold mb-1.5">Reference Pooling</div>
               <div class="grid grid-cols-3 gap-1.5">
-                <button type="button" id="sbPool-max" onclick="setSbParam('pool','max')" class="px-2 py-1 rounded-lg font-mono bg-indigo-600 text-white">Max</button>
+                <button type="button" id="sbPool-max" onclick="setSbParam('pool','max')" class="px-2 py-1 rounded-lg font-mono bg-reuniteBlue text-white">Max</button>
                 <button type="button" id="sbPool-centroid" onclick="setSbParam('pool','centroid')" class="px-2 py-1 rounded-lg font-mono border border-slate-300 dark:border-slate-700">Centroid</button>
                 <button type="button" id="sbPool-blend" onclick="setSbParam('pool','blend')" class="px-2 py-1 rounded-lg font-mono border border-slate-300 dark:border-slate-700">Blend</button>
               </div>
@@ -484,35 +466,33 @@
             <div class="col-span-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex items-center justify-between gap-2">
               <div>
                 <div class="font-semibold">Gallery-Mean Centering</div>
-                <div class="text-[10px] text-slate-500">Subtracts <code class="font-mono">Index.mean</code> (&ge;10 IDs)</div>
+                <div class="text-[10px] text-slate-500">Subtracts <code class="font-mono">Index.mean</code> (&ge;10 identities)</div>
               </div>
-              <button type="button" id="sbCenterBtn" onclick="toggleSbBool('center')" class="px-3 py-1.5 rounded-lg font-mono bg-cyan-600 text-white">ON</button>
+              <button type="button" id="sbCenterBtn" onclick="toggleSbBool('center')" class="px-3 py-1.5 rounded-lg font-mono bg-reuniteTeal text-white">ON</button>
             </div>
           </div>
 
-          <!-- Sliders -->
           <div class="space-y-3 text-xs">
             <div>
               <div class="flex justify-between mb-1">
-                <span class="font-semibold">Margin Weight (<code class="font-mono text-indigo-500">w</code>)</span>
-                <span id="sbMarginVal" class="font-mono font-bold text-indigo-500">1.00</span>
+                <span class="font-semibold">Margin Weight (<code class="font-mono text-reuniteBlue dark:text-sky-400">w</code>)</span>
+                <span id="sbMarginVal" class="font-mono font-bold text-reuniteBlue dark:text-sky-400">1.00</span>
               </div>
-              <input id="sbMarginSlider" type="range" min="0" max="1.5" step="0.05" value="1.0" oninput="updateSandbox()" class="w-full accent-indigo-600" />
+              <input id="sbMarginSlider" type="range" min="0" max="1.5" step="0.05" value="1.0" oninput="updateSandbox()" class="w-full accent-[#01649b]" />
             </div>
             <div>
               <div class="flex justify-between mb-1">
-                <span class="font-semibold">Open-Set Threshold (<code class="font-mono text-cyan-500">&tau;</code>)</span>
-                <span id="sbThreshVal" class="font-mono font-bold text-cyan-500">0.42</span>
+                <span class="font-semibold">Open-Set Threshold (<code class="font-mono text-reuniteOrange">&tau;</code>)</span>
+                <span id="sbThreshVal" class="font-mono font-bold text-reuniteOrange">0.42</span>
               </div>
-              <input id="sbThreshSlider" type="range" min="0.15" max="0.65" step="0.01" value="0.42" oninput="updateSandbox()" class="w-full accent-cyan-500" />
+              <input id="sbThreshSlider" type="range" min="0.15" max="0.75" step="0.01" value="0.42" oninput="updateSandbox()" class="w-full accent-[#f5900f]" />
             </div>
           </div>
         </div>
 
-        <!-- Right: Real-Time 5-Model Score Cards -->
         <div class="lg:col-span-7 space-y-3">
-          <div class="p-3.5 rounded-xl border border-indigo-500/30 bg-indigo-500/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-mono text-indigo-700 dark:text-indigo-200"><strong>D = s<sub>(1)</sub> + w &middot; (s<sub>(1)</sub> &minus; s<sub>(2)</sub>)</strong></span>
+          <div class="p-3.5 rounded-xl border border-reuniteBlue/30 bg-reuniteBlue/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-mono text-reuniteNavy dark:text-sky-200"><strong>decision_stat = top_score + w &middot; (top_score &minus; second_score)</strong></span>
             <select id="sbProbeType" onchange="updateSandbox()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[11px]">
               <option value="enrolled">Enrolled Probe (Age 2 &rarr; Adult Gallery)</option>
               <option value="impostor">Absent Impostor Probe (Should Reject)</option>
@@ -522,190 +502,182 @@
         </div>
       </div>
 
-      <!-- TAB B: INTERACTIVE STREAMLIT APP SIMULATOR -->
-      <div id="sbTab-streamlit" class="hidden rounded-2xl border border-slate-700/80 bg-[#0e1117] text-slate-100 overflow-hidden shadow-xl">
-        <div class="px-4 py-2.5 bg-[#161b22] border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-            <span class="ml-1 font-mono text-slate-400">Streamlit Local App Simulator &bull; http://127.0.0.1:8504</span>
+      <!-- TAB 2: INTERACTIVE STREAMLIT APP SIMULATOR (PORT 8504) -->
+      <div id="sbTab-streamlit" class="hidden rounded-2xl border border-slate-700/80 bg-[#0b1625] text-slate-100 overflow-hidden shadow-xl">
+        <div class="px-4 py-2.5 bg-[#0f2136] border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2.5">
+            <div class="bg-white rounded-lg p-1 flex items-center justify-center">
+              <span class="reunite-logo-slot w-6 h-6 flex items-center justify-center" data-logo-variant="icon"></span>
+            </div>
+            <div>
+              <span class="font-bold text-white">Reunite <span class="text-reuniteOrange">AI</span></span>
+              <span class="ml-2 font-mono text-slate-400">http://127.0.0.1:8504</span>
+            </div>
           </div>
-          <span class="px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono">Indexed images: <strong id="simIndexedCount">0</strong></span>
+          <span class="px-2.5 py-0.5 rounded bg-reuniteTeal/20 text-reuniteTeal font-mono">Indexed images: <strong id="simIndexedCount">0</strong></span>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-800">
-          <!-- Left: Consent Gate & Gallery Enrollment -->
+          <!-- Left: Consent Gate & FG-NET Sample Enrollment -->
           <div class="lg:col-span-5 p-5 space-y-3.5 text-xs">
-            <div class="font-bold text-sm text-white">1. Research Consent &amp; Gallery Enrollment</div>
-            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-900 border border-slate-700 cursor-pointer">
-              <input id="simConsentCheck" type="checkbox" onchange="updateSimGate()" class="mt-0.5 rounded text-rose-500" />
+            <div class="font-bold text-sm text-white">1. Consent Gate &amp; Gallery Indexing</div>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-900/90 border border-slate-700 cursor-pointer">
+              <input id="simConsentCheck" type="checkbox" onchange="updateSimGate()" class="mt-0.5 rounded" />
               <span class="text-slate-200">I confirm all images used are consented or properly licensed for research</span>
             </label>
             <div class="space-y-2">
-              <div class="text-[11px] text-slate-400">Enroll FG-NET sample references (tests SHA-256 deduplication &amp; multi-face skip):</div>
+              <div class="text-[11px] text-slate-400">Enroll FG-NET samples (click a sample twice to test SHA-256 duplicate rejection):</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <button type="button" disabled onclick="simEnroll('001A33.JPG','a9f4c2e1')" class="sim-enroll-btn px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 font-mono text-[11px]">+ 001A33.JPG (Age 33)</button>
-                <button type="button" disabled onclick="simEnroll('001A40.JPG','b7e2d19a')" class="sim-enroll-btn px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 font-mono text-[11px]">+ 001A40.JPG (Age 40)</button>
-                <button type="button" disabled onclick="simEnroll('019A29.JPG','c4d8f03b')" class="sim-enroll-btn px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 font-mono text-[11px]">+ 019A29.JPG (Age 29)</button>
-                <button type="button" disabled onclick="simEnroll('063A00.JPG','multiface')" class="sim-enroll-btn px-3 py-2 rounded-lg bg-amber-600/80 hover:bg-amber-500 disabled:opacity-40 font-mono text-[11px]">+ 063A00.JPG (Multi-Face)</button>
+                <button type="button" disabled onclick="simEnroll('001A02.JPG','a9f4c2e1')" class="sim-enroll-btn px-3 py-2 rounded-lg bg-reuniteBlue hover:opacity-90 disabled:opacity-40 font-mono text-[11px]">+ 001A02.JPG (Age 2)</button>
+                <button type="button" disabled onclick="simEnroll('001A28.JPG','b7e2d19a')" class="sim-enroll-btn px-3 py-2 rounded-lg bg-reuniteBlue hover:opacity-90 disabled:opacity-40 font-mono text-[11px]">+ 001A28.JPG (Age 28)</button>
+                <button type="button" disabled onclick="simEnroll('019A33.JPG','c4d8f03b')" class="sim-enroll-btn px-3 py-2 rounded-lg bg-reuniteTeal hover:opacity-90 disabled:opacity-40 font-mono text-[11px]">+ 019A33.JPG (Age 33)</button>
+                <button type="button" disabled onclick="simEnroll('063A00.JPG','multiface')" class="sim-enroll-btn px-3 py-2 rounded-lg bg-reuniteOrange/90 hover:opacity-90 disabled:opacity-40 font-mono text-[11px] text-slate-950 font-bold">+ 063A00.JPG (Multi-Face)</button>
               </div>
             </div>
             <div id="simEnrollLog" class="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[11px] text-slate-400 min-h-[54px]">
-              Tick the research consent checkbox above to unlock gallery indexing.
+              Tick the research consent checkbox above to enable the Index images action.
             </div>
           </div>
 
-          <!-- Right: Query & Side-by-Side 5-Model Search -->
+          <!-- Right: Query Preview & 5-Model Side-by-Side Ranked Table -->
           <div class="lg:col-span-7 p-5 space-y-3.5 text-xs">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="font-bold text-sm text-white">2. Cross-Age Query Search (5 Models)</div>
-              <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-[11px]">
-                Preview Local Image (Client-Side)
+              <div class="font-bold text-sm text-white">2. Cross-Age Query Search (5 Models Side-by-Side)</div>
+              <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-reuniteTeal hover:opacity-90 text-white font-semibold text-[11px]">
+                Preview Local Photo
                 <input type="file" accept="image/*" class="hidden" onchange="simPreviewLocalQuery(this)" />
               </label>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="simRunQuery('001A02.JPG (ID 001, Age 2)', 0)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 font-mono text-[11px]">Sample: 001A02.JPG</button>
-              <button type="button" onclick="simRunQuery('019A05.JPG (ID 019, Age 5)', 1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 font-mono text-[11px]">Sample: 019A05.JPG</button>
+              <button type="button" onclick="simRunQuery('001A02.JPG (ID 001, Age 2 → Adult Gallery)', 0)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-reuniteBlue font-mono text-[11px]">Sample: 001A02.JPG</button>
+              <button type="button" onclick="simRunQuery('019A05.JPG (ID 019, Age 5 → Adult Gallery)', 1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-reuniteBlue font-mono text-[11px]">Sample: 019A05.JPG</button>
             </div>
             <div class="flex items-center gap-3">
-              <img id="simQueryPreview" class="hidden w-14 h-14 rounded-xl object-cover border border-cyan-500/50" alt="Local query preview" />
-              <div id="simQueryHeader" class="font-mono text-[11px] text-cyan-300">Active Query: 001A02.JPG (ID 001, Age 2)</div>
+              <img id="simQueryPreview" class="hidden w-14 h-14 rounded-xl object-cover border border-reuniteTeal/60" alt="Local query preview" />
+              <div id="simQueryHeader" class="font-mono text-[11px] text-reuniteTeal">Active Query: 001A02.JPG (ID 001, Age 2 &rarr; Adult Gallery)</div>
             </div>
             <div id="simSearchResults" class="space-y-1.5 font-mono text-[11px]"></div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- =======================================================================
-         SECTION 4 — CLICKABLE SYSTEM ARCHITECTURE EXPLORER
-         ======================================================================= -->
-    <section id="architecture" class="scroll-mt-20 py-12">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-500 dark:text-cyan-400">System Architecture</span>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Interactive Architecture Explorer</h2>
-        </div>
-        <div class="inline-flex p-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-xs font-semibold self-start">
-          <button type="button" id="archMode-all" onclick="setArchMode('all')" class="px-3 py-1 rounded-lg bg-indigo-600 text-white">All</button>
-          <button type="button" id="archMode-runtime" onclick="setArchMode('runtime')" class="px-3 py-1 rounded-lg text-slate-600 dark:text-slate-300">Runtime App</button>
-          <button type="button" id="archMode-offline" onclick="setArchMode('offline')" class="px-3 py-1 rounded-lg text-slate-600 dark:text-slate-300">Offline Pipeline</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Interactive SVG Architecture Diagram -->
-        <div class="lg:col-span-8 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 glass-card overflow-x-auto">
-          <svg viewBox="0 0 760 340" class="w-full min-w-[580px] h-auto select-none">
-            <defs>
-              <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
-              </marker>
-            </defs>
-
-            <!-- Layer Labels -->
-            <text x="16" y="22" fill="#6366f1" font-size="11" font-family="JetBrains Mono" font-weight="700">RUNTIME APPLICATION</text>
-            <text x="16" y="242" fill="#f59e0b" font-size="11" font-family="JetBrains Mono" font-weight="700">OFFLINE EXPERIMENT PIPELINE</text>
-
-            <!-- Connectors -->
-            <line x1="215" y1="68" x2="275" y2="68" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowHead)"/>
-            <line x1="485" y1="68" x2="545" y2="68" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowHead)"/>
-            <line x1="380" y1="104" x2="380" y2="138" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowHead)"/>
-            <line x1="485" y1="174" x2="545" y2="174" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowHead)"/>
-            <line x1="215" y1="286" x2="275" y2="286" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowHead)"/>
-            <line x1="380" y1="250" x2="380" y2="212" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowHead)"/>
-            <line x1="485" y1="286" x2="545" y2="286" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowHead)"/>
-
-            <!-- Runtime Nodes -->
-            <g class="arch-svg-node cursor-pointer" data-layer="runtime" onclick="selectArchNode('ui')">
-              <rect x="16" y="34" width="198" height="68" rx="12" fill="rgba(99,102,241,0.14)" stroke="#6366f1" stroke-width="2"/>
-              <text x="115" y="62" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Streamlit UI</text>
-              <text x="115" y="81" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono">app.py (127.0.0.1:8504)</text>
-            </g>
-
-            <g class="arch-svg-node cursor-pointer" data-layer="runtime" onclick="selectArchNode('core')">
-              <rect x="281" y="34" width="198" height="68" rx="12" fill="rgba(6,182,212,0.12)" stroke="#06b6d4" stroke-width="1.8"/>
-              <text x="380" y="62" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Core Logic &amp; Index</text>
-              <text x="380" y="81" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono">core.py (Centering/Margin)</text>
-            </g>
-
-            <g class="arch-svg-node cursor-pointer" data-layer="runtime" onclick="selectArchNode('db')">
-              <rect x="551" y="34" width="193" height="68" rx="12" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.8"/>
-              <text x="647" y="62" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">SQLite Store</text>
-              <text x="647" y="81" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono">reunite.db (SHA-256)</text>
-            </g>
-
-            <!-- Shared Model Layer -->
-            <g class="arch-svg-node cursor-pointer" data-layer="both" onclick="selectArchNode('models')">
-              <rect x="281" y="142" width="198" height="64" rx="12" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.8"/>
-              <text x="380" y="169" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Model Wrappers (5)</text>
-              <text x="380" y="188" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">models.py + external_weights.py</text>
-            </g>
-
-            <g class="arch-svg-node cursor-pointer" data-layer="both" onclick="selectArchNode('weights')">
-              <rect x="551" y="142" width="193" height="64" rx="12" fill="rgba(148,163,184,0.12)" stroke="#64748b" stroke-width="1.6"/>
-              <text x="647" y="169" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Model Weights</text>
-              <text x="647" y="188" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">weights/ &amp; buffalo_l</text>
-            </g>
-
-            <!-- Offline Pipeline Nodes -->
-            <g class="arch-svg-node cursor-pointer" data-layer="offline" onclick="selectArchNode('fgnet')">
-              <rect x="16" y="254" width="198" height="64" rx="12" fill="rgba(245,158,11,0.10)" stroke="#f59e0b" stroke-width="1.8"/>
-              <text x="115" y="281" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">FG-NET Dataset</text>
-              <text x="115" y="300" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono">1,002 Images (82 IDs)</text>
-            </g>
-
-            <g class="arch-svg-node cursor-pointer" data-layer="offline" onclick="selectArchNode('opt')">
-              <rect x="281" y="254" width="198" height="64" rx="12" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1.8"/>
-              <text x="380" y="281" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Offline Experiments</text>
-              <text x="380" y="300" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">optimize_models.py (5 Seeds)</text>
-            </g>
-
-            <g class="arch-svg-node cursor-pointer" data-layer="offline" onclick="selectArchNode('csvs')">
-              <rect x="551" y="254" width="193" height="64" rx="12" fill="rgba(16,185,129,0.10)" stroke="#10b981" stroke-width="1.8"/>
-              <text x="647" y="281" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Multi-Seed CSVs</text>
-              <text x="647" y="300" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">results_v2 / recipe / final</text>
-            </g>
-          </svg>
+      <!-- TAB 3: CLICKABLE SYSTEM ARCHITECTURE EXPLORER -->
+      <div id="sbTab-arch" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-slate-600 dark:text-slate-400">Toggle flow highlights and click any component to inspect its technical role.</p>
+          <div class="inline-flex p-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-xs font-semibold">
+            <button type="button" id="archMode-all" onclick="setArchMode('all')" class="px-3 py-1 rounded-lg bg-reuniteBlue text-white">All Layers</button>
+            <button type="button" id="archMode-runtime" onclick="setArchMode('runtime')" class="px-3 py-1 rounded-lg text-slate-600 dark:text-slate-300">Runtime App Flow</button>
+            <button type="button" id="archMode-offline" onclick="setArchMode('offline')" class="px-3 py-1 rounded-lg text-slate-600 dark:text-slate-300">Offline Pipeline</button>
+          </div>
         </div>
 
-        <!-- Component Inspector -->
-        <div id="archInspector" class="lg:col-span-4 p-5 rounded-2xl border border-indigo-500/30 bg-indigo-500/5 flex flex-col justify-between"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 glass-card overflow-x-auto">
+            <svg viewBox="0 0 760 340" class="w-full min-w-[580px] h-auto select-none">
+              <defs>
+                <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+                </marker>
+              </defs>
+              <text x="16" y="22" fill="#01649b" font-size="11" font-family="JetBrains Mono" font-weight="700">RUNTIME APPLICATION (STREAMLIT)</text>
+              <text x="16" y="242" fill="#f5900f" font-size="11" font-family="JetBrains Mono" font-weight="700">OFFLINE EXPERIMENT PIPELINE</text>
+
+              <line x1="215" y1="68" x2="275" y2="68" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowHead)"/>
+              <line x1="485" y1="68" x2="545" y2="68" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowHead)"/>
+              <line x1="380" y1="104" x2="380" y2="138" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowHead)"/>
+              <line x1="485" y1="174" x2="545" y2="174" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowHead)"/>
+              <line x1="215" y1="286" x2="275" y2="286" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowHead)"/>
+              <line x1="380" y1="250" x2="380" y2="212" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowHead)"/>
+              <line x1="485" y1="286" x2="545" y2="286" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrowHead)"/>
+
+              <g class="arch-svg-node cursor-pointer" data-layer="runtime" onclick="selectArchNode('ui')">
+                <rect x="16" y="34" width="198" height="68" rx="12" fill="rgba(1,100,155,0.14)" stroke="#01649b" stroke-width="2"/>
+                <text x="115" y="62" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Streamlit UI</text>
+                <text x="115" y="81" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono">app.py (127.0.0.1:8504)</text>
+              </g>
+              <g class="arch-svg-node cursor-pointer" data-layer="runtime" onclick="selectArchNode('core')">
+                <rect x="281" y="34" width="198" height="68" rx="12" fill="rgba(2,165,162,0.14)" stroke="#02a5a2" stroke-width="1.8"/>
+                <text x="380" y="62" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Core Logic &amp; Index</text>
+                <text x="380" y="81" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono">core.py (Centering/Margin)</text>
+              </g>
+              <g class="arch-svg-node cursor-pointer" data-layer="runtime" onclick="selectArchNode('db')">
+                <rect x="551" y="34" width="193" height="68" rx="12" fill="rgba(2,165,162,0.12)" stroke="#02a5a2" stroke-width="1.8"/>
+                <text x="647" y="62" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">SQLite Store</text>
+                <text x="647" y="81" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono">reunite.db (SHA-256)</text>
+              </g>
+              <g class="arch-svg-node cursor-pointer" data-layer="both" onclick="selectArchNode('models')">
+                <rect x="281" y="142" width="198" height="64" rx="12" fill="rgba(1,100,155,0.12)" stroke="#01649b" stroke-width="1.8"/>
+                <text x="380" y="169" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Model Wrappers (5)</text>
+                <text x="380" y="188" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">models.py + external_weights.py</text>
+              </g>
+              <g class="arch-svg-node cursor-pointer" data-layer="both" onclick="selectArchNode('weights')">
+                <rect x="551" y="142" width="193" height="64" rx="12" fill="rgba(148,163,184,0.12)" stroke="#64748b" stroke-width="1.6"/>
+                <text x="647" y="169" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Model Weights</text>
+                <text x="647" y="188" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">weights/ &amp; buffalo_l</text>
+              </g>
+              <g class="arch-svg-node cursor-pointer" data-layer="offline" onclick="selectArchNode('fgnet')">
+                <rect x="16" y="254" width="198" height="64" rx="12" fill="rgba(245,144,15,0.12)" stroke="#f5900f" stroke-width="1.8"/>
+                <text x="115" y="281" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">FG-NET Dataset</text>
+                <text x="115" y="300" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono">1,002 Images (82 IDs)</text>
+              </g>
+              <g class="arch-svg-node cursor-pointer" data-layer="offline" onclick="selectArchNode('opt')">
+                <rect x="281" y="254" width="198" height="64" rx="12" fill="rgba(245,144,15,0.14)" stroke="#f5900f" stroke-width="1.8"/>
+                <text x="380" y="281" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Offline Experiments</text>
+                <text x="380" y="300" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">optimize_models.py (5 Seeds)</text>
+              </g>
+              <g class="arch-svg-node cursor-pointer" data-layer="offline" onclick="selectArchNode('csvs')">
+                <rect x="551" y="254" width="193" height="64" rx="12" fill="rgba(2,165,162,0.12)" stroke="#02a5a2" stroke-width="1.8"/>
+                <text x="647" y="281" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Multi-Seed CSVs</text>
+                <text x="647" y="300" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">results_v2 / recipe / final</text>
+              </g>
+            </svg>
+          </div>
+          <div id="archInspector" class="lg:col-span-4 p-5 rounded-2xl border border-reuniteBlue/30 bg-reuniteBlue/5 flex flex-col justify-between"></div>
+        </div>
       </div>
     </section>
 
     <!-- =======================================================================
-         SECTION 5 — BENCHMARK & EDA ANALYTICS STUDIO (CHART.JS)
+         SECTION 4 — BENCHMARK & EDA ANALYTICS STUDIO (CHART.JS)
          ======================================================================= -->
     <section id="benchmarks" class="scroll-mt-20 py-12">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
         <div>
-          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-500 dark:text-cyan-400">Empirical Evaluation</span>
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-reuniteBlue dark:text-reuniteTeal">Empirical Evaluation</span>
           <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Benchmark &amp; EDA Analytics Studio</h2>
         </div>
 
-        <!-- Interactive Model Filter Pills -->
-        <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono">
-          <span class="text-slate-500 mr-1">Filter:</span>
-          <button type="button" onclick="toggleModelFilter(0)" id="mf-0" class="px-2.5 py-1 rounded-full bg-indigo-600 text-white">ArcFace</button>
-          <button type="button" onclick="toggleModelFilter(1)" id="mf-1" class="px-2.5 py-1 rounded-full bg-cyan-600 text-white">CVLFace</button>
-          <button type="button" onclick="toggleModelFilter(2)" id="mf-2" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white">TransFace-S</button>
-          <button type="button" onclick="toggleModelFilter(3)" id="mf-3" class="px-2.5 py-1 rounded-full bg-amber-600 text-white">AdaFace</button>
-          <button type="button" onclick="toggleModelFilter(4)" id="mf-4" class="px-2.5 py-1 rounded-full bg-slate-600 text-white">PCA</button>
+        <!-- Model Filter Checkboxes -->
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+          <span class="text-slate-500">Models:</span>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-reuniteBlue/15 text-reuniteNavy dark:text-sky-300 border border-reuniteBlue/30 cursor-pointer">
+            <input type="checkbox" checked onchange="toggleModelFilter(0, this.checked)" class="accent-[#01649b]" /> ArcFace
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-reuniteTeal/15 text-reuniteTeal border border-reuniteTeal/30 cursor-pointer">
+            <input type="checkbox" checked onchange="toggleModelFilter(1, this.checked)" class="accent-[#02a5a2]" /> CVLFace
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 cursor-pointer">
+            <input type="checkbox" checked onchange="toggleModelFilter(2, this.checked)" class="accent-emerald-600" /> TransFace-S
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-reuniteOrange/15 text-reuniteOrange border border-reuniteOrange/30 cursor-pointer">
+            <input type="checkbox" checked onchange="toggleModelFilter(3, this.checked)" class="accent-[#f5900f]" /> AdaFace
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-500/15 text-slate-600 dark:text-slate-300 border border-slate-500/30 cursor-pointer">
+            <input type="checkbox" checked onchange="toggleModelFilter(4, this.checked)" class="accent-slate-500" /> PCA
+          </label>
         </div>
       </div>
 
-      <!-- Chart 1: Protocol A (5-Seed Benchmark) -->
-      <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 glass-card mb-6">
+      <!-- Protocol A (5-Seed Mean ± SD) Metric Switcher -->
+      <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 glass-card mb-6">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <h3 class="text-base font-bold text-slate-900 dark:text-white">Protocol A — 5-Seed FG-NET Benchmark (Baseline vs. Shipped Final)</h3>
-            <p class="text-xs text-slate-500">Switch metrics to inspect closed-set retrieval alongside open-set rejection trade-offs.</p>
+            <p class="text-xs text-slate-500">All four neural models gain +5.5 to +11.7 Recall@1 points without retraining.</p>
           </div>
           <div class="flex flex-wrap gap-1.5 text-xs font-mono">
-            <button type="button" onclick="setProtoAMetric('r1')" id="mBtn-r1" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white">Recall@1</button>
+            <button type="button" onclick="setProtoAMetric('r1')" id="mBtn-r1" class="px-2.5 py-1 rounded-lg bg-reuniteBlue text-white">Recall@1</button>
             <button type="button" onclick="setProtoAMetric('r5')" id="mBtn-r5" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700">Recall@5</button>
             <button type="button" onclick="setProtoAMetric('cid')" id="mBtn-cid" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700">Correct-ID</button>
             <button type="button" onclick="setProtoAMetric('fpir')" id="mBtn-fpir" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700">FPIR</button>
@@ -715,34 +687,34 @@
         <div class="h-72"><canvas id="chartProtoA"></canvas></div>
       </div>
 
-      <!-- Chart 2: Cross-Protocol Comparison + 82-Query Consensus -->
+      <!-- Cross-Protocol (A vs B vs C) + 82-Query Consensus -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
-        <div class="lg:col-span-8 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 glass-card">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Cross-Protocol Recall@1 (A vs. B vs. C)</h3>
-          <p class="text-xs text-slate-500 mb-4">Protocol A (5-seed mean) &bull; Protocol B (eval_data_age_2ref_gap0, n=82) &bull; Protocol C (manual young-reference, n=82)</p>
+        <div class="lg:col-span-8 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 glass-card">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Cross-Protocol Recall@1 Comparison (A vs. B vs. C)</h3>
+          <p class="text-xs text-slate-500 mb-4">Protocol A (5-seed mean) &bull; Protocol B (eval_data_age_2ref_gap0, n=82) &bull; Protocol C (manual young-ref, n=82)</p>
           <div class="h-64"><canvas id="chartCrossProto"></canvas></div>
         </div>
-        <div class="lg:col-span-4 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 glass-card flex flex-col justify-between">
+        <div class="lg:col-span-4 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 glass-card flex flex-col justify-between">
           <div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">Protocol C Consensus (n=82)</h3>
-            <p class="text-xs text-slate-500 mt-1">Agreement across the 4 neural models at Rank 1.</p>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">82-Query Neural Consensus</h3>
+            <p class="text-xs text-slate-500 mt-1">Rank-1 agreement across all 4 neural models on Protocol C.</p>
           </div>
           <div class="h-48 my-3"><canvas id="chartConsensus"></canvas></div>
-          <div class="text-[11px] font-mono text-center text-slate-500">38 All Correct &bull; 23 Split &bull; 21 All Missed</div>
+          <div class="text-[11px] font-mono text-center text-slate-500">38 All Solved &bull; 23 Split &bull; 21 All Missed</div>
         </div>
       </div>
 
-      <!-- Chart 3: Interactive 4-View FG-NET EDA Explorer -->
-      <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 glass-card mb-6">
+      <!-- 4-View FG-NET EDA Switcher -->
+      <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 glass-card mb-6">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">Interactive FG-NET EDA Explorer</h3>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">4-View FG-NET Exploratory Data Analysis</h3>
             <p class="text-xs text-slate-500">1,002 original images &bull; 82 identities &bull; 279-image leakage-free split</p>
           </div>
           <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
-            <button type="button" onclick="switchEdaView('split')" id="edaBtn-split" class="px-3 py-1.5 rounded-lg bg-cyan-600 text-white">1. Split (279)</button>
-            <button type="button" onclick="switchEdaView('skew')" id="edaBtn-skew" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700">2. Age Skew (82)</button>
-            <button type="button" onclick="switchEdaView('gap')" id="edaBtn-gap" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700">3. Age &amp; Gap</button>
+            <button type="button" onclick="switchEdaView('split')" id="edaBtn-split" class="px-3 py-1.5 rounded-lg bg-reuniteTeal text-white">1. 279-Image Split</button>
+            <button type="button" onclick="switchEdaView('gap')" id="edaBtn-gap" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700">2. Age &amp; Gap</button>
+            <button type="button" onclick="switchEdaView('skew')" id="edaBtn-skew" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700">3. 82-Query Skew</button>
             <button type="button" onclick="switchEdaView('latency')" id="edaBtn-latency" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700">4. Latency vs. R@1</button>
           </div>
         </div>
@@ -752,23 +724,23 @@
         </div>
       </div>
 
-      <!-- Sortable Full Benchmark Table -->
-      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 glass-card overflow-hidden">
+      <!-- Sortable Comprehensive Metrics Table -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 glass-card overflow-hidden">
         <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-          <span class="text-sm font-bold text-slate-900 dark:text-white">Full Multi-Protocol Benchmark Table (Click Headers to Sort)</span>
-          <span class="text-[11px] font-mono text-slate-500">95% Wilson CIs on Protocol C</span>
+          <span class="text-sm font-bold text-slate-900 dark:text-white">Comprehensive Multi-Protocol Metrics Table (Click Headers to Sort)</span>
+          <span class="text-[11px] font-mono text-slate-500">Protocol C includes 95% Wilson CIs</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">
             <thead class="bg-slate-50 dark:bg-slate-950/70 font-mono uppercase text-slate-500">
               <tr>
-                <th class="px-4 py-3 cursor-pointer hover:text-indigo-500" onclick="sortBenchTable('name')">Model &#8597;</th>
-                <th class="px-3 py-3 cursor-pointer hover:text-indigo-500" onclick="sortBenchTable('aR1')">Proto A R@1 &#8597;</th>
-                <th class="px-3 py-3 cursor-pointer hover:text-indigo-500" onclick="sortBenchTable('aAuc')">Proto A AUC &#8597;</th>
-                <th class="px-3 py-3 cursor-pointer hover:text-indigo-500" onclick="sortBenchTable('aFpir')">FPIR % &#8597;</th>
-                <th class="px-3 py-3 cursor-pointer hover:text-indigo-500" onclick="sortBenchTable('bR1')">Proto B R@1 &#8597;</th>
-                <th class="px-3 py-3 cursor-pointer hover:text-indigo-500" onclick="sortBenchTable('cR1')">Proto C R@1 (95% CI) &#8597;</th>
-                <th class="px-3 py-3 cursor-pointer hover:text-indigo-500" onclick="sortBenchTable('lat')">Latency &#8597;</th>
+                <th class="px-4 py-3 cursor-pointer hover:text-reuniteBlue" onclick="sortBenchTable('name')">Model &#8597;</th>
+                <th class="px-3 py-3 cursor-pointer hover:text-reuniteBlue" onclick="sortBenchTable('aR1')">Proto A R@1 &#8597;</th>
+                <th class="px-3 py-3 cursor-pointer hover:text-reuniteBlue" onclick="sortBenchTable('aAuc')">AUC &#8597;</th>
+                <th class="px-3 py-3 cursor-pointer hover:text-reuniteBlue" onclick="sortBenchTable('aFpir')">FPIR % &#8597;</th>
+                <th class="px-3 py-3 cursor-pointer hover:text-reuniteBlue" onclick="sortBenchTable('bR1')">Proto B R@1 &#8597;</th>
+                <th class="px-3 py-3 cursor-pointer hover:text-reuniteBlue" onclick="sortBenchTable('cR1')">Proto C R@1 (95% CI) &#8597;</th>
+                <th class="px-3 py-3 cursor-pointer hover:text-reuniteBlue" onclick="sortBenchTable('lat')">Latency &#8597;</th>
               </tr>
             </thead>
             <tbody id="benchTableBody" class="divide-y divide-slate-200 dark:divide-slate-800 font-mono"></tbody>
@@ -778,32 +750,31 @@
     </section>
 
     <!-- =======================================================================
-         SECTION 6 — DEPLOYMENT & REPRODUCTION RUNBOOK
+         SECTION 5 — DEPLOYMENT & REPRODUCIBILITY RUNBOOK
          ======================================================================= -->
     <section id="deployment" class="scroll-mt-20 py-12">
       <div class="mb-7">
-        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-500 dark:text-cyan-400">Reproducibility</span>
-        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Deployment &amp; Reproduction Runbook</h2>
-        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Step-by-step instructions for local Windows PowerShell execution (<code class="font-mono text-indigo-500">http://127.0.0.1:8504</code>) and 5-seed benchmark reproduction.</p>
+        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-reuniteBlue dark:text-reuniteTeal">Reproducibility</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Deployment &amp; Reproducibility Runbook</h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">PowerShell commands for local Windows execution (<code class="font-mono text-reuniteTeal">http://127.0.0.1:8504</code>). Note: <code class="font-mono">start.cmd</code> requires updating the <code class="font-mono">.venv</code> path one folder up.</p>
       </div>
-
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="runbookGrid"></div>
     </section>
 
     <!-- =======================================================================
-         SECTION 7 — PROJECT TEAM & ACADEMIC SUPERVISION
+         SECTION 6 — ACADEMIC ATTRIBUTION & INTERACTIVE 3-TEAM ROSTER
          ======================================================================= -->
     <section id="team" class="scroll-mt-20 py-12">
       <div class="mb-7">
-        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-500 dark:text-cyan-400">Engineering Team</span>
-        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Team Structure &amp; Academic Supervision</h2>
+        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-reuniteBlue dark:text-reuniteTeal">Engineering Team</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Academic Attribution &amp; Team Roster</h2>
       </div>
 
-      <!-- Interactive 3-Team Filter -->
+      <!-- Filterable 3-Team Work Breakdown -->
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <h3 class="text-xs font-mono uppercase tracking-wider text-slate-500">Functional Workstreams</h3>
+        <h3 class="text-xs font-mono uppercase tracking-wider text-slate-500">3-Team Work Breakdown</h3>
         <div class="inline-flex flex-wrap gap-1.5 text-xs font-semibold">
-          <button type="button" onclick="filterTeams('all')" id="tmBtn-all" class="px-3 py-1 rounded-lg bg-indigo-600 text-white">All Teams</button>
+          <button type="button" onclick="filterTeams('all')" id="tmBtn-all" class="px-3 py-1 rounded-lg bg-reuniteBlue text-white">All Teams</button>
           <button type="button" onclick="filterTeams('t1')" id="tmBtn-t1" class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700">Team 1 — Recognition</button>
           <button type="button" onclick="filterTeams('t2')" id="tmBtn-t2" class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700">Team 2 — Core System</button>
           <button type="button" onclick="filterTeams('t3')" id="tmBtn-t3" class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700">Team 3 — Application</button>
@@ -811,121 +782,128 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-        <div data-team="t1" class="team-card p-5 rounded-2xl border border-indigo-500/30 bg-white/85 dark:bg-slate-900/75 glass-card">
-          <div class="text-xs font-mono font-bold text-indigo-500">TEAM 1 &mdash; RECOGNITION</div>
+        <div data-team="t1" class="team-card p-5 rounded-2xl border border-reuniteBlue/35 bg-white/90 dark:bg-slate-900/75 glass-card">
+          <div class="text-xs font-mono font-bold text-reuniteBlue dark:text-sky-400">TEAM 1 &mdash; RECOGNITION</div>
           <div class="mt-2 space-y-1 text-xs font-mono text-slate-700 dark:text-slate-300">
-            <div>&bull; Member 1: ArcFace + AdaFace</div>
-            <div>&bull; Member 2: TransFace + CVLFace + PCA</div>
+            <div>&bull; ArcFace + AdaFace</div>
+            <div>&bull; TransFace + CVLFace + PCA</div>
           </div>
-          <p class="mt-2.5 text-xs text-slate-500 dark:text-slate-400">Model execution, checkpoint conversion, embedding extraction, and comparative benchmarking.</p>
+          <p class="mt-2.5 text-xs text-slate-500 dark:text-slate-400">Model wrappers, checkpoint conversion, embedding extraction, and benchmarking.</p>
         </div>
-        <div data-team="t2" class="team-card p-5 rounded-2xl border border-emerald-500/30 bg-white/85 dark:bg-slate-900/75 glass-card">
-          <div class="text-xs font-mono font-bold text-emerald-500">TEAM 2 &mdash; CORE SYSTEM</div>
+        <div data-team="t2" class="team-card p-5 rounded-2xl border border-reuniteTeal/35 bg-white/90 dark:bg-slate-900/75 glass-card">
+          <div class="text-xs font-mono font-bold text-reuniteTeal">TEAM 2 &mdash; CORE SYSTEM</div>
           <div class="mt-2 space-y-1 text-xs font-mono text-slate-700 dark:text-slate-300">
-            <div>&bull; Member 3: Dataset + Preprocessing</div>
-            <div>&bull; Member 4: Matching + Scoring + Threshold</div>
+            <div>&bull; Dataset + Preprocessing</div>
+            <div>&bull; Matching + Scoring + Threshold</div>
           </div>
-          <p class="mt-2.5 text-xs text-slate-500 dark:text-slate-400">FG-NET data pipelines, gallery-mean centering, margin scoring recipe, and LOIO calibration.</p>
+          <p class="mt-2.5 text-xs text-slate-500 dark:text-slate-400">FG-NET ingestion, gallery-mean centering, margin scoring, and LOIO calibration.</p>
         </div>
-        <div data-team="t3" class="team-card p-5 rounded-2xl border border-cyan-500/30 bg-white/85 dark:bg-slate-900/75 glass-card">
-          <div class="text-xs font-mono font-bold text-cyan-500">TEAM 3 &mdash; APPLICATION</div>
+        <div data-team="t3" class="team-card p-5 rounded-2xl border border-reuniteOrange/35 bg-white/90 dark:bg-slate-900/75 glass-card">
+          <div class="text-xs font-mono font-bold text-reuniteOrange">TEAM 3 &mdash; APPLICATION</div>
           <div class="mt-2 space-y-1 text-xs font-mono text-slate-700 dark:text-slate-300">
-            <div>&bull; Member 5: Backend + Database</div>
-            <div>&bull; Member 6: Frontend + Evaluation</div>
+            <div>&bull; Backend + Database</div>
+            <div>&bull; Frontend + Evaluation</div>
           </div>
-          <p class="mt-2.5 text-xs text-slate-500 dark:text-slate-400">SQLite persistence, SHA-256 deduplication, Streamlit interface, and batch evaluation engine.</p>
+          <p class="mt-2.5 text-xs text-slate-500 dark:text-slate-400">SQLite persistence, SHA-256 deduplication, Streamlit UI, and batch evaluation.</p>
         </div>
       </div>
 
-      <!-- RTL Arabic Student Roster -->
-      <h3 class="text-xs font-mono uppercase tracking-wider text-slate-500 mb-4">Project Team Roster (6 Engineers)</h3>
+      <!-- Full 6-Member Team List in Crisp RTL Arabic Typography -->
+      <h3 class="text-xs font-mono uppercase tracking-wider text-slate-500 mb-4">Project Team Members (6 Engineers)</h3>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 flex items-center justify-between gap-3">
-          <span class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">01</span>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 flex items-center justify-between gap-3">
+          <span class="w-8 h-8 rounded-lg bg-reuniteBlue/15 text-reuniteBlue dark:text-sky-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">01</span>
           <span dir="rtl" class="font-arabic font-bold text-base text-slate-900 dark:text-white text-right">محمد نصرالدين محمد مجدى محمد</span>
         </div>
-        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 flex items-center justify-between gap-3">
-          <span class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">02</span>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 flex items-center justify-between gap-3">
+          <span class="w-8 h-8 rounded-lg bg-reuniteTeal/15 text-reuniteTeal font-mono font-bold text-xs flex items-center justify-center shrink-0">02</span>
           <span dir="rtl" class="font-arabic font-bold text-base text-slate-900 dark:text-white text-right">سيف الدين ياسر محمد</span>
         </div>
-        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 flex items-center justify-between gap-3">
-          <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">03</span>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 flex items-center justify-between gap-3">
+          <span class="w-8 h-8 rounded-lg bg-reuniteOrange/15 text-reuniteOrange font-mono font-bold text-xs flex items-center justify-center shrink-0">03</span>
           <span dir="rtl" class="font-arabic font-bold text-base text-slate-900 dark:text-white text-right">رانا يحى حماد زكريا</span>
         </div>
-        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 flex items-center justify-between gap-3">
-          <span class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">04</span>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 flex items-center justify-between gap-3">
+          <span class="w-8 h-8 rounded-lg bg-reuniteBlue/15 text-reuniteBlue dark:text-sky-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">04</span>
           <span dir="rtl" class="font-arabic font-bold text-base text-slate-900 dark:text-white text-right">اسماء صابر عبد المقصود</span>
         </div>
-        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 flex items-center justify-between gap-3">
-          <span class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">05</span>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 flex items-center justify-between gap-3">
+          <span class="w-8 h-8 rounded-lg bg-reuniteTeal/15 text-reuniteTeal font-mono font-bold text-xs flex items-center justify-center shrink-0">05</span>
           <span dir="rtl" class="font-arabic font-bold text-base text-slate-900 dark:text-white text-right">سيف جميل عابدين</span>
         </div>
-        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 flex items-center justify-between gap-3">
-          <span class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">06</span>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 flex items-center justify-between gap-3">
+          <span class="w-8 h-8 rounded-lg bg-reuniteOrange/15 text-reuniteOrange font-mono font-bold text-xs flex items-center justify-center shrink-0">06</span>
           <span dir="rtl" class="font-arabic font-bold text-base text-slate-900 dark:text-white text-right">عمر محمد عبدالسلام عبدالصمد</span>
         </div>
       </div>
 
       <!-- Academic Supervision Banner -->
-      <div class="p-5 rounded-2xl border border-indigo-500/30 bg-gradient-to-r from-indigo-500/10 via-cyan-500/10 to-emerald-500/10 text-center text-xs sm:text-sm">
+      <div class="p-5 rounded-2xl border border-reuniteTeal/30 bg-gradient-to-r from-reuniteBlue/10 via-reuniteTeal/10 to-reuniteOrange/10 text-center text-xs sm:text-sm">
         <span class="font-bold text-slate-900 dark:text-white">Faculty of Engineering, Capital University</span>
         <span class="mx-2 text-slate-400">&middot;</span>
         <span class="text-slate-700 dark:text-slate-300">4th Year Electronics &amp; Communication Engineering</span>
         <span class="mx-2 text-slate-400">&middot;</span>
-        <span>Under Supervision of <strong class="text-indigo-600 dark:text-indigo-300">Prof. Medhat Awad-Allah</strong></span>
+        <span>Under Supervision of <strong class="text-reuniteBlue dark:text-sky-300">Prof. Medhat Awad-Allah</strong></span>
         <span class="mx-2 text-slate-400">&middot;</span>
-        <span>Submitted to <strong class="text-cyan-700 dark:text-cyan-300">Eng. Noor El-Din Magdy</strong></span>
+        <span>Submitted to <strong class="text-reuniteOrange">Eng. Noor El-Din Magdy</strong></span>
       </div>
     </section>
   </main>
 
   <!-- =======================================================================
-       SECTION 8 — CLEAN ACADEMIC FOOTER
+       FOOTER WITH REUNITE AI LOGO & UNIVERSITY EMBLEM
        ======================================================================= -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/90 py-8 text-xs text-slate-500">
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 py-8 text-xs text-slate-500">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div><strong class="text-slate-900 dark:text-white">Reunite</strong> &bull; Faculty of Engineering, Capital University &bull; December 2026</div>
+      <div class="flex items-center gap-3">
+        <div class="bg-white rounded-lg p-1 border border-slate-200 shadow-sm flex items-center justify-center">
+          <span class="reunite-logo-slot w-7 h-7 flex items-center justify-center" data-logo-variant="icon"></span>
+        </div>
+        <div>
+          <strong class="text-reuniteNavy dark:text-white">Reunite <span class="text-reuniteOrange">AI</span></strong>
+          <span class="mx-1.5">&bull;</span>
+          <span>Faculty of Engineering, Capital University (4th Year ECE) &bull; December 2026</span>
+        </div>
+      </div>
       <div class="flex items-center gap-4">
-        <a href="#deliverables" class="hover:text-indigo-500 transition-colors">Deliverables</a>
-        <a href="#sandbox" class="hover:text-indigo-500 transition-colors">Live Sandbox</a>
-        <a href="#benchmarks" class="hover:text-indigo-500 transition-colors">Benchmarks</a>
-        <a href="#top" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-indigo-500 text-slate-700 dark:text-slate-200 font-semibold transition-colors">&uarr; Back to Top</a>
+        <a href="#deliverables" class="hover:text-reuniteTeal transition-colors">Deliverables</a>
+        <a href="#sandbox" class="hover:text-reuniteTeal transition-colors">Live Sandbox</a>
+        <a href="#benchmarks" class="hover:text-reuniteTeal transition-colors">Benchmarks</a>
+        <a href="#top" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-reuniteTeal text-slate-700 dark:text-slate-200 font-semibold transition-colors">&uarr; Back to Top</a>
       </div>
     </div>
   </footer>
 
   <!-- =======================================================================
-       INTERACTIVE EXECUTIVE REPORT READER MODAL (10 SECTIONS, SEARCH, PROGRESS)
+       10-SECTION SEARCHABLE REPORT READER MODAL
        ======================================================================= -->
   <div id="reportModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="print-expand w-full max-w-4xl max-h-[92vh] flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
       <div class="no-print px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 class="font-bold text-slate-900 dark:text-white">Reunite Final Project Report — Online Reader</h3>
-          <p class="text-xs text-slate-500">10 Academic Sections &bull; Live Keyword Highlight &bull; Print / Save as PDF</p>
+          <h3 class="font-bold text-slate-900 dark:text-white">Reunite AI Final Project Report — Interactive Reader</h3>
+          <p class="text-xs text-slate-500">10 Academic Sections &bull; Live Keyword Search &amp; Highlighting &bull; Print / PDF</p>
         </div>
         <div class="flex items-center gap-2">
           <input id="reportSearchInput" type="search" placeholder="Search report..." oninput="renderReportReader()"
-            class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:border-indigo-500" />
-          <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white">Print / PDF</button>
+            class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:border-reuniteTeal" />
+          <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-reuniteBlue hover:bg-reuniteNavy text-white">Print / PDF</button>
           <button type="button" onclick="closeReportModal()" class="px-2.5 py-1 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 text-lg">&times;</button>
         </div>
       </div>
 
-      <!-- Reading Progress Bar -->
       <div class="no-print w-full h-1 bg-slate-200 dark:bg-slate-800">
-        <div id="reportProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 transition-all duration-150" style="width: 0%"></div>
+        <div id="reportProgressBar" class="h-full bg-gradient-to-r from-reuniteBlue via-reuniteTeal to-reuniteOrange transition-all duration-150" style="width: 0%"></div>
       </div>
 
-      <!-- Chapter Jump Bar -->
       <div class="no-print px-5 py-2 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5 text-[11px] font-semibold" id="reportChapterNav"></div>
 
       <div id="reportReaderBody" onscroll="updateReportProgress()" class="p-6 overflow-y-auto text-sm text-slate-700 dark:text-slate-300 leading-relaxed space-y-4"></div>
     </div>
   </div>
 
-  <!-- Subtle Copy Toast -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-2xl border border-slate-700 dark:border-slate-200"></div>
+  <!-- Copy Notification Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-reuniteNavy text-white text-xs font-semibold shadow-2xl border border-reuniteTeal/40"></div>
 
   <!-- =======================================================================
        PRODUCTION APPLICATION SCRIPT
@@ -933,80 +911,130 @@
   <script>
     /* =========================================================================
        SUBMISSION LINKS CONFIGURATION — EDIT THESE PATHS / URLS BEFORE PUBLISHING
-       Supports relative paths ("./files/report.pdf"), Google Drive share links,
-       YouTube/Vimeo URLs, GitHub Releases, or direct HTTPS URLs.
        ========================================================================= */
     const SUBMISSION_CONFIG = {
-      reportUrl: "./Reunite_Final_Project_Report.pdf",
-      reportFormatLabel: "PDF / DOCX · 10 Sections · Publication-Ready",
-      videoUrl: "./Reunite_Working_Demo.mp4", // Paste YouTube URL, Google Drive share link, Vimeo URL, or local .mp4/.webm path
-      codeArchiveUrl: "./Reunite_Five_Models.zip",
-      codeArchiveSizeLabel: "ZIP Archive · 15 Core Modules & Experiments",
-      githubRepoUrl: "", // Optional: paste GitHub repo URL to automatically show a "View on GitHub" button; leave "" to hide
+      logoUrl: "Heart-Shaped Reunite AI Logo.png", // Keep next to HTML or replace with hosted image URL
+      reportUrl: "Reunite_Final_Project_Report.docx",
+      videoUrl: "", // Paste YouTube / Google Drive embed URL or local .mp4/.webm path
+      codeArchiveUrl: "Reunite_Five_Models.zip",
+      githubRepoUrl: "" // Optional GitHub repo URL
     };
 
     let charts = {};
 
     // =========================================================================
-    // 1. SMART SUBMISSION CONFIG WIRING
+    // 1. SEAMLESS HEART-SHAPED REUNITE AI LOGO INJECTION + EXACT SVG FALLBACK
     // =========================================================================
-    function isExternalUrl(url) {
-      return /^https?:\/\//i.test(url || '');
+    function getReuniteLogoSvg(variant) {
+      const isFull = variant === 'full';
+      const vb = isFull ? '0 0 240 235' : '15 10 210 175';
+      return `
+        <svg viewBox="${vb}" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reunite AI Logo">
+          <defs>
+            <linearGradient id="rBlueGrad" x1="25" y1="25" x2="115" y2="165" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#01649b"/>
+              <stop offset="100%" stop-color="#013d69"/>
+            </linearGradient>
+            <linearGradient id="rTealGrad" x1="120" y1="30" x2="215" y2="160" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#02a5a2"/>
+              <stop offset="100%" stop-color="#00838f"/>
+            </linearGradient>
+          </defs>
+          <!-- Parent Head (Left Lobe) -->
+          <circle cx="94" cy="44" r="20" fill="url(#rBlueGrad)"/>
+          <!-- Left Heart Wing (Parent Silhouette) -->
+          <path d="M114 82 C96 58 66 56 48 75 C30 95 36 130 68 152 L108 172 C84 146 73 122 76 100 C78 84 95 77 114 82 Z" fill="url(#rBlueGrad)"/>
+          <!-- Right Heart Wing (Teal AI Wing) -->
+          <path d="M118 76 C132 42 168 35 192 56 C214 76 208 118 176 146 L132 174 C156 142 169 116 167 93 C165 70 138 62 118 76 Z" fill="url(#rTealGrad)"/>
+          <!-- 3 Crisp White AI Circuit Traces & Nodes inside Right Lobe -->
+          <path d="M167 92 L177 82 L175 63" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="175" cy="60" r="4.8" fill="#ffffff"/>
+          <path d="M170 104 L186 89 L188 73" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="188" cy="70" r="4.6" fill="#ffffff"/>
+          <path d="M168 122 L178 106 L194 98 L197 86" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="197" cy="83" r="4.4" fill="#ffffff"/>
+          <!-- Joyful Orange Child Silhouette (Center) -->
+          <circle cx="126" cy="88" r="14.5" fill="#f5900f"/>
+          <path d="M88 86 C103 100 114 105 126 105 C138 105 149 100 164 86 C158 108 147 123 139 135 C131 124 121 124 113 135 C105 123 94 108 88 86 Z" fill="#f5900f"/>
+          <!-- Teal Elliptical Ground Ring -->
+          <ellipse cx="120" cy="176" rx="38" ry="8" fill="none" stroke="#02a5a2" stroke-width="3.5"/>
+          <!-- Deep Blue Location Pin with White Inner Circle -->
+          <path d="M120 120 C105 120 96 130 96 143 C96 159 120 177 120 177 C120 177 144 159 144 143 C144 130 135 120 120 120 Z" fill="#01649b" stroke="#ffffff" stroke-width="3.5"/>
+          <circle cx="120" cy="142" r="8.5" fill="#ffffff"/>
+          ${isFull ? `
+          <!-- Bold Rounded Wordmark: Reunite AI -->
+          <text x="120" y="220" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="38" letter-spacing="-0.5">
+            <tspan fill="#013d69">Reunite</tspan><tspan fill="#f5900f"> AI</tspan>
+          </text>` : ''}
+        </svg>
+      `;
     }
 
-    function wireSubmissionConfig() {
-      // 01. Report link
-      const btnRep = document.getElementById('btnDownloadReport');
-      document.getElementById('reportFormatDisplay').textContent = SUBMISSION_CONFIG.reportFormatLabel;
-      btnRep.href = SUBMISSION_CONFIG.reportUrl || '#';
-      if (isExternalUrl(SUBMISSION_CONFIG.reportUrl)) {
-        btnRep.target = '_blank';
-        btnRep.rel = 'noopener noreferrer';
-      } else {
-        btnRep.setAttribute('download', '');
-      }
-
-      // 02. Video player smart wiring (YouTube, Google Drive, Vimeo, or local .mp4/.webm)
-      const vUrl = (SUBMISSION_CONFIG.videoUrl || '').trim();
-      const videoEl = document.getElementById('officialVideoEl');
-      const iframeEl = document.getElementById('officialIframeEl');
-      const fallback = document.getElementById('videoFallbackOverlay');
-      document.getElementById('videoPathHint').textContent = vUrl || './Reunite_Working_Demo.mp4';
-
-      const ytMatch = vUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/i);
-      const gdMatch = vUrl.match(/drive\.google\.com\/file\/d\/([\w-]+)/i);
-      const vmMatch = vUrl.match(/vimeo\.com\/(\d+)/i);
-
-      if (ytMatch) {
-        iframeEl.src = `https://www.youtube.com/embed/${ytMatch[1]}`;
-        iframeEl.classList.remove('hidden');
-      } else if (gdMatch) {
-        iframeEl.src = `https://drive.google.com/file/d/${gdMatch[1]}/preview`;
-        iframeEl.classList.remove('hidden');
-      } else if (vmMatch) {
-        iframeEl.src = `https://player.vimeo.com/video/${vmMatch[1]}`;
-        iframeEl.classList.remove('hidden');
-      } else if (vUrl) {
-        videoEl.src = vUrl;
-        videoEl.classList.remove('hidden');
-        videoEl.onerror = () => {
-          videoEl.classList.add('hidden');
-          fallback.classList.remove('hidden');
+    function initReuniteLogos() {
+      document.querySelectorAll('.reunite-logo-slot').forEach(slot => {
+        const variant = slot.dataset.logoVariant || 'icon';
+        const img = document.createElement('img');
+        img.className = 'reunite-logo-img w-full h-full object-contain block';
+        img.alt = 'Reunite AI Logo';
+        img.src = SUBMISSION_CONFIG.logoUrl;
+        img.onerror = function () {
+          this.style.display = 'none';
+          const fallback = document.createElement('div');
+          fallback.className = 'w-full h-full flex items-center justify-center';
+          fallback.innerHTML = getReuniteLogoSvg(variant);
+          slot.appendChild(fallback);
         };
-      } else {
-        fallback.classList.remove('hidden');
+        slot.innerHTML = '';
+        slot.appendChild(img);
+      });
+    }
+
+    // =========================================================================
+    // 2. WIRE SUBMISSION_CONFIG LINKS & VIDEO AUTO-DETECTION
+    // =========================================================================
+    function isExternalUrl(url) { return /^https?:\/\//i.test(url || ''); }
+
+    function wireSubmissionConfig() {
+      // Deliverable 01: Report
+      const btnRep = document.getElementById('btnDownloadReport');
+      btnRep.href = SUBMISSION_CONFIG.reportUrl || '#';
+      if (isExternalUrl(SUBMISSION_CONFIG.reportUrl)) { btnRep.target = '_blank'; btnRep.rel = 'noopener noreferrer'; }
+      else { btnRep.setAttribute('download', ''); }
+
+      // Deliverable 02: Video (if set, auto-embed; if empty, show 5-Chapter Walkthrough)
+      const vUrl = (SUBMISSION_CONFIG.videoUrl || '').trim();
+      if (vUrl) {
+        const stageVid = document.getElementById('stageOfficialVideo');
+        const stageWt = document.getElementById('stageWalkthrough');
+        const videoEl = document.getElementById('officialVideoEl');
+        const iframeEl = document.getElementById('officialIframeEl');
+        const ytMatch = vUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]+)/i);
+        const gdMatch = vUrl.match(/drive\.google\.com\/file\/d\/([\w-]+)/i);
+        const vmMatch = vUrl.match(/vimeo\.com\/(\d+)/i);
+
+        stageVid.classList.remove('hidden');
+        stageWt.classList.add('hidden');
+        document.getElementById('videoModeBadge').textContent = 'Official Demo Video';
+
+        if (ytMatch) { iframeEl.src = `https://www.youtube.com/embed/${ytMatch[1]}`; iframeEl.classList.remove('hidden'); }
+        else if (gdMatch) { iframeEl.src = `https://drive.google.com/file/d/${gdMatch[1]}/preview`; iframeEl.classList.remove('hidden'); }
+        else if (vmMatch) { iframeEl.src = `https://player.vimeo.com/video/${vmMatch[1]}`; iframeEl.classList.remove('hidden'); }
+        else {
+          videoEl.src = vUrl;
+          videoEl.classList.remove('hidden');
+          videoEl.onerror = () => {
+            stageVid.classList.add('hidden');
+            stageWt.classList.remove('hidden');
+            document.getElementById('videoModeBadge').textContent = '5-Chapter Interactive Walkthrough';
+          };
+        }
       }
 
-      // 03. Code archive & conditional GitHub button
+      // Deliverable 03: Code Archive & optional GitHub
       const btnCode = document.getElementById('btnDownloadCode');
-      document.getElementById('codeSizeDisplay').textContent = SUBMISSION_CONFIG.codeArchiveSizeLabel;
       btnCode.href = SUBMISSION_CONFIG.codeArchiveUrl || '#';
-      if (isExternalUrl(SUBMISSION_CONFIG.codeArchiveUrl)) {
-        btnCode.target = '_blank';
-        btnCode.rel = 'noopener noreferrer';
-      } else {
-        btnCode.setAttribute('download', '');
-      }
+      if (isExternalUrl(SUBMISSION_CONFIG.codeArchiveUrl)) { btnCode.target = '_blank'; btnCode.rel = 'noopener noreferrer'; }
+      else { btnCode.setAttribute('download', ''); }
 
       const btnGh = document.getElementById('btnViewGithub');
       if (SUBMISSION_CONFIG.githubRepoUrl && SUBMISSION_CONFIG.githubRepoUrl.trim() !== '') {
@@ -1016,7 +1044,7 @@
     }
 
     // =========================================================================
-    // 2. THEME TOGGLE, SCROLL-SPY & KPI COUNTERS
+    // 3. THEME TOGGLE, SCROLL-SPY, COUNTERS & CLIPBOARD
     // =========================================================================
     (function initTheme() {
       if (localStorage.getItem('reunite_theme') === 'light') document.documentElement.classList.remove('dark');
@@ -1034,7 +1062,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
     function copyCommand(btn, text) {
@@ -1060,12 +1088,11 @@
       document.querySelectorAll('.kpi-counter').forEach(el => {
         const target = parseFloat(el.dataset.target);
         const dec = parseInt(el.dataset.decimals || '0', 10);
-        const comma = el.dataset.comma === 'true';
         const start = performance.now();
         function step(now) {
           const p = Math.min(1, (now - start) / 850);
           const val = target * (1 - Math.pow(1 - p, 3));
-          el.textContent = comma ? Math.round(val).toLocaleString() : val.toFixed(dec);
+          el.textContent = val.toFixed(dec);
           if (p < 1) requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
@@ -1073,7 +1100,7 @@
     }
 
     function initScrollSpy() {
-      const ids = ['deliverables', 'sandbox', 'architecture', 'benchmarks', 'deployment', 'team'];
+      const ids = ['deliverables', 'sandbox', 'benchmarks', 'deployment', 'team'];
       const links = document.querySelectorAll('.nav-link');
       window.addEventListener('scroll', () => {
         let cur = '';
@@ -1086,42 +1113,32 @@
     }
 
     // =========================================================================
-    // 3. DELIVERABLE 02: VIDEO STAGE & 5-CHAPTER WALKTHROUGH
+    // 4. 5-CHAPTER ANIMATED WALKTHROUGH PLAYER
     // =========================================================================
     const WT_CHAPTERS = [
-      { title: '1. Consent Gate & SHA-256 Deduplication', desc: 'Users confirm research consent before indexing. core.py hashes each uploaded photo with SHA-256; duplicate files are rejected by the unique database index.', metric: 'reunite.db · UNIQUE(sha256) · anon_id' },
-      { title: '2. 5-Model Embedding Extraction', desc: 'Aligned faces are embedded across ArcFace R50, AdaFace IR50, TransFace-S, CVLFace ViT-Base, and PCA + KNN (fitted on >= 3 gallery images).', metric: '2 CNNs · 2 ViTs · 1 Linear Baseline' },
-      { title: '3. Unified Scoring Recipe & Centering', desc: 'Enrolls 2 older references per identity, averages original + horizontally flipped embeddings, subtracts Index.mean (gallery >= 10 IDs), and applies pooling.', metric: '2ref / max / flip / center / margin1' },
-      { title: '4. Open-Set Thresholding & Protocol C Search', desc: 'Computes margin-adjusted decision_stat = top1 + 1.0 * (top1 - top2) and compares against leave-one-identity-out (LOIO) calibrated thresholds.', metric: 'ArcFace R@1: 71.5% (5-seed) · 65.9% (Proto C)' },
-      { title: '5. Multi-Model Evaluation Export', desc: 'Streamlit batch evaluation scores all 164 gallery images & 82 queries, rendering interactive Recall@1/5 charts and timestamped CSV exports.', metric: 'model_comparison.csv · last_test_predictions.csv' }
+      { title: '1. Consent Gate & SHA-256 Indexing', desc: 'Users confirm research consent before enrolling images. core.py computes a SHA-256 hash per file so exact duplicates are rejected automatically by the unique SQLite index.', metric: 'reunite.db · UNIQUE(sha256) · anon_id' },
+      { title: '2. 5-Model Embedding Pipeline', desc: 'Faces are embedded side-by-side through ArcFace R50, AdaFace IR50, TransFace-S, CVLFace ViT-Base, and PCA + KNN (requiring >= 3 gallery images).', metric: '2 CNNs · 2 ViTs · 1 Linear Baseline' },
+      { title: '3. Unified Scoring Recipe', desc: 'Combines 2 older references per identity, horizontal-flip TTA, per-Index gallery-mean centering (when >= 10 identities), pooling (max / blend), and margin weight w = 1.0.', metric: '2ref / max / flip / center / margin1' },
+      { title: '4. Protocol C 82-Query Evaluation', desc: 'Runs batch folder evaluation across 164 gallery images (82 identities) and 82 childhood queries, returning Recall@1, Recall@5, and query latency.', metric: 'ArcFace R@1: 65.9% · R@5: 85.4%' },
+      { title: '5. Open-Set Audit & Export', desc: 'Applies leave-one-identity-out (LOIO) calibrated thresholds for open-set rejection and exports timestamped CSV summaries and per-query rankings.', metric: 'model_comparison.csv · last_test_predictions.csv' }
     ];
     let wtIdx = 0, wtPlaying = true, wtSpeed = 1, wtTimer = null;
-
-    function switchVideoStage(mode) {
-      const isVid = mode === 'video';
-      document.getElementById('stageOfficialVideo').classList.toggle('hidden', !isVid);
-      document.getElementById('stageWalkthrough').classList.toggle('hidden', isVid);
-      document.getElementById('tabOfficialVideo').className = isVid ? 'px-3 py-1.5 rounded-lg bg-cyan-600 text-white' : 'px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300';
-      document.getElementById('tabWalkthrough').className = !isVid ? 'px-3 py-1.5 rounded-lg bg-cyan-600 text-white' : 'px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300';
-      if (!isVid) { renderWalkthrough(); startWtTimer(); } else { clearInterval(wtTimer); }
-    }
 
     function renderWalkthrough() {
       const c = WT_CHAPTERS[wtIdx];
       document.getElementById('wtChapterBadge').textContent = `Chapter ${wtIdx + 1} / 5`;
       document.getElementById('wtVisualStage').innerHTML = `
         <div>
-          <span class="px-2.5 py-1 rounded-md bg-indigo-500/20 text-indigo-300 font-mono text-[11px]">${c.metric}</span>
+          <span class="px-2.5 py-1 rounded-md bg-reuniteTeal/20 text-reuniteTeal font-mono text-[11px]">${c.metric}</span>
           <h4 class="mt-3 text-lg font-bold text-white">${c.title}</h4>
           <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">${c.desc}</p>
         </div>
         <div class="mt-5 w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-          <div class="h-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 transition-all duration-500" style="width:${((wtIdx + 1) / 5) * 100}%"></div>
-        </div>
-      `;
+          <div class="h-full bg-gradient-to-r from-reuniteBlue via-reuniteTeal to-reuniteOrange transition-all duration-500" style="width:${((wtIdx + 1) / 5) * 100}%"></div>
+        </div>`;
       document.querySelectorAll('.wt-scrub').forEach((b, i) => {
         b.className = i === wtIdx
-          ? 'wt-scrub text-left p-1.5 rounded-lg border border-cyan-500/60 bg-cyan-500/20 text-[10px] font-mono truncate text-white'
+          ? 'wt-scrub text-left p-1.5 rounded-lg border border-reuniteTeal/60 bg-reuniteTeal/20 text-[10px] font-mono truncate text-white'
           : 'wt-scrub text-left p-1.5 rounded-lg border border-slate-800 bg-slate-900/80 text-[10px] font-mono truncate text-slate-400';
       });
     }
@@ -1145,57 +1162,59 @@
     function jumpWalkthrough(i) { wtIdx = i; renderWalkthrough(); if (wtPlaying) startWtTimer(); }
 
     // =========================================================================
-    // 4. DELIVERABLE 03: VS CODE-STYLE INTERACTIVE CODE EXPLORER
+    // 5. VS CODE-STYLE 15-FILE PROJECT EXPLORER
     // =========================================================================
     const REPO_FILES = [
-      { name: 'optimize_models.py', tag: 'Experiment Driver', deps: 'core.py, models.py', desc: 'Offline 5-seed FG-NET benchmark driver: strict regex filename ingestion, enrolled/absent split, LOIO calibration, and summary CSV export.', code: `def read_fgnet(folder):\n    by_identity = defaultdict(dict)\n    for path in sorted(folder.iterdir()):\n        match = FILENAME.fullmatch(path.stem)\n        if path.is_file() and path.suffix.lower() in core.IMG_EXT and match:\n            identity, age = match["identity"], int(match["age"])\n            by_identity[identity].setdefault(age, Photo(path, identity, age))\n    return {k: [p for _, p in sorted(v.items())] for k, v in by_identity.items()}` },
-      { name: 'core.py', tag: 'Core Engine', deps: 'sqlite3, numpy, hashlib', desc: 'SQLite persistence (images + versioned embeddings), SHA-256 deduplication, per-gallery Index centering (>=10 IDs), margin decision rule, and evaluation.', code: `if len(self.identities) >= 10:\n    self.mean = np.mean(gallery_vectors, axis=0)\n    centered = vec - self.mean\n    vec = centered / np.linalg.norm(centered)\n\ndecision_stat = top_score + 1.0 * (top_score - second_score)` },
-      { name: 'app.py', tag: 'Streamlit UI', deps: 'streamlit, core.py', desc: 'Local web UI: research consent gate, Gallery uploader, 5-model Search comparison, Audit tab, and live Batch Evaluation with CSV export.', code: `consent = st.checkbox("I confirm all images used are consented or properly licensed for research")\nst.button("Index images", disabled=not (consent and files and source_label))` },
-      { name: 'models.py', tag: 'Model Wrappers', deps: 'insightface, torch, sklearn', desc: 'Unified embedding wrapper for ArcFace R50, AdaFace IR50, TransFace-S, CVLFace ViT-Base, and PCA + KNN (requires >= 3 gallery images).', code: `MODELS = ["ArcFace R50 (buffalo_l)", "AdaFace IR50 (WebFace4M)", "TransFace-S (Glint360K)", "CVLFace ViT-Base (WebFace4M)", "PCA + KNN (eigenfaces)"]` },
-      { name: 'external_weights.py', tag: 'Weights Loader', deps: 'torch, weights/', desc: 'Loads local AdaFace, converted TransFace-S, and CVLFace ViT-Base checkpoints from weights/.', code: `# Loads pretrained weights from:\n# weights/adaface | weights/transface | weights/cvlface_vit` },
-      { name: 'add_second_reference.py', tag: 'Gallery Builder', deps: 'pathlib, shutil', desc: 'Constructs 2-reference evaluation galleries per identity, including --max-gap support.', code: `python add_second_reference.py --fgnet D:\\Downloads\\archive\\FGNET\\images --source <src> --output <out>` },
-      { name: 'ab_centering.py', tag: 'Ablation Script', deps: 'core.py, models.py', desc: 'Controlled A/B experiment toggling gallery-mean embedding centering on and off.', code: `# Paired A/B evaluation comparing centering=True vs centering=False` },
-      { name: 'setup_weights.py', tag: 'Setup Utility', deps: 'urllib / huggingface', desc: 'Provisions pretrained model weight folders.', code: `python setup_weights.py` },
-      { name: 'convert_transface.py', tag: 'Checkpoint Tool', deps: 'torch', desc: 'Converts the Glint360K TransFace-S checkpoint into a locally loadable format.', code: `python convert_transface.py` },
-      { name: 'test_models.py', tag: 'Test Suite', deps: 'pytest, core.py', desc: '32 test functions (34 parametrized cases) verifying PCA constraints, SQLite CRUD, SHA-256 deduplication, centering, and UI logic.', code: `def test_pca_needs_three_images():\n    with pytest.raises(ValueError):\n        fit_pca_gallery(two_sample_images)` },
-      { name: 'launch.py', tag: 'Launcher', deps: 'subprocess, streamlit', desc: 'Starts Streamlit headlessly bound to local loopback 127.0.0.1:8504.', code: `streamlit run app.py --server.headless true --server.address 127.0.0.1 --server.port 8504` },
-      { name: 'reunite.db', tag: 'SQLite Store', deps: 'sqlite3', desc: 'Local SQLite database holding images (anon_id, sha256, age_at_photo, identity) and versioned embeddings.', code: `CREATE TABLE images (\n  anon_id TEXT PRIMARY KEY,\n  path TEXT, source TEXT, age_at_photo INTEGER,\n  identity TEXT, sha256 TEXT UNIQUE\n);` }
+      { name: 'app.py', tag: 'Streamlit UI', deps: 'streamlit, core.py', desc: 'Local Streamlit interface: research consent gate, multi-file uploader, Gallery, Search, Audit tabs, and batch evaluation table.', code: `consent = st.checkbox("I confirm all images used are consented or properly licensed for research")\nst.button("Index images", disabled=not (consent and files and source_label))` },
+      { name: 'core.py', tag: 'Core Engine', deps: 'sqlite3, numpy', desc: 'SQLite schema (images + versioned embeddings with unique sha256 index), per-Index gallery-mean centering (>=10 identities guard), and margin scoring.', code: `if len(self.identities) >= 10:\n    self.mean = np.mean(gallery_vectors, axis=0)\n    centered = vec - self.mean\n    vec = centered / np.linalg.norm(centered)\n\ndecision_stat = top_score + 1.0 * (top_score - second_score)` },
+      { name: 'models.py', tag: 'Model Wrappers', deps: 'insightface, torch', desc: 'Unified embedding wrapper for ArcFace R50, AdaFace IR50, TransFace-S, CVLFace ViT-Base, and PCA + KNN (requires >=3 gallery images).', code: `MODELS = [\n  "ArcFace R50 (buffalo_l)", "AdaFace IR50 (WebFace4M)",\n  "TransFace-S (Glint360K)", "CVLFace ViT-Base (WebFace4M)", "PCA + KNN (eigenfaces)"\n]` },
+      { name: 'external_weights.py', tag: 'Weights Loader', deps: 'torch, weights/', desc: 'Loads externally obtained AdaFace, converted TransFace-S, and CVLFace ViT-Base checkpoints from weights/.', code: `# Loads pretrained weights from:\n# weights/adaface | weights/transface | weights/cvlface_vit` },
+      { name: 'optimize_models.py', tag: 'Experiment Driver', deps: 'core.py, models.py', desc: 'Offline 5-seed FG-NET driver: regex ingestion (read_fgnet), enrolled/absent split (split_photos), FINAL config, LOIO calibration, and summary CSVs.', code: `def read_fgnet(folder):\n    by_identity = defaultdict(dict)\n    for path in sorted(folder.iterdir()):\n        match = FILENAME.fullmatch(path.stem)\n        if path.is_file() and path.suffix.lower() in core.IMG_EXT and match:\n            identity, age = match["identity"], int(match["age"])\n            by_identity[identity].setdefault(age, Photo(path, identity, age))\n    return {k: [p for _, p in sorted(v.items())] for k, v in by_identity.items()}` },
+      { name: 'add_second_reference.py', tag: 'Gallery Builder', deps: 'pathlib, shutil', desc: 'Builds two-reference evaluation folders per identity, including the patched --max-gap option.', code: `python add_second_reference.py --fgnet D:\\Downloads\\archive\\FGNET\\images --source <src> --output <out>` },
+      { name: 'ab_centering.py', tag: 'Ablation Script', deps: 'core.py, models.py', desc: 'A/B experiment comparing gallery-mean embedding centering on versus off.', code: `# Prints gallery image & identity counts for centering ON vs OFF A/B run` },
+      { name: 'setup_weights.py', tag: 'Setup Utility', deps: 'pathlib', desc: 'One-time script to fetch and arrange local pretrained model weight folders.', code: `python setup_weights.py` },
+      { name: 'convert_transface.py', tag: 'Checkpoint Tool', deps: 'torch', desc: 'Converts the shipped Glint360K TransFace-S checkpoint into a locally loadable format.', code: `python convert_transface.py` },
+      { name: 'launch.py', tag: 'Launcher', deps: 'subprocess', desc: 'Starts Streamlit headlessly bound to local loopback 127.0.0.1:8504.', code: `streamlit run app.py --server.headless true --server.address 127.0.0.1 --server.port 8504` },
+      { name: 'start.cmd', tag: 'Windows Batch', deps: 'cmd.exe', desc: 'Windows convenience launcher (update .venv path one folder up to F:\\Reunite_Five_Models\\.venv).', code: `..\\venv\\Scripts\\python.exe launch.py` },
+      { name: 'test_models.py', tag: 'Test Suite', deps: 'pytest', desc: '32 test functions expanding to 34 parametrized cases (PCA >=3 images, SQLite CRUD, SHA-256 deduplication, Gallery/Search/Audit).', code: `def test_pca_needs_three_images():\n    with pytest.raises(ValueError):\n        fit_pca_gallery(two_sample_images)` },
+      { name: 'requirements.txt', tag: 'App Deps', deps: 'pip', desc: 'Lightweight dependencies for the Streamlit UI, SQLite core, and data analysis.', code: `streamlit\nnumpy\npandas\npillow\npytest` },
+      { name: 'requirements-models.txt', tag: 'Model Stack', deps: 'pip', desc: 'Heavy deep learning inference dependencies (PyTorch, InsightFace, ONNX Runtime, timm).', code: `torch\ntorchvision\ninsightface\nonnxruntime\ntimm` },
+      { name: 'README.md', tag: 'Documentation', deps: 'Markdown', desc: 'Local setup notes and loopback URL instructions (http://127.0.0.1:8504).', code: `# Run locally:\npython launch.py\n# Open http://127.0.0.1:8504` }
     ];
 
     function renderFileExplorer(idx = 0) {
       document.getElementById('fileTreeList').innerHTML = REPO_FILES.map((f, i) => `
         <button type="button" onclick="renderFileExplorer(${i})"
-          class="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between transition-colors ${i === idx ? 'bg-indigo-600 text-white font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'}">
-          <span>&#128196; ${f.name}</span>
-          <span class="text-[10px] opacity-75">${f.tag}</span>
-        </button>
-      `).join('');
+          class="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between transition-colors ${i === idx ? 'bg-reuniteBlue text-white font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'}">
+          <span class="truncate">&#128196; ${f.name}</span>
+          <span class="text-[10px] opacity-75 ml-2 shrink-0">${f.tag}</span>
+        </button>`).join('');
       const f = REPO_FILES[idx];
       document.getElementById('fileInspectorContent').innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">${f.name}</span>
+            <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-reuniteBlue/15 text-reuniteBlue dark:text-sky-300">${f.name}</span>
             <span class="text-[11px] font-mono text-slate-500">Deps: ${f.deps}</span>
           </div>
           <button type="button" onclick="copyCommand(this, REPO_FILES[${idx}].code)"
-            class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-200 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition-colors">Copy</button>
+            class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-200 dark:bg-slate-800 hover:bg-reuniteTeal hover:text-white transition-colors">Copy</button>
         </div>
         <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mb-3">${f.desc}</p>
-        <pre class="p-3 rounded-xl bg-slate-950 text-cyan-300 font-mono text-[11px] overflow-x-auto leading-relaxed"><code>${f.code.replace(/</g, '&lt;')}</code></pre>
-      `;
+        <pre class="p-3 rounded-xl bg-[#071321] text-cyan-300 font-mono text-[11px] overflow-x-auto leading-relaxed"><code>${f.code.replace(/</g, '&lt;')}</code></pre>`;
     }
 
     // =========================================================================
-    // 5. LIVE INTERACTIVE SANDBOX (TAB A: HYPERSPHERE & TAB B: STREAMLIT SIM)
+    // 6. INTERACTIVE SANDBOX (3 TABS)
     // =========================================================================
     const sbState = { refs: 2, pool: 'max', flip: true, center: true };
 
     function switchSandboxTab(tab) {
-      const isH = tab === 'hypersphere';
-      document.getElementById('sbTab-hypersphere').classList.toggle('hidden', !isH);
-      document.getElementById('sbTab-streamlit').classList.toggle('hidden', isH);
-      document.getElementById('sbTabBtn-hypersphere').className = isH ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow' : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300';
-      document.getElementById('sbTabBtn-streamlit').className = !isH ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow' : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300';
+      ['hypersphere', 'streamlit', 'arch'].forEach(t => {
+        document.getElementById(`sbTab-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`sbTabBtn-${t}`).className = t === tab
+          ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-reuniteBlue text-white shadow'
+          : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300';
+      });
     }
 
     function applySbPreset(preset) {
@@ -1210,32 +1229,25 @@
     function toggleSbBool(k) { sbState[k] = !sbState[k]; syncSbButtons(); updateSandbox(); }
 
     function syncSbButtons() {
-      document.getElementById('sbRef1').className = sbState.refs === 1 ? 'px-2 py-1 rounded-lg font-mono bg-indigo-600 text-white' : 'px-2 py-1 rounded-lg font-mono border border-slate-300 dark:border-slate-700';
-      document.getElementById('sbRef2').className = sbState.refs === 2 ? 'px-2 py-1 rounded-lg font-mono bg-indigo-600 text-white' : 'px-2 py-1 rounded-lg font-mono border border-slate-300 dark:border-slate-700';
+      document.getElementById('sbRef1').className = sbState.refs === 1 ? 'px-2 py-1 rounded-lg font-mono bg-reuniteBlue text-white' : 'px-2 py-1 rounded-lg font-mono border border-slate-300 dark:border-slate-700';
+      document.getElementById('sbRef2').className = sbState.refs === 2 ? 'px-2 py-1 rounded-lg font-mono bg-reuniteBlue text-white' : 'px-2 py-1 rounded-lg font-mono border border-slate-300 dark:border-slate-700';
       ['max', 'centroid', 'blend'].forEach(p => {
-        document.getElementById(`sbPool-${p}`).className = sbState.pool === p ? 'px-2 py-1 rounded-lg font-mono bg-indigo-600 text-white' : 'px-2 py-1 rounded-lg font-mono border border-slate-300 dark:border-slate-700';
+        document.getElementById(`sbPool-${p}`).className = sbState.pool === p ? 'px-2 py-1 rounded-lg font-mono bg-reuniteBlue text-white' : 'px-2 py-1 rounded-lg font-mono border border-slate-300 dark:border-slate-700';
       });
       const fb = document.getElementById('sbFlipBtn');
-      fb.textContent = sbState.flip ? 'ON (~2× Latency)' : 'OFF (1× Latency)';
-      fb.className = sbState.flip ? 'w-full px-2 py-1 rounded-lg font-mono bg-emerald-600 text-white' : 'w-full px-2 py-1 rounded-lg font-mono bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+      fb.textContent = sbState.flip ? 'ON (~2×)' : 'OFF (1×)';
+      fb.className = sbState.flip ? 'w-full px-2 py-1 rounded-lg font-mono bg-reuniteTeal text-white' : 'w-full px-2 py-1 rounded-lg font-mono bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
       const cb = document.getElementById('sbCenterBtn');
       cb.textContent = sbState.center ? 'ON' : 'OFF';
-      cb.className = sbState.center ? 'px-3 py-1.5 rounded-lg font-mono bg-cyan-600 text-white' : 'px-3 py-1.5 rounded-lg font-mono bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+      cb.className = sbState.center ? 'px-3 py-1.5 rounded-lg font-mono bg-reuniteTeal text-white' : 'px-3 py-1.5 rounded-lg font-mono bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
     }
 
     function updateHypersphereSvg() {
-      const cx = 160, cy = 105, r = 82;
-      const c = sbState.center;
+      const cx = 160, cy = 105, r = 82, c = sbState.center;
       document.getElementById('svgCenterStatus').textContent = c ? 'Centered (μ subtracted)' : 'Uncentered (shared offset)';
-      // Angles in radians (raw clustered around -45 deg; centered spread apart)
-      const aGal = c ? -2.05 : -1.12;
-      const aQry = c ? -1.84 : -0.96;
-      const aImp = c ?  0.42 : -0.52;
-      const aMean = -0.86;
-
+      const aGal = c ? -2.05 : -1.12, aQry = c ? -1.84 : -0.96, aImp = c ? 0.42 : -0.52, aMean = -0.86;
       const setVec = (id, ang, rad, txOff = 6, tyOff = -4) => {
-        const x = cx + Math.cos(ang) * rad;
-        const y = cy + Math.sin(ang) * rad;
+        const x = cx + Math.cos(ang) * rad, y = cy + Math.sin(ang) * rad;
         document.getElementById(id + 'Line').setAttribute('x2', x.toFixed(1));
         document.getElementById(id + 'Line').setAttribute('y2', y.toFixed(1));
         document.getElementById(id + 'Dot').setAttribute('cx', x.toFixed(1));
@@ -1243,7 +1255,6 @@
         const t = document.getElementById(id + 'Txt');
         if (t) { t.setAttribute('x', (x + txOff).toFixed(1)); t.setAttribute('y', (y + tyOff).toFixed(1)); }
       };
-
       setVec('vecGal', aGal, r, -44, -6);
       setVec('vecQry', aQry, r, 8, -4);
       setVec('vecImp', aImp, r, 8, 4);
@@ -1282,43 +1293,43 @@
         const acc = d >= tau;
         const lat = m.pca ? 3 : Math.round(m.lat * (sbState.flip ? 2 : 1));
         const badge = enrolled
-          ? (acc ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-500">ACCEPTED</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/15 text-amber-500">REJECTED</span>')
-          : (acc ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-rose-500/15 text-rose-500">FALSE ACCEPT</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-500">REJECTED</span>');
+          ? (acc ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-reuniteTeal/15 text-reuniteTeal">ACCEPTED</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-reuniteOrange/15 text-reuniteOrange">REJECTED</span>')
+          : (acc ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-rose-500/15 text-rose-500">FALSE ACCEPT</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-reuniteTeal/15 text-reuniteTeal">REJECTED</span>');
 
         return `
-          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 glass-card">
+          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 glass-card">
             <div class="flex items-center justify-between gap-2 mb-1.5">
               <div class="flex items-center gap-2"><strong class="text-xs sm:text-sm">${m.name}</strong><span class="text-[10px] font-mono text-slate-400">~${lat} ms</span></div>
               ${badge}
             </div>
             <div class="grid grid-cols-4 gap-2 text-[11px] font-mono mb-2">
-              <div><span class="text-slate-400 block">s(1)</span><strong>${s1.toFixed(3)}</strong></div>
-              <div><span class="text-slate-400 block">s(2)</span><strong>${s2.toFixed(3)}</strong></div>
-              <div><span class="text-slate-400 block">Margin</span><strong class="text-indigo-500">+${(s1 - s2).toFixed(3)}</strong></div>
-              <div><span class="text-slate-400 block">Stat D</span><strong class="text-cyan-500">${d.toFixed(3)}</strong></div>
+              <div><span class="text-slate-400 block">top_score</span><strong>${s1.toFixed(3)}</strong></div>
+              <div><span class="text-slate-400 block">2nd_score</span><strong>${s2.toFixed(3)}</strong></div>
+              <div><span class="text-slate-400 block">Margin</span><strong class="text-reuniteBlue dark:text-sky-400">+${(s1 - s2).toFixed(3)}</strong></div>
+              <div><span class="text-slate-400 block">decision_stat</span><strong class="text-reuniteTeal">${d.toFixed(3)}</strong></div>
             </div>
             <div class="relative w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-              <div class="h-full transition-all duration-300 ${acc ? (enrolled ? 'bg-emerald-500' : 'bg-rose-500') : 'bg-indigo-500'}" style="width:${Math.min(100, d * 100)}%"></div>
-              <div class="absolute top-0 bottom-0 w-0.5 bg-amber-400" style="left:${tau * 100}%"></div>
+              <div class="h-full transition-all duration-300 ${acc ? (enrolled ? 'bg-reuniteTeal' : 'bg-rose-500') : 'bg-reuniteBlue'}" style="width:${Math.min(100, d * 100)}%"></div>
+              <div class="absolute top-0 bottom-0 w-0.5 bg-reuniteOrange" style="left:${tau * 100}%"></div>
             </div>
           </div>`;
       }).join('');
     }
 
-    // Tab B: Streamlit Simulator Logic
+    // Tab 2: Streamlit App Simulator
     const simHashes = new Set();
     function updateSimGate() {
       const ok = document.getElementById('simConsentCheck').checked;
       document.querySelectorAll('.sim-enroll-btn').forEach(b => (b.disabled = !ok));
       document.getElementById('simEnrollLog').textContent = ok
         ? 'Consent confirmed. Click any FG-NET sample above to test indexing.'
-        : 'Tick the research consent checkbox above to unlock gallery indexing.';
+        : 'Tick the research consent checkbox above to enable the Index images action.';
     }
 
     function simEnroll(fname, hash) {
       const log = document.getElementById('simEnrollLog');
       if (hash === 'multiface') {
-        log.className = 'p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 font-mono text-[11px] text-amber-300';
+        log.className = 'p-3 rounded-xl bg-reuniteOrange/15 border border-reuniteOrange/40 font-mono text-[11px] text-reuniteOrange';
         log.textContent = `SKIPPED: ${fname} — multiple faces detected (logged to skipped_images.csv).`;
         return;
       }
@@ -1329,7 +1340,7 @@
       }
       simHashes.add(hash);
       document.getElementById('simIndexedCount').textContent = simHashes.size;
-      log.className = 'p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 font-mono text-[11px] text-emerald-300';
+      log.className = 'p-3 rounded-xl bg-reuniteTeal/15 border border-reuniteTeal/40 font-mono text-[11px] text-reuniteTeal';
       log.textContent = `INDEXED: ${fname} -> anon_id=REF-${simHashes.size}, sha256=${hash}...`;
     }
 
@@ -1339,10 +1350,10 @@
         ? [['ArcFace R50', 'ID 001', '0.44', '0.56', true], ['CVLFace ViT-Base', 'ID 001', '0.46', '0.55', true], ['TransFace-S', 'ID 001', '0.39', '0.49', true], ['AdaFace IR50', 'ID 001', '0.41', '0.50', true], ['PCA + KNN', 'ID 047', '0.26', '0.27', false]]
         : [['ArcFace R50', 'ID 019', '0.49', '0.62', true], ['CVLFace ViT-Base', 'ID 019', '0.51', '0.60', true], ['TransFace-S', 'ID 019', '0.43', '0.53', true], ['AdaFace IR50', 'ID 019', '0.44', '0.54', true], ['PCA + KNN', 'ID 019', '0.31', '0.33', true]];
       document.getElementById('simSearchResults').innerHTML = rows.map(r => `
-        <div class="flex items-center justify-between p-2 rounded-lg bg-slate-900 border ${r[4] ? 'border-emerald-500/30' : 'border-rose-500/30'}">
+        <div class="flex items-center justify-between p-2 rounded-lg bg-slate-900 border ${r[4] ? 'border-reuniteTeal/35' : 'border-rose-500/35'}">
           <span class="text-slate-200 font-semibold">${r[0]}</span>
-          <span>Top-1: <strong class="${r[4] ? 'text-emerald-400' : 'text-rose-400'}">${r[1]}</strong></span>
-          <span class="text-cyan-300">cos=${r[2]} &bull; D=${r[3]}</span>
+          <span>Top-1: <strong class="${r[4] ? 'text-reuniteTeal' : 'text-rose-400'}">${r[1]}</strong></span>
+          <span class="text-sky-300">cos=${r[2]} &bull; D=${r[3]}</span>
         </div>`).join('');
     }
 
@@ -1359,16 +1370,14 @@
       reader.readAsDataURL(f);
     }
 
-    // =========================================================================
-    // 6. CLICKABLE SYSTEM ARCHITECTURE EXPLORER
-    // =========================================================================
+    // Tab 3: Architecture Explorer
     const ARCH_INFO = {
-      ui: { title: 'Streamlit UI (app.py)', layer: 'Runtime Application', desc: 'Serves the local research-consent gate, multi-file Gallery uploader, 5-model Search view, Audit review tab, and live Batch Evaluation dashboard at 127.0.0.1:8504.' },
-      core: { title: 'Core Logic & Index (core.py)', layer: 'Runtime Application', desc: 'Handles SHA-256 deduplication, lightweight _add_col schema migrations, per-gallery Index centering (>=10 IDs), margin scoring, and evaluation.' },
+      ui: { title: 'Streamlit UI (app.py)', layer: 'Runtime Application', desc: 'Serves the local research-consent gate, multi-file Gallery uploader, 5-model Search view, Audit tab, and live Batch Evaluation at 127.0.0.1:8504.' },
+      core: { title: 'Core Logic & Index (core.py)', layer: 'Runtime Application', desc: 'Handles SHA-256 deduplication, _add_col schema migrations, per-gallery Index centering (>=10 identities guard), margin scoring, and evaluation.' },
       db: { title: 'SQLite Store (reunite.db)', layer: 'Runtime Application', desc: 'Stores enrolled image metadata (anon_id, path, source, age_at_photo, identity, unique sha256) and versioned per-model embeddings.' },
-      models: { title: 'Model Wrappers (models.py & external_weights.py)', layer: 'Shared Inference Layer', desc: 'Unifies ArcFace R50, AdaFace IR50, TransFace-S, CVLFace ViT-Base, and PCA + KNN behind one embedding API.' },
+      models: { title: 'Model Wrappers (models.py & external_weights.py)', layer: 'Shared Inference Layer', desc: 'Unifies ArcFace R50, AdaFace IR50, TransFace-S, CVLFace ViT-Base, and PCA + KNN behind one embedding interface.' },
       weights: { title: 'Local Model Weights', layer: 'Shared Inference Layer', desc: 'Stores AdaFace, converted TransFace-S, and CVLFace ViT-Base weights under weights/; ArcFace loads via InsightFace buffalo_l.' },
-      fgnet: { title: 'FG-NET Dataset (1,002 Originals)', layer: 'Offline Pipeline', desc: '82 individuals spanning ages 0–69. Strict filename regex filters out 3 extraneous files; 1 multi-face image (063A00.JPG) skipped.' },
+      fgnet: { title: 'FG-NET Dataset (1,002 Originals)', layer: 'Offline Pipeline', desc: '82 individuals spanning ages 0–69. Strict filename regex filters 3 extraneous files; 063A00.JPG skipped for multiple faces.' },
       opt: { title: 'Offline Experiments (optimize_models.py)', layer: 'Offline Pipeline', desc: 'Runs 5-seed enrolled/absent splits, leave-one-identity-out calibration, add_second_reference.py, and ab_centering.py.' },
       csvs: { title: 'Multi-Seed Results CSVs', layer: 'Offline Pipeline', desc: 'Outputs per-seed logs and multi-seed summaries across results_v2, results_recipe, and results_final.' }
     };
@@ -1377,22 +1386,20 @@
       const n = ARCH_INFO[id];
       document.getElementById('archInspector').innerHTML = `
         <div>
-          <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono text-[10px] font-bold">${n.layer}</span>
+          <span class="px-2 py-0.5 rounded bg-reuniteBlue/15 text-reuniteBlue dark:text-sky-300 font-mono text-[10px] font-bold">${n.layer}</span>
           <h4 class="mt-2 text-lg font-bold text-slate-900 dark:text-white">${n.title}</h4>
           <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${n.desc}</p>
         </div>
-        <div class="mt-4 pt-3 border-t border-indigo-500/20 text-[11px] font-mono text-slate-500">Click any node in the diagram to inspect.</div>
-      `;
+        <div class="mt-4 pt-3 border-t border-reuniteBlue/20 text-[11px] font-mono text-slate-500">Click any node in the diagram to inspect.</div>`;
     }
 
     function setArchMode(mode) {
       ['all', 'runtime', 'offline'].forEach(m => {
-        document.getElementById(`archMode-${m}`).className = m === mode ? 'px-3 py-1 rounded-lg bg-indigo-600 text-white' : 'px-3 py-1 rounded-lg text-slate-600 dark:text-slate-300';
+        document.getElementById(`archMode-${m}`).className = m === mode ? 'px-3 py-1 rounded-lg bg-reuniteBlue text-white' : 'px-3 py-1 rounded-lg text-slate-600 dark:text-slate-300';
       });
       document.querySelectorAll('.arch-svg-node').forEach(g => {
         const l = g.dataset.layer;
-        const dim = mode !== 'all' && l !== 'both' && l !== mode;
-        g.style.opacity = dim ? '0.25' : '1';
+        g.style.opacity = (mode !== 'all' && l !== 'both' && l !== mode) ? '0.25' : '1';
       });
     }
 
@@ -1412,28 +1419,25 @@
       auc:  { label: 'Score Separation AUC', max: 1.0, base: [0.782, 0.714, 0.749, 0.734, 0.504], fin: [0.809, 0.750, 0.769, 0.756, 0.504] }
     };
 
-    const MF_COLORS = ['bg-indigo-600', 'bg-cyan-600', 'bg-emerald-600', 'bg-amber-600', 'bg-slate-600'];
-    function toggleModelFilter(i) {
-      if (activeModels.filter(Boolean).length === 1 && activeModels[i]) return;
-      activeModels[i] = !activeModels[i];
-      document.getElementById(`mf-${i}`).className = activeModels[i]
-        ? `px-2.5 py-1 rounded-full ${MF_COLORS[i]} text-white`
-        : 'px-2.5 py-1 rounded-full border border-slate-300 dark:border-slate-700 text-slate-400';
+    function toggleModelFilter(i, checked) {
+      activeModels[i] = checked;
+      if (!activeModels.some(Boolean)) { activeModels[i] = true; return; }
       renderAllCharts();
+      renderBenchTable();
     }
 
     function setProtoAMetric(m) {
       protoAMetric = m;
       ['r1', 'r5', 'cid', 'fpir', 'auc'].forEach(k => {
-        document.getElementById(`mBtn-${k}`).className = k === m ? 'px-2.5 py-1 rounded-lg bg-indigo-600 text-white' : 'px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700';
+        document.getElementById(`mBtn-${k}`).className = k === m ? 'px-2.5 py-1 rounded-lg bg-reuniteBlue text-white' : 'px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700';
       });
       renderAllCharts();
     }
 
     function switchEdaView(v) {
       edaView = v;
-      ['split', 'skew', 'gap', 'latency'].forEach(k => {
-        document.getElementById(`edaBtn-${k}`).className = k === v ? 'px-3 py-1.5 rounded-lg bg-cyan-600 text-white' : 'px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700';
+      ['split', 'gap', 'skew', 'latency'].forEach(k => {
+        document.getElementById(`edaBtn-${k}`).className = k === v ? 'px-3 py-1.5 rounded-lg bg-reuniteTeal text-white' : 'px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700';
       });
       renderEdaChart();
     }
@@ -1463,7 +1467,7 @@
           labels,
           datasets: [
             { label: `Baseline ${d.label}`, data: idxs.map(i => d.base[i]), backgroundColor: 'rgba(148,163,184,0.55)', borderRadius: 6 },
-            { label: `Shipped Final ${d.label}`, data: idxs.map(i => d.fin[i]), backgroundColor: '#6366f1', borderRadius: 6 }
+            { label: `Shipped Final ${d.label}`, data: idxs.map(i => d.fin[i]), backgroundColor: '#01649b', borderRadius: 6 }
           ]
         },
         options: barOpts(d.max)
@@ -1475,9 +1479,9 @@
         data: {
           labels,
           datasets: [
-            { label: 'Protocol A (5-Seed)', data: idxs.map(i => pA[i]), backgroundColor: '#6366f1', borderRadius: 6 },
-            { label: 'Protocol B (n=82)', data: idxs.map(i => pB[i]), backgroundColor: '#06b6d4', borderRadius: 6 },
-            { label: 'Protocol C (n=82)', data: idxs.map(i => pC[i]), backgroundColor: '#f59e0b', borderRadius: 6 }
+            { label: 'Protocol A (5-Seed)', data: idxs.map(i => pA[i]), backgroundColor: '#01649b', borderRadius: 6 },
+            { label: 'Protocol B (n=82)', data: idxs.map(i => pB[i]), backgroundColor: '#02a5a2', borderRadius: 6 },
+            { label: 'Protocol C (n=82)', data: idxs.map(i => pC[i]), backgroundColor: '#f5900f', borderRadius: 6 }
           ]
         },
         options: barOpts(85)
@@ -1486,8 +1490,8 @@
       charts.cons = new Chart(document.getElementById('chartConsensus'), {
         type: 'doughnut',
         data: {
-          labels: ['All 4 Correct (38)', 'Split (23)', 'All 4 Missed (21)'],
-          datasets: [{ data: [38, 23, 21], backgroundColor: ['#10b981', '#f59e0b', '#ef4444'], borderWidth: 0 }]
+          labels: ['All 4 Solved (38)', 'Split (23)', 'All 4 Missed (21)'],
+          datasets: [{ data: [38, 23, 21], backgroundColor: ['#02a5a2', '#f5900f', '#ef4444'], borderWidth: 0 }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: txt, font: { size: 11 } } } } }
       });
@@ -1507,11 +1511,11 @@
           type: 'scatter',
           data: {
             datasets: [
-              { label: 'ArcFace R50', data: [{ x: 447.8, y: 65.9 }], backgroundColor: '#6366f1', pointRadius: 8 },
-              { label: 'AdaFace IR50', data: [{ x: 474.4, y: 54.9 }], backgroundColor: '#f59e0b', pointRadius: 8 },
-              { label: 'TransFace-S', data: [{ x: 577.1, y: 58.5 }], backgroundColor: '#10b981', pointRadius: 8 },
-              { label: 'CVLFace ViT', data: [{ x: 1216.7, y: 56.1 }], backgroundColor: '#06b6d4', pointRadius: 8 },
-              { label: 'PCA + KNN', data: [{ x: 2.9, y: 9.8 }], backgroundColor: '#94a3b8', pointRadius: 8 }
+              { label: 'ArcFace R50', data: [{ x: 448, y: 65.9 }], backgroundColor: '#01649b', pointRadius: 8 },
+              { label: 'AdaFace IR50', data: [{ x: 474, y: 54.9 }], backgroundColor: '#f5900f', pointRadius: 8 },
+              { label: 'TransFace-S', data: [{ x: 577, y: 58.5 }], backgroundColor: '#10b981', pointRadius: 8 },
+              { label: 'CVLFace ViT', data: [{ x: 1217, y: 56.1 }], backgroundColor: '#02a5a2', pointRadius: 8 },
+              { label: 'PCA + KNN', data: [{ x: 3, y: 9.8 }], backgroundColor: '#94a3b8', pointRadius: 8 }
             ]
           },
           options: {
@@ -1523,20 +1527,20 @@
             }
           }
         });
-        box.innerHTML = `<div class="font-bold font-mono text-indigo-500">LATENCY VS. ACCURACY</div><p><strong>ArcFace R50</strong> delivers the best Pareto trade-off on Protocol C (65.9% R@1 at 447.8 ms), whereas <strong>CVLFace ViT-Base</strong> requires ~2.7&times; higher latency (1216.7 ms).</p>`;
+        box.innerHTML = `<div class="font-bold font-mono text-reuniteBlue dark:text-sky-400">LATENCY VS. ACCURACY</div><p><strong>ArcFace R50</strong> delivers the strongest Pareto trade-off on Protocol C (65.9% R@1 at 448 ms), whereas <strong>CVLFace ViT-Base</strong> requires ~2.7&times; higher latency (1217 ms).</p>`;
         return;
       }
 
       let cfg = null;
       if (edaView === 'split') {
-        cfg = { labels: ['Gallery (66 IDs)', 'Calib Known', 'Calib Unknown', 'Test Known', 'Test Unknown'], data: [132, 66, 8, 65, 8], colors: ['#6366f1', '#10b981', '#6ee7b7', '#f59e0b', '#fcd34d'] };
-        box.innerHTML = `<div class="font-bold font-mono text-indigo-500">LEAKAGE-FREE SPLIT (279 IMAGES)</div><p>66 enrolled IDs supply 132 adult gallery photos (47.3%) and disjoint childhood queries, while 16 absent IDs act as unseen impostors.</p>`;
-      } else if (edaView === 'skew') {
-        cfg = { labels: ['<4 yrs (Infants)', '4–12 yrs (Children)', '13–19 yrs (Teens)', '20–35 yrs (Adults)'], data: [68, 9, 4, 1], colors: ['#ef4444', '#6366f1', '#10b981', '#06b6d4'] };
-        box.innerHTML = `<div class="font-bold font-mono text-rose-500">82.9% INFANT/TODDLER SKEW</div><p><strong>68 of 82</strong> evaluation queries depict children under age 4 matched against adult references, driving shared hard-case misses.</p>`;
+        cfg = { labels: ['Gallery (66 IDs)', 'Calib Known', 'Calib Unknown', 'Test Known', 'Test Unknown'], data: [132, 66, 8, 65, 8], colors: ['#01649b', '#02a5a2', '#5eead4', '#f5900f', '#fdba74'] };
+        box.innerHTML = `<div class="font-bold font-mono text-reuniteBlue dark:text-sky-400">LEAKAGE-FREE SPLIT (279 IMAGES)</div><p>66 enrolled IDs supply 132 adult gallery photos (47.3%) and disjoint childhood queries, while 16 absent IDs act as unseen open-set impostors.</p>`;
+      } else if (edaView === 'gap') {
+        cfg = { labels: ['Gallery Median Age', 'Query Median Age', 'Median Closest Gap'], data: [25.5, 2.0, 23.0], colors: ['#01649b', '#f5900f', '#02a5a2'] };
+        box.innerHTML = `<div class="font-bold font-mono text-reuniteTeal">23-YEAR MEDIAN AGE GAP</div><p>Gallery references (median 25.5 yrs) vs. childhood queries (median 2.0 yrs) produce a 23-year median closest intra-identity gap across n=131 known queries.</p>`;
       } else {
-        cfg = { labels: ['Gallery Median Age', 'Calib/Test Median Age', 'Median Closest Gap'], data: [25.5, 2.0, 23.0], colors: ['#6366f1', '#f59e0b', '#06b6d4'] };
-        box.innerHTML = `<div class="font-bold font-mono text-cyan-500">23-YEAR MEDIAN AGE GAP</div><p>Gallery references (median 25.5 yrs) vs. childhood queries (median 2.0 yrs) produce intra-identity gaps spanning 10–50 years.</p>`;
+        cfg = { labels: ['<4 yrs (Infants)', '4–12 yrs (Children)', '13–19 yrs (Teens)', '20–35 yrs (Adults)'], data: [68, 9, 4, 1], colors: ['#ef4444', '#01649b', '#02a5a2', '#f5900f'] };
+        box.innerHTML = `<div class="font-bold font-mono text-rose-500">82.9% INFANT/TODDLER SKEW</div><p><strong>68 of 82</strong> evaluation queries depict children under age 4 matched against adult references, driving the 21/82 shared hard-case misses.</p>`;
       }
 
       charts.eda = new Chart(document.getElementById('chartEda'), {
@@ -1550,13 +1554,13 @@
       });
     }
 
-    // Sortable Full Benchmark Table
+    // Sortable Comprehensive Metrics Table
     let benchRows = [
-      { name: 'ArcFace R50 (buffalo_l)', aR1: 71.5, aR1Txt: '71.5 (±2.9)%', aAuc: 0.809, aFpir: 5.2, bR1: 50.0, cR1: 65.9, cCi: '55.1–75.2%', lat: 447.8 },
-      { name: 'CVLFace ViT-Base (WebFace4M)', aR1: 69.0, aR1Txt: '69.0 (±3.3)%', aAuc: 0.750, aFpir: 4.9, bR1: 52.4, cR1: 56.1, cCi: '45.3–66.3%', lat: 1216.7 },
-      { name: 'TransFace-S (Glint360K)', aR1: 67.2, aR1Txt: '67.2 (±5.6)%', aAuc: 0.769, aFpir: 2.7, bR1: 41.5, cR1: 58.5, cCi: '47.7–68.6%', lat: 577.1 },
-      { name: 'AdaFace IR50 (WebFace4M)', aR1: 62.3, aR1Txt: '62.3 (±5.6)%', aAuc: 0.756, aFpir: 4.6, bR1: 39.0, cR1: 54.9, cCi: '44.1–65.2%', lat: 474.4 },
-      { name: 'PCA + KNN (eigenfaces)', aR1: 6.4, aR1Txt: '6.4 (±2.5)%', aAuc: 0.504, aFpir: 4.1, bR1: 2.4, cR1: 9.8, cCi: '5.0–18.1%', lat: 2.9 }
+      { idx: 0, name: 'ArcFace R50 (buffalo_l)', aR1: 71.5, aR1Txt: '71.5 (±2.9)%', aAuc: 0.809, aFpir: 5.2, bR1: 50.0, cR1: 65.9, cCi: '55.1–75.2%', lat: 448 },
+      { idx: 1, name: 'CVLFace ViT-Base (WebFace4M)', aR1: 69.0, aR1Txt: '69.0 (±3.3)%', aAuc: 0.750, aFpir: 4.9, bR1: 52.4, cR1: 56.1, cCi: '45.3–66.3%', lat: 1217 },
+      { idx: 2, name: 'TransFace-S (Glint360K)', aR1: 67.2, aR1Txt: '67.2 (±5.6)%', aAuc: 0.769, aFpir: 2.7, bR1: 41.5, cR1: 58.5, cCi: '47.7–68.6%', lat: 577 },
+      { idx: 3, name: 'AdaFace IR50 (WebFace4M)', aR1: 62.3, aR1Txt: '62.3 (±5.6)%', aAuc: 0.756, aFpir: 4.6, bR1: 39.0, cR1: 54.9, cCi: '44.1–65.2%', lat: 474 },
+      { idx: 4, name: 'PCA + KNN (eigenfaces)', aR1: 6.4, aR1Txt: '6.4 (±2.5)%', aAuc: 0.504, aFpir: 4.1, bR1: 2.4, cR1: 9.8, cCi: '5.0–18.1%', lat: 3 }
     ];
     let benchAsc = false;
 
@@ -1567,15 +1571,15 @@
     }
 
     function renderBenchTable() {
-      document.getElementById('benchTableBody').innerHTML = benchRows.map(r => `
-        <tr class="hover:bg-indigo-500/5">
+      document.getElementById('benchTableBody').innerHTML = benchRows.filter(r => activeModels[r.idx]).map(r => `
+        <tr class="hover:bg-reuniteBlue/5">
           <td class="px-4 py-2.5 font-sans font-semibold text-slate-900 dark:text-white">${r.name}</td>
-          <td class="px-3 py-2.5 font-bold text-indigo-600 dark:text-indigo-400">${r.aR1Txt}</td>
+          <td class="px-3 py-2.5 font-bold text-reuniteBlue dark:text-sky-400">${r.aR1Txt}</td>
           <td class="px-3 py-2.5">${r.aAuc.toFixed(3)}</td>
           <td class="px-3 py-2.5">${r.aFpir.toFixed(1)}%</td>
           <td class="px-3 py-2.5">${r.bR1.toFixed(1)}%</td>
           <td class="px-3 py-2.5">${r.cR1.toFixed(1)}% <span class="text-slate-400">(${r.cCi})</span></td>
-          <td class="px-3 py-2.5">${r.lat.toFixed(1)} ms</td>
+          <td class="px-3 py-2.5">${r.lat} ms</td>
         </tr>`).join('');
     }
 
@@ -1583,56 +1587,57 @@
     // 8. DEPLOYMENT RUNBOOK & TEAM FILTER
     // =========================================================================
     const RUNBOOK = [
-      { step: '01', title: 'Environment & .venv Setup', cmd: '..\\.venv\\Scripts\\Activate.ps1; pip install -r requirements.txt; pip install -r requirements-models.txt' },
-      { step: '02', title: 'Weight Prep & TransFace Convert', cmd: 'python setup_weights.py; python convert_transface.py' },
-      { step: '03', title: 'Launch Local Streamlit App', cmd: 'python launch.py  # http://127.0.0.1:8504' },
-      { step: '04', title: 'Reproduce 5-Seed Experiments', cmd: 'python optimize_models.py --fgnet D:\\Downloads\\archive\\FGNET\\images --output results_run --final' },
-      { step: '05', title: 'Build 2-Reference Gallery', cmd: 'python add_second_reference.py --fgnet D:\\Downloads\\archive\\FGNET\\images --source <src> --output <out>' },
-      { step: '06', title: 'Automated Verification (34/34)', cmd: 'pytest test_models.py -v' }
+      { step: '01', title: 'Environment & Dependencies', cmd: '..\\.venv\\Scripts\\Activate.ps1; pip install -r requirements.txt; pip install -r requirements-models.txt' },
+      { step: '02', title: 'Weights & TransFace Convert', cmd: 'python setup_weights.py; python convert_transface.py' },
+      { step: '03', title: 'Launch Local App (Port 8504)', cmd: 'python launch.py  # http://127.0.0.1:8504' },
+      { step: '04', title: 'Offline 5-Seed Evaluation', cmd: 'python optimize_models.py --fgnet D:\\Downloads\\archive\\FGNET\\images --output results_final --final' },
+      { step: '05', title: 'Automated Test Suite (34/34)', cmd: 'pytest test_models.py -v' },
+      { step: '06', title: '2-Reference Gallery Builder', cmd: 'python add_second_reference.py --fgnet D:\\Downloads\\archive\\FGNET\\images --source <src> --output <out>' }
     ];
 
     function renderRunbook() {
       document.getElementById('runbookGrid').innerHTML = RUNBOOK.map(r => `
-        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 glass-card flex flex-col justify-between gap-3">
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 glass-card flex flex-col justify-between gap-3">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-xs font-bold text-indigo-500">STEP ${r.step}</span>
+            <span class="font-mono text-xs font-bold text-reuniteTeal">STEP ${r.step}</span>
             <button type="button" onclick="copyCommand(this, '${r.cmd.replace(/\\/g, '\\\\')}')"
-              class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition-colors">Copy</button>
+              class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-slate-800 hover:bg-reuniteBlue hover:text-white transition-colors">Copy</button>
           </div>
           <div class="font-bold text-sm text-slate-900 dark:text-white">${r.title}</div>
-          <pre class="p-2.5 rounded-xl bg-slate-950 text-cyan-300 font-mono text-[11px] overflow-x-auto"><code>${r.cmd}</code></pre>
+          <pre class="p-2.5 rounded-xl bg-[#071321] text-cyan-300 font-mono text-[11px] overflow-x-auto"><code>${r.cmd}</code></pre>
         </div>`).join('');
     }
 
     function filterTeams(t) {
       ['all', 't1', 't2', 't3'].forEach(k => {
-        document.getElementById(`tmBtn-${k}`).className = k === t ? 'px-3 py-1 rounded-lg bg-indigo-600 text-white' : 'px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700';
+        document.getElementById(`tmBtn-${k}`).className = k === t ? 'px-3 py-1 rounded-lg bg-reuniteBlue text-white' : 'px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700';
       });
       document.querySelectorAll('.team-card').forEach(c => c.classList.toggle('hidden', t !== 'all' && c.dataset.team !== t));
     }
 
     // =========================================================================
-    // 9. INTERACTIVE 10-SECTION REPORT READER MODAL
+    // 9. 10-SECTION SEARCHABLE REPORT READER MODAL
     // =========================================================================
     const REPORT_SECTIONS = [
-      { id: 's1', title: '1. Introduction & Problem Statement', body: 'Reunite addresses closed- and open-set cross-age face identification, matching childhood queries against adult gallery references taken decades later without retraining neural backbones.' },
-      { id: 's2', title: '2. Background & Five Recognition Models', body: 'Evaluates ArcFace R50 (buffalo_l, additive angular margin), AdaFace IR50 (WebFace4M, quality-adaptive margin), TransFace-S (Glint360K, Vision Transformer), CVLFace ViT-Base (WebFace4M), and PCA + KNN (Eigenfaces baseline fitted on >=3 gallery images).' },
-      { id: 's3', title: '3. Dataset & Exploratory Data Analysis', body: 'Built on the 1,002-image FG-NET database (82 individuals, ages 0–69). Strict regex parsing excludes 3 non-FG-NET files; 063A00.JPG is skipped due to multiple faces. The 279-image leakage-free split yields a 25.5-year gallery median age, 2.0-year query median age, 23-year median closest age gap, and 82.9% infant/toddler skew.' },
-      { id: 's4', title: '4. Methodology & Training-Free Scoring Pipeline', body: 'Combines 2 older references per identity, reference score pooling (max unified; blend for CVLFace), horizontal-flip TTA, per-Index gallery-mean centering (activated at >=10 identities), margin decision statistic D = s_(1) + 1.0*(s_(1)-s_(2)), and leave-one-identity-out (LOIO) open-set threshold calibration.' },
-      { id: 's5', title: '5. System Architecture & Implementation', body: 'Dual-tier architecture: local Streamlit UI (app.py) + Core Engine (core.py) + SQLite store (reunite.db with SHA-256 deduplication and versioned embeddings) sharing unified model wrappers with the offline 5-seed optimizer (optimize_models.py).' },
-      { id: 's6', title: '6. Team Structure & Work Breakdown', body: 'Executed by 6 engineers across 3 sub-teams: Team 1 — Recognition (ArcFace/AdaFace; TransFace/CVLFace/PCA), Team 2 — Core System (Dataset/Preprocessing; Matching/Scoring/Threshold), and Team 3 — Application (Backend/Database; Frontend/Evaluation).' },
-      { id: 's7', title: '7. Experimental Results & Analysis', body: 'Over 5 seeds (Protocol A), Recall@1 improved from 65.9% to 71.5% (ArcFace), 55.5% to 62.3% (AdaFace), 60.1% to 67.2% (TransFace-S), and 57.4% to 69.0% (CVLFace ViT, +11.7 pts), while PCA stayed at 6.4%. On Protocol C (82 queries), all 4 neural models agreed on 38 correct and 21 missed queries.' },
-      { id: 's8', title: '8. Discussion', body: 'Scoring-level gains are consistent (+5.5 to +11.7 pts) without retraining. Model ordering shifts across protocols with overlapping 95% Wilson CIs, and open-set FPIR must be balanced alongside Recall@1.' },
-      { id: 's9', title: '9. Limitations, Future Work & Conclusion', body: 'FG-NET is compact (82 subjects) and scanned. Future work includes evaluating --fusion and --max-gap, full single-factor ablations via calibration_trials.csv, larger modern aging benchmarks, and hardened deployment.' },
-      { id: 's10', title: '10. References & Appendices', body: 'Cites Lanitis et al. (FG-NET, TPAMI 2002), Deng et al. (ArcFace, CVPR 2019), Kim et al. (AdaFace, CVPR 2022), Dan et al. (TransFace, ICCV 2023), Dosovitskiy et al. (ViT, ICLR 2021), Turk & Pentland (Eigenfaces, 1991), CVLFace, and InsightFace.' }
+      { id: 's1', title: '1. Abstract & Executive Summary', body: 'Reunite AI evaluates five face-recognition approaches (ArcFace R50, AdaFace IR50, TransFace-S, CVLFace ViT-Base, PCA + KNN) on FG-NET without retraining. Over five random splits, Recall@1 improved from 65.9% to 71.5% (ArcFace), 55.5% to 62.3% (AdaFace), 60.1% to 67.2% (TransFace-S), and 57.4% to 69.0% (CVLFace ViT, +11.7 pts), while PCA remained at 6.4%.' },
+      { id: 's2', title: '2. Introduction & Problem Statement', body: 'Matching childhood photographs to adult reference imagery taken decades later introduces severe facial geometry and texture drift. Reunite AI addresses both closed-set ranking and open-set rejection strictly at the scoring stage.' },
+      { id: 's3', title: '3. Five Recognition Models', body: 'Compares ArcFace R50 (buffalo_l, additive angular margin), AdaFace IR50 (WebFace4M, quality-adaptive margin), TransFace-S (Glint360K, Vision Transformer), CVLFace ViT-Base (WebFace4M), and PCA + KNN (Eigenfaces fitted on >= 3 gallery images).' },
+      { id: 's4', title: '4. FG-NET Dataset & Cleaning', body: 'Uses the 1,002-image FG-NET database (82 identities, ages 0–69). Strict regex ingestion (read_fgnet) excluded 3 extraneous non-FG-NET files; 063A00.JPG was skipped due to multiple faces. The 279-image split yields a 25.5-year gallery median age, 2.0-year query median age, 23-year median closest gap, and 82.9% infant/toddler skew.' },
+      { id: 's5', title: '5. Training-Free Scoring Methodology', body: 'Combines 2 older references per identity, pooling (max unified; blend for CVLFace), horizontal-flip TTA, per-Index gallery-mean centering (activated at >=10 identities), margin decision statistic decision_stat = top_score + 1.0 * (top_score - second_score), and leave-one-identity-out (LOIO) open-set threshold calibration.' },
+      { id: 's6', title: '6. System Architecture', body: 'Dual-tier architecture: local Streamlit UI (app.py, 127.0.0.1:8504), core engine (core.py), SQLite store (reunite.db with unique sha256 index and versioned embeddings), shared model wrappers (models.py, external_weights.py), and offline 5-seed optimizer (optimize_models.py).' },
+      { id: 's7', title: '7. Multi-Protocol Results', body: 'Protocol A (5-seed): ArcFace 71.5% R@1 / 0.809 AUC, CVLFace 69.0% / 0.750 AUC, TransFace-S 67.2% (no-flip 68.1%) / 2.7% FPIR, AdaFace 62.3%, PCA 6.4%. Protocol B (82 queries): CVLFace 52.4%, ArcFace 50.0%. Protocol C (82 queries): ArcFace 65.9% (55.1–75.2% Wilson CI); 38/82 solved by all 4 neural models, 21/82 missed by all 4.' },
+      { id: 's8', title: '8. Discussion', body: 'Scoring-stage gains (+5.5 to +11.7 pts) are consistent without retraining. Model ordering shifts across protocols with overlapping 95% Wilson CIs, and open-set FPIR must be balanced alongside Recall@1.' },
+      { id: 's9', title: '9. Limitations & Future Work', body: 'FG-NET is compact (82 subjects) and scanned. Future work includes evaluating --fusion and --max-gap, full per-parameter ablations via calibration_trials.csv, larger modern aging benchmarks, hardware latency profiling, and privacy-hardened deployment.' },
+      { id: 's10', title: '10. References', body: 'Lanitis et al. (FG-NET, TPAMI 2002); Deng et al. (ArcFace, CVPR 2019); Kim et al. (AdaFace, CVPR 2022); Dan et al. (TransFace, ICCV 2023); Dosovitskiy et al. (ViT, ICLR 2021); Turk & Pentland (Eigenfaces, 1991); MSU CVLab CVLFace; InsightFace buffalo_l.' }
     ];
 
-    function openReportModal() {
+    function openReportModal(triggerPrint = false) {
       document.getElementById('reportModal').classList.remove('hidden');
       document.getElementById('reportChapterNav').innerHTML = REPORT_SECTIONS.map((s, i) =>
-        `<button type="button" onclick="scrollToReportSec('${s.id}')" class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition-colors">Sec ${i + 1}</button>`
+        `<button type="button" onclick="scrollToReportSec('${s.id}')" class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-reuniteBlue hover:text-white transition-colors">Sec ${i + 1}</button>`
       ).join('');
       renderReportReader();
+      if (triggerPrint) setTimeout(() => window.print(), 200);
     }
     function closeReportModal() { document.getElementById('reportModal').classList.add('hidden'); }
     function scrollToReportSec(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -1658,13 +1663,16 @@
     // INITIALIZE PORTAL ON LOAD
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      initReuniteLogos();
       wireSubmissionConfig();
       animateCounters();
       initScrollSpy();
+      renderWalkthrough();
+      startWtTimer();
       renderFileExplorer(0);
       syncSbButtons();
       updateSandbox();
-      simRunQuery('001A02.JPG (ID 001, Age 2)', 0);
+      simRunQuery('001A02.JPG (ID 001, Age 2 → Adult Gallery)', 0);
       selectArchNode('ui');
       renderAllCharts();
       renderBenchTable();
